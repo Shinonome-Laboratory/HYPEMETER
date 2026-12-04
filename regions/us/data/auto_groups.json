@@ -18,5 +18,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-04"
+ },
+ "x_a189c633": {
+  "id": "x_a189c633",
+  "name": "Oracle",
+  "keywords": [
+   "Oracle"
+  ],
+  "aliases": [
+   "Oracle"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.ORCL",
+    "name": "Oracle Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ORCL-PD",
+    "name": "Oracle Corporation Depositary S",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ORAC.TO",
+    "name": "ORACLE CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
  }
 }

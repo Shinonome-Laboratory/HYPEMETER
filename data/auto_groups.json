@@ -48,5 +48,105 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-04"
+ },
+ "x_bb742a1a": {
+  "id": "x_bb742a1a",
+  "name": "ASIC",
+  "keywords": [
+   "ASIC"
+  ],
+  "aliases": [
+   "ASIC"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.ASIC",
+    "name": "Ategrity Specialty Insurance Co",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_cd3bf31c": {
+  "id": "x_cd3bf31c",
+  "name": "Bullish",
+  "keywords": [
+   "Bullish"
+  ],
+  "aliases": [
+   "Bullish"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.BLSH",
+    "name": "Bullish",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_b4588172": {
+  "id": "x_b4588172",
+  "name": "Coherent",
+  "keywords": [
+   "Coherent"
+  ],
+  "aliases": [
+   "Coherent"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.COHR",
+    "name": "Coherent Corp.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.COHR.TO",
+    "name": "COHERENT CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   },
+   {
+    "secid": "yf.COHR.NE",
+    "name": "COHERENT CORP",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_115f2b3f": {
+  "id": "x_115f2b3f",
+  "name": "CoreWeave",
+  "keywords": [
+   "CoreWeave"
+  ],
+  "aliases": [
+   "CoreWeave"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.CRWV",
+    "name": "CoreWeave, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.CRWV.TO",
+    "name": "COREWEAVE CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   },
+   {
+    "secid": "yf.I1V.F",
+    "name": "CoreWeave Inc.                R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
  }
 }

@@ -32,5 +32,121 @@
  "russian": {
   "t": 1796395330.5975895,
   "tickers": []
+ },
+ "alice huang": {
+  "t": 1796423285.7716682,
+  "tickers": []
+ },
+ "buffett": {
+  "t": 1796423286.241364,
+  "tickers": []
+ },
+ "scams": {
+  "t": 1796423286.7049904,
+  "tickers": []
+ },
+ "silicon valley": {
+  "t": 1796423287.213183,
+  "tickers": []
+ },
+ "covid-19": {
+  "t": 1796423287.7043474,
+  "tickers": []
+ },
+ "russia": {
+  "t": 1796423288.1689403,
+  "tickers": []
+ },
+ "business": {
+  "t": 1796423288.673562,
+  "tickers": []
+ },
+ "john bolton": {
+  "t": 1796423289.1426792,
+  "tickers": []
+ },
+ "oracle": {
+  "t": 1796423289.608039,
+  "tickers": [
+   {
+    "secid": "yf.ORCL",
+    "name": "Oracle Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ORCL-PD",
+    "name": "Oracle Corporation Depositary S",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ORAC.TO",
+    "name": "ORACLE CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "second": {
+  "t": 1796423290.0769627,
+  "tickers": []
+ },
+ "york": {
+  "t": 1796423290.541233,
+  "tickers": []
+ },
+ "bill gates": {
+  "t": 1796423291.0186973,
+  "tickers": []
+ },
+ "judge": {
+  "t": 1796423291.4855523,
+  "tickers": []
+ },
+ "about": {
+  "t": 1796423291.9564629,
+  "tickers": []
+ },
+ "about affair": {
+  "t": 1796423292.4200275,
+  "tickers": []
+ },
+ "administration urges": {
+  "t": 1796423292.8812017,
+  "tickers": []
+ },
+ "afloat": {
+  "t": 1796423293.406494,
+  "tickers": []
+ },
+ "attacks": {
+  "t": 1796423293.8706222,
+  "tickers": []
+ },
+ "ban quartz countertops": {
+  "t": 1796423294.3352034,
+  "tickers": []
+ },
+ "berkshire hathaway brands": {
+  "t": 1796423294.7997518,
+  "tickers": []
+ },
+ "betting": {
+  "t": 1796423295.2653818,
+  "tickers": []
+ },
+ "black": {
+  "t": 1796423295.778781,
+  "tickers": []
+ },
+ "britain": {
+  "t": 1796423296.2401414,
+  "tickers": []
+ },
+ "building": {
+  "t": 1796423296.7134273,
+  "tickers": []
+ },
+ "california judge likely": {
+  "t": 1796423297.1768076,
+  "tickers": []
  }
 }

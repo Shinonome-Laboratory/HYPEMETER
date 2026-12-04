@@ -1,1 +1,92 @@
-{}
+{
+ "x_e3ff49f1": {
+  "id": "x_e3ff49f1",
+  "name": "Muse",
+  "keywords": [
+   "Muse"
+  ],
+  "aliases": [
+   "Muse"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MUSE",
+    "name": "TCW Multisector Credit Income E",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_a0d4cc0f": {
+  "id": "x_a0d4cc0f",
+  "name": "Tips",
+  "keywords": [
+   "Tips"
+  ],
+  "aliases": [
+   "Tips"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.TIPS",
+    "name": "Tianrong Internet Products and",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_17b8ef2c": {
+  "id": "x_17b8ef2c",
+  "name": "LINE",
+  "keywords": [
+   "LINE"
+  ],
+  "aliases": [
+   "LINE"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.LINE",
+    "name": "Lineage, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_073b7e4f": {
+  "id": "x_073b7e4f",
+  "name": "Nintendo",
+  "keywords": [
+   "Nintendo"
+  ],
+  "aliases": [
+   "Nintendo"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.7974.T",
+    "name": "NINTENDO CO LTD",
+    "market": "日股"
+   },
+   {
+    "secid": "yf.NTDOY",
+    "name": "Nintendo Co., Ltd.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NTDOF",
+    "name": "Nintendo Co., Ltd.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ }
+}
