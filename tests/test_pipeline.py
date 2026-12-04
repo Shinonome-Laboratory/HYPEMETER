@@ -142,6 +142,27 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(daily["toy"]), 1)  # 同一天多次运行只保留一行
         items = store.load_day_items(tmp, date(2026, 12, 4))
         self.assertTrue(all(i.get("seen") == 2 for i in items))
+        # 导出与月度存档
+        import csv as _csv
+        import tarfile
+        from xhs_index import export
+        m = export.export_region("cn", tmp / "out", tmp, "owner/repo")
+        self.assertEqual(m["history"]["rows"], sum(len(v) for v in daily.values()))
+        self.assertEqual(m["raw"][0]["date"], "2026-12-04")
+        self.assertTrue((tmp / "out" / "cn" / "raw" / "2026-12-04.jsonl.gz").exists())
+        self.assertTrue(m["archive_url"].endswith("/releases/tag/data-archive"))
+        rows = list(_csv.DictReader(open(tmp / "out" / "cn" / "history.csv", encoding="utf-8")))
+        toy = next(r for r in rows if r["theme_id"] == "toy")
+        self.assertEqual(toy["active"], "1")
+        self.assertTrue(toy["zone"])
+        self.assertTrue(any(t["id"] == "toy" and t["active"] for t in m["themes"]))
+        tar_p = export.archive_month("2026-12", tmp / "arch", tmp)
+        names = tarfile.open(tar_p).getnames()
+        self.assertIn("cn/raw/2026-12-04.jsonl.gz", names)
+        self.assertIn("cn/daily.csv", names)
+        self.assertIsNone(export.archive_month("2026-11", tmp / "arch", tmp))
+        self.assertEqual(export.months_to_archive(date(2026, 12, 2)), ["2026-12", "2026-11"])
+        self.assertEqual(export.months_to_archive(date(2026, 12, 20)), ["2026-12"])
 
 
 if __name__ == "__main__":
@@ -220,3 +241,14 @@ class SourceWeights(unittest.TestCase):
         self.assertAlmostEqual(scoring.item_weight(it), 0.15)
         self.assertAlmostEqual(scoring.item_weight(it, {"eastmoney": 0.5}), 0.5)
         self.assertAlmostEqual(scoring.item_weight({"src": "baidu", "rank": 1}, {"eastmoney": 0.5}), 1.98)
+
+
+class LeanRaw(unittest.TestCase):
+    def test_gnews_url_dropped(self):
+        tmp = Path(tempfile.mkdtemp())
+        d = date(2026, 12, 4)
+        store.merge_day_items(tmp, d, [{"src": "gnews", "title": "A", "url": "https://news.google.com/x", "desc": ""},
+                                       {"src": "cnbc", "title": "B", "url": "https://cnbc.com/b", "desc": "d"}])
+        it = {i["src"]: i for i in store.load_day_items(tmp, d)}
+        self.assertNotIn("url", it["gnews"])
+        self.assertEqual(it["cnbc"]["url"], "https://cnbc.com/b")

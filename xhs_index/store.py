@@ -29,6 +29,16 @@ def load_day_items(root: Path, d: date):
         return [json.loads(line) for line in f if line.strip()]
 
 
+# Google 新闻检索的条目链接是很长的跳转编码，且不参与打分；只存标题，原始样本体积约为原来的 1/4
+LEAN_SRC = {"gnews"}
+
+
+def _lean(it):
+    if it.get("src") in LEAN_SRC:
+        return {k: v for k, v in it.items() if k not in ("url", "desc")}
+    return it
+
+
 def merge_day_items(root: Path, d: date, new_items):
     """把本次抓取并入当天样本。手动样本每次全量重载，不累积。"""
     cur = {}
@@ -45,7 +55,7 @@ def merge_day_items(root: Path, d: date, new_items):
                 old["rank"] = it["rank"]
             old["seen"] = old.get("seen", 1) + 1
             old["desc"] = old.get("desc") or it.get("desc", "")
-    items = list(cur.values())
+    items = [_lean(it) for it in cur.values()]
     p = raw_path(root, d)
     p.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(p, "wt", encoding="utf-8") as f:

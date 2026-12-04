@@ -67,6 +67,25 @@ jobs:
             git push
           fi
 
+      - name: 导出历史数据（页面“历史 · 下载”用，不提交到仓库）
+        run: python -m xhs_index.export --out site/data/export
+
+      - name: 月度存档到 GitHub Releases
+        # 把当月（月初另含上月）全部地区的原始样本与指数历史打包上传，同名文件覆盖；失败不影响部署
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m xhs_index.export --archive _archive
+          if ! gh release view data-archive >/dev/null 2>&1; then
+            printf '%s\n' \
+              "Monthly archive of raw samples and index history for all regions (cn / jp / us)." \
+              "Each hypemeter-YYYY-MM.tar holds <region>/raw/<date>.jsonl.gz and <region>/daily.csv for that month." \
+              "The current month is re-uploaded on every run." > _archive/notes.md
+            gh release create data-archive --title "Data archive" --notes-file _archive/notes.md --target main
+          fi
+          for f in _archive/*.tar; do gh release upload data-archive "$f" --clobber; done
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

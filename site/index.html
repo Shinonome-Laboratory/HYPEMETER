@@ -140,6 +140,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  <a class="tab" href="#outlook" id="tabFc"><span class="dot"></span><span class="n">04</span><span data-i="tab4"></span></a>
  <a class="tab" href="#radar"><span class="n">05</span><span data-i="tab5"></span></a>
  <a class="tab" href="#method"><span class="n">06</span><span data-i="tab6"></span></a>
+ <a class="tab" href="#data"><span class="n">07</span><span data-i="tab7"></span></a>
 </nav>
 <main id="view">
 <div class="panel" id="loadErr" hidden><div class="ph" data-i="noDataH"></div><div class="empty" id="loadMsg"></div></div>
@@ -379,6 +380,20 @@ textarea{width:100%;background:var(--input);border:1px solid var(--line2);border
 .btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .btn{appearance:none;border:1px solid var(--line2);background:var(--wash);color:var(--dim);border-radius:5px;padding:5px 11px;font-size:11.5px;cursor:pointer}
 .btn:hover{color:var(--txt);border-color:var(--line3)}
+.xsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.xsum>div{padding:10px 12px;border-left:1px solid var(--line)}.xsum>div:first-child{border-left:0}
+.xsum .l{display:block;font-size:10px;color:var(--dim2);letter-spacing:.08em}
+.xsum .v{font-family:var(--mono);font-size:17px;font-weight:600;line-height:1.3}.xsum .v small{font-size:11px;color:var(--dim);font-weight:500;margin-left:3px}
+.xsum .s{font-size:10.5px;color:var(--dim2);font-family:var(--mono)}
+@media(max-width:720px){.xsum{grid-template-columns:repeat(2,minmax(0,1fr))}.xsum>div:nth-child(3){border-left:0}.xsum>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.xf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;font-size:11.5px}
+.xf label{color:var(--dim2);font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
+.xf .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0}
+.inp{background:var(--input);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;font-size:12px;min-width:0;max-width:100%}
+input.inp[type=date]{font-family:var(--mono);color-scheme:dark}:root[data-theme=light] input.inp[type=date]{color-scheme:light}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.btn[disabled]{opacity:.45;cursor:default}
+.xarch{margin:0;padding:0 0 0 16px;font-size:11.5px;line-height:1.75;color:var(--txt2)}
 .btn.pri{background:rgba(91,124,255,.18);border-color:rgba(91,124,255,.45);color:var(--accent-txt)}
 .lim{padding:8px 11px 10px 28px;font-size:11.5px;color:var(--dim);line-height:1.7}
 </style>
@@ -398,6 +413,35 @@ textarea{width:100%;background:var(--input);border:1px solid var(--line2);border
    <div class="tblw"><table class="tbl" id="msOut"></table></div>
   </div>
   <div class="panel"><div class="ph"><span data-i="limH"></span></div><ol class="lim" id="lim"></ol><div class="footnote" style="padding:0 11px 10px" data-i="mP"></div></div>
+ </div>
+</section>
+
+<section class="pane" id="p-data">
+ <div class="panel"><div class="ph"><span data-i="xSumH"></span><span class="right" id="xGen"></span></div><div class="xsum" id="xSum"></div></div>
+ <div class="mg">
+  <div class="panel"><div class="ph"><span data-i="xHistH"></span><span class="right" data-i="xHistRight"></span></div>
+   <div class="pb"><div class="xf">
+    <label data-i="xRangeL"></label><div class="row"><input type="date" class="inp" id="xhFrom"><span class="hint">–</span><input type="date" class="inp" id="xhTo"></div>
+    <label for="xhScope" data-i="xScope"></label><div class="row"><select class="inp" id="xhScope"></select></div>
+    <label data-i="xFmt"></label><div class="row"><span class="seg" id="xhFmt"><button data-v="csv" aria-pressed="true">CSV</button><button data-v="json" aria-pressed="false">JSON</button></span></div>
+   </div>
+   <div class="btns"><button class="btn pri" id="xhDl" data-i="xDl"></button><a class="btn" id="xhFull" data-i="xFull" download></a><span class="hint" id="xhMsg"></span></div></div>
+  </div>
+  <div class="panel"><div class="ph"><span data-i="xPriceH"></span><span class="right" data-i="xPriceRight"></span></div>
+   <div class="pb"><div class="xf">
+    <label data-i="xRangeL"></label><div class="row"><input type="date" class="inp" id="xpFrom"><span class="hint">–</span><input type="date" class="inp" id="xpTo"></div>
+    <label for="xpScope" data-i="xScope"></label><div class="row"><select class="inp" id="xpScope"></select></div>
+    <label data-i="xFmt"></label><div class="row"><span class="seg" id="xpFmt"><button data-v="csv" aria-pressed="true">CSV</button><button data-v="json" aria-pressed="false">JSON</button></span></div>
+   </div>
+   <div class="btns"><button class="btn pri" id="xpDl" data-i="xDl"></button><a class="btn" id="xpFull" data-i="xFull" download></a><span class="hint" id="xpMsg"></span></div></div>
+  </div>
+ </div>
+ <div class="mg" style="align-items:start">
+  <div class="panel"><div class="ph"><span data-i="xRawH"></span><span class="right" id="xRawRight"></span></div>
+   <div class="tblw" style="max-height:360px"><table class="tbl" id="xRaw"></table></div><div class="footnote" style="padding:6px 11px 10px" data-i="xRawNote"></div></div>
+  <div class="panel"><div class="ph"><span data-i="xArchH"></span></div>
+   <div class="pb"><ul class="xarch" id="xArch"></ul><div class="btns" id="xLinks"></div></div>
+   <div class="tblw" style="border-top:1px solid var(--line)"><table class="tbl" id="xFields"></table></div></div>
  </div>
 </section>
 </main>
@@ -421,6 +465,37 @@ const grad=c=>`linear-gradient(90deg,color-mix(in srgb,${c} 35%,transparent),${c
 /* 文案：每行 [中文, 日本語, English] */
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const W={
+tab7:['历史 · 下载','履歴 · ダウンロード','History · Download'],
+xSumH:['历史数据','履歴データ','Stored history'],
+xDays:['指数历史','指数の履歴','Index history'],xDaysU:['天','日','days'],
+xThemes:['主题','テーマ','Themes'],xThemesS:[n=>`当前上线 ${n} 个`,n=>`監視中 ${n}`,n=>`${n} live now`],
+xTickers:['标的行情','銘柄の株価','Ticker prices'],xTickersU:['个','銘柄','tickers'],xRowsS:[n=>`${n.toLocaleString()} 行`,n=>`${n.toLocaleString()} 行`,n=>`${n.toLocaleString()} rows`],
+xRawDays:['原始样本','生データ','Raw samples'],xRawS:[n=>`保留最近 ${n} 天`,n=>`直近 ${n} 日を保持`,n=>`last ${n} days kept`],
+xGen:[t=>`导出于 ${t}`,t=>`${t} 書き出し`,t=>`exported ${t}`],
+xHistH:['导出指数历史','指数履歴をエクスポート','Export index history'],xHistRight:['每天每个主题一行','1 日 × 1 テーマ = 1 行','one row per theme per day'],
+xPriceH:['导出行情','株価をエクスポート','Export prices'],xPriceRight:['映射标的的日线收盘价','対応銘柄の日足終値','daily closes of mapped tickers'],
+xRangeL:['日期','期間','Dates'],xScope:['范围','対象','Scope'],xFmt:['格式','形式','Format'],
+xAll:['全部主题','全テーマ','All themes'],xActive:['仅当前上线的主题','監視中のテーマのみ','Live themes only'],xOne:['单个主题','テーマを指定','Single theme'],
+xPAll:['全部标的','全銘柄','All tickers'],xPActive:['当前上线主题的标的','監視中テーマの銘柄','Tickers of live themes'],
+xOff:['已下线','終了','off'],
+xDl:['下载','ダウンロード','Download'],xFull:['完整 CSV','全期間 CSV','Full CSV'],
+xRowsMsg:[n=>`将导出 ${n.toLocaleString()} 行`,n=>`${n.toLocaleString()} 行を書き出します`,n=>`${n.toLocaleString()} rows`],
+xNoRows:['所选范围内没有数据','選択範囲にデータがありません','No rows in this selection'],
+xBusy:['准备中…','準備中…','Preparing…'],xErr:[e=>`读取失败：${e}`,e=>`読み込み失敗：${e}`,e=>`Failed: ${e}`],
+xRawH:['原始样本 · 按天下载','生データ · 日別ダウンロード','Raw samples by day'],
+xRawCols:[['日期','条数','大小','下载'],['日付','件数','サイズ','ダウンロード'],['Date','Items','Size','Download']],
+xRawNote:['每天抓到的全部热榜和新闻条目（标题、链接、排名、来源）。CSV 由浏览器即时转换；.jsonl.gz 为原始文件。更早的样本在月度存档里。','その日に取得したランキング・ニュースの全項目（見出し・リンク・順位・情報源）。CSV はブラウザで変換し、.jsonl.gz は元ファイルです。より古いデータは月次アーカイブにあります。','Every trending and news item collected that day (title, link, rank, source). CSV is converted in your browser; .jsonl.gz is the stored file. Older days are in the monthly archive.'],
+xNoGz:['此浏览器不支持解压，请下载 .jsonl.gz','このブラウザは解凍に非対応です。.jsonl.gz をダウンロードしてください','This browser cannot decompress; download the .jsonl.gz'],
+xArchH:['保存与存档','保存とアーカイブ','Storage and archive'],
+xArch:[n=>[`指数历史、行情：每次运行写入仓库，永久保存，主题下线后历史仍保留。`,`原始样本：仓库里保留最近 ${n} 天，用于修改配置后重算历史。`,`月度存档：每次运行把当月全部地区的原始样本和指数历史打包上传到 GitHub Releases，永久保存。`,`页面导出的 CSV 带 BOM，可直接用 Excel 打开。`],
+ n=>[`指数履歴・株価：実行のたびにリポジトリへ書き込み、永久保存。監視終了後も履歴は残ります。`,`生データ：リポジトリには直近 ${n} 日分を保持し、設定変更時の再計算に使います。`,`月次アーカイブ：実行のたびに当月の全地域の生データと指数履歴をまとめて GitHub Releases に保存します（永久）。`,`書き出す CSV は BOM 付きで、Excel でそのまま開けます。`],
+ n=>[`Index history and prices are written to the repository on every run and kept permanently, including themes that are no longer live.`,`Raw samples: the repository keeps the last ${n} days, used to re-score history after a configuration change.`,`Monthly archive: every run packs the month's raw samples and index history for all regions and uploads them to GitHub Releases, kept permanently.`,`Exported CSV files include a BOM so they open directly in Excel.`]],
+xArchBtn:['月度存档（Releases）','月次アーカイブ（Releases）','Monthly archive (Releases)'],xZipBtn:['下载整个仓库 ZIP','リポジトリ全体を ZIP','Whole repository (ZIP)'],xGhBtn:['GitHub 上的 daily.csv','GitHub の daily.csv','daily.csv on GitHub'],
+xFieldsCols:[['字段','含义'],['列','内容'],['Field','Meaning']],
+xFields:[{date:'日期（北京时间）',theme_id:'主题 ID',theme:'主题名',category:'板块',active:'当前是否上线（1 / 0）',idx:'指数 0–100（无样本为空）',zone:'档位：cold / normal / watch / high / extreme',c_mention:'提及量强度',c_spread:'跨平台扩散',c_expert:'专业视角',c_emotion:'情绪强度',c_commerce:'商业链路',mentions:'加权提及量',matched:'命中条数',sources:'命中的数据源',secid:'标的代码（东方财富格式）',yahoo:'Yahoo Finance 代码',name:'标的名称',market:'市场',themes:'映射到该标的的主题 ID',close:'收盘价（复权）'},
+ {date:'日付（北京時間）',theme_id:'テーマ ID',theme:'テーマ名',category:'セクター',active:'現在監視中か（1 / 0）',idx:'指数 0〜100（サンプルなしは空欄）',zone:'ゾーン：cold / normal / watch / high / extreme',c_mention:'言及量',c_spread:'クロスプラットフォーム拡散',c_expert:'専門家の関与',c_emotion:'感情強度',c_commerce:'商業導線',mentions:'加重言及量',matched:'ヒット件数',sources:'ヒットした情報源',secid:'銘柄コード（東方財富形式）',yahoo:'Yahoo Finance コード',name:'銘柄名',market:'市場',themes:'この銘柄に対応するテーマ ID',close:'終値（調整後）'},
+ {date:'Date (Beijing time)',theme_id:'Theme ID',theme:'Theme name',category:'Sector',active:'Live now (1 / 0)',idx:'Index 0–100 (blank when no data)',zone:'Zone: cold / normal / watch / high / extreme',c_mention:'Mention volume',c_spread:'Cross-platform spread',c_expert:'Expert involvement',c_emotion:'Emotional intensity',c_commerce:'Commercial links',mentions:'Weighted mentions',matched:'Matched items',sources:'Sources with matches',secid:'Ticker code (Eastmoney format)',yahoo:'Yahoo Finance symbol',name:'Ticker name',market:'Market',themes:'Theme IDs mapped to this ticker',close:'Close (adjusted)'}],
+xNone:['导出文件还没有生成，下一次自动运行后出现。','エクスポートファイルはまだありません。次回の自動実行後に表示されます。','Export files are not there yet; they appear after the next scheduled run.'],
 title:['HYPEMETER · 舆情热度仪','HYPEMETER · 世論ヒートメーター','HYPEMETER · Sentiment Heat Meter'],
 themeToLight:['切换到浅色主题','ライトテーマに切替','Switch to light theme'],themeToDark:['切换到深色主题','ダークテーマに切替','Switch to dark theme'],
 brandSub:['舆情热度仪 · 见顶预警终端','世論ヒートメーター · ピーク警報','Sentiment heat meter · peak early warning'],
@@ -736,9 +811,78 @@ function all(){T={};D.themes.forEach(t=>T[t.id]=t);kpis();method();score();
  $('loadErr').hidden=true;if(!T[S.a])S.a=[...D.themes].sort((a,b)=>iv(b)-iv(a))[0].id;alist();dash();mapping();thresh();outlook();radar()}
 async function load(){try{const r=await fetch('data/'+DATA[L]+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);D=await r.json();S.a=null;S.bt=null;$('loadErr').hidden=true;all();route()}
  catch(e){D=null;S.err=e.message;$('badge').textContent=tr('noData');$('badge').classList.add('bad');$('loadErr').hidden=false;$('loadMsg').textContent=tr('noDataMsg',e.message);document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'))}}
+
+/* ---------- 07 历史 · 下载 ---------- */
+const RG={zh:'cn',ja:'jp',en:'us'};
+const X={r:null,m:null,h:null,p:null};
+const xBase=()=>'data/export/'+RG[L]+'/';
+const kb=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+function pcsv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);out.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+ if(f||row.length){row.push(f);out.push(row)}return out}
+const cq=v=>{v=String(v??'');return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=(head,rows)=>'﻿'+[head,...rows].map(r=>r.map(cq).join(',')).join('\r\n')+'\r\n';
+function saveAs(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+async function xText(f){const r=await fetch(xBase()+f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
+async function xTable(k){if(!X[k]){const rows=pcsv(await xText(X.m[k==='h'?'history':'prices'].file)).filter(r=>r.length>1);X[k]={head:rows[0],rows:rows.slice(1)}}return X[k]}
+async function xLoad(){const r=RG[L];if(X.r!==r){X.r=r;X.m=X.h=X.p=null;
+  try{const res=await fetch(xBase()+'manifest.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw 0;X.m=await res.json()}catch(e){X.m=false}
+  if(X.r!==r)return;
+  if(X.m)try{await xTable('h')}catch(e){}}
+ xRender()}
+function xOpts(sel,items,keep){const v=sel.value;sel.innerHTML=items.map(([k,t,dis])=>dis?`<option disabled>${esc(t)}</option>`:`<option value="${esc(k)}">${esc(t)}</option>`).join('');if(keep&&[...sel.options].some(o=>o.value===v))sel.value=v}
+function xDates(a,b,lo,hi){[a,b].forEach(e=>{e.min=lo||'';e.max=hi||''});if(!a.value||a.value<lo||a.value>hi)a.value=lo||'';if(!b.value||b.value>hi||b.value<lo)b.value=hi||''}
+function xRender(){const m=X.m;
+ const none=!m;['xhDl','xpDl'].forEach(id=>$(id).disabled=none);
+ if(none){$('xSum').innerHTML=`<div style="grid-column:1/-1" class="empty">${X.m===null?esc(tr('loading')):esc(tr('xNone'))}</div>`;$('xGen').textContent='';$('xRaw').innerHTML='';$('xRawRight').textContent='';$('xArch').innerHTML='';$('xLinks').innerHTML='';$('xFields').innerHTML='';['xhFull','xpFull'].forEach(id=>$(id).removeAttribute('href'));return}
+ const H=m.history,act=m.themes.filter(t=>t.active).length,tn=t=>L==='zh'?t.name:(t['name_'+L]||t.name);
+ $('xGen').textContent=tr('xGen',md(m.generated_at)+' '+m.generated_at.slice(11,16));
+ $('xSum').innerHTML=[
+  [tr('xDays'),`${H.days}<small>${tr('xDaysU')}</small>`,H.first?`${H.first} – ${H.last}`:'—'],
+  [tr('xThemes'),`${m.themes.length}`,tr('xThemesS',act)],
+  [tr('xTickers'),`${m.prices.tickers}<small>${tr('xTickersU')}</small>`,tr('xRowsS',m.prices.rows)],
+  [tr('xRawDays'),`${m.raw.length}<small>${tr('xDaysU')}</small>`,tr('xRawS',m.raw_retention_days)]
+ ].map(([l,v,s])=>`<div><span class="l">${esc(l)}</span><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join('');
+ const th=m.themes.map(t=>[t.id,tn(t)+(t.active?'':' · '+tr('xOff'))]);
+ xOpts($('xhScope'),[['all',tr('xAll')],['active',tr('xActive')],['',`— ${tr('xOne')} —`,1],...th],1);
+ xOpts($('xpScope'),[['all',tr('xPAll')],['active',tr('xPActive')],['',`— ${tr('xOne')} —`,1],...m.themes.filter(t=>t.days_with_data).map(t=>[t.id,tn(t)+(t.active?'':' · '+tr('xOff'))])],1);
+ xDates($('xhFrom'),$('xhTo'),H.first,H.last);xDates($('xpFrom'),$('xpTo'),m.prices.first||H.first,m.prices.last||H.last);
+ $('xhFull').href=xBase()+H.file;$('xhFull').download=`hypemeter_${X.r}_history.csv`;$('xpFull').href=xBase()+m.prices.file;$('xpFull').download=`hypemeter_${X.r}_prices.csv`;
+ const cols=tr('xRawCols'),gz=typeof DecompressionStream!=='undefined';
+ $('xRawRight').textContent=tr('xRawS',m.raw_retention_days);
+ $('xRaw').innerHTML=`<thead><tr><th>${cols[0]}</th><th class="num">${cols[1]}</th><th class="num">${cols[2]}</th><th>${cols[3]}</th></tr></thead><tbody>`+(m.raw.length?m.raw.map(d=>`<tr><td class="mono">${d.date}</td><td class="num">${d.items.toLocaleString()}</td><td class="num">${kb(d.bytes)}</td><td><span class="btns" style="margin:0"><button class="btn" data-raw="${esc(d.file)}" data-d="${d.date}" ${gz?'':'disabled title="'+esc(tr('xNoGz'))+'"'}>CSV</button><a class="btn" href="${esc(xBase()+d.file)}" download="hypemeter_${X.r}_raw_${d.date}.jsonl.gz">.jsonl.gz</a></span></td></tr>`).join(''):`<tr><td colspan="4" class="empty">—</td></tr>`)+'</tbody>';
+ $('xArch').innerHTML=tr('xArch',m.raw_retention_days).map(x=>`<li>${esc(x)}</li>`).join('');
+ const gh=m.repo?`https://github.com/${m.repo}/blob/main/${X.r==='cn'?'data':'regions/'+X.r+'/data'}/daily.csv`:null;
+ $('xLinks').innerHTML=[[m.archive_url,'xArchBtn',1],[m.zip_url,'xZipBtn'],[gh,'xGhBtn']].filter(x=>x[0]).map(([u,k,p])=>`<a class="btn${p?' pri':''}" href="${esc(u)}" target="_blank" rel="noopener">${esc(tr(k))} ↗</a>`).join('');
+ const fc=tr('xFieldsCols'),fd=tr('xFields');
+ const fr=(file,fs)=>`<tr><td colspan="2" class="mono" style="color:var(--dim2);font-size:10.5px">${file}</td></tr>`+fs.map(f=>`<tr><td class="mono">${f}</td><td>${esc(fd[f]||'')}</td></tr>`).join('');
+ $('xFields').innerHTML=`<thead><tr><th>${fc[0]}</th><th>${fc[1]}</th></tr></thead><tbody>`+fr('history.csv',H.fields)+fr('prices.csv',m.prices.fields.filter(f=>f!=='date'))+'</tbody>';
+ xCount()}
+function xSel(kind){const m=X.m,sc=$(kind==='h'?'xhScope':'xpScope').value,act=new Set(m.themes.filter(t=>t.active).map(t=>t.id));
+ const from=$(kind==='h'?'xhFrom':'xpFrom').value,to=$(kind==='h'?'xhTo':'xpTo').value,T_=X[kind];if(!T_)return null;
+ const ci=n=>T_.head.indexOf(n),di=ci('date'),ti=ci(kind==='h'?'theme_id':'themes');
+ const okT=kind==='h'?(v=>sc==='all'||(sc==='active'?act.has(v):v===sc)):(v=>{if(sc==='all')return true;const ids=v.split('|');return sc==='active'?ids.some(i=>act.has(i)):ids.includes(sc)});
+ return{head:T_.head,rows:T_.rows.filter(r=>(!from||r[di]>=from)&&(!to||r[di]<=to)&&okT(r[ti]))}}
+const FMT={h:'csv',p:'csv'};
+function xCount(){const s=X.h&&xSel('h');$('xhMsg').textContent=s?(s.rows.length?tr('xRowsMsg',s.rows.length):tr('xNoRows')):'';if(X.p){const p=xSel('p');$('xpMsg').textContent=p.rows.length?tr('xRowsMsg',p.rows.length):tr('xNoRows')}else $('xpMsg').textContent=''}
+const NUMF=new Set(['idx','c_mention','c_spread','c_expert','c_emotion','c_commerce','mentions','matched','active','close']);
+async function xDl(kind){const msg=$(kind==='h'?'xhMsg':'xpMsg');if(!X.m)return;msg.textContent=tr('xBusy');
+ try{await xTable(kind);const s=xSel(kind);if(!s.rows.length){msg.textContent=tr('xNoRows');return}
+  const di=s.head.indexOf('date'),ds=s.rows.map(r=>r[di]).sort(),name=`hypemeter_${X.r}_${kind==='h'?'history':'prices'}_${ds[0]}_${ds[ds.length-1]}`;
+  if(FMT[kind]==='json')saveAs(name+'.json',JSON.stringify(s.rows.map(r=>Object.fromEntries(s.head.map((h,i)=>[h,NUMF.has(h)?(r[i]===''?null:+r[i]):h==='sources'||h==='themes'?r[i].split('|').filter(Boolean):r[i]]))),null,1),'application/json');
+  else saveAs(name+'.csv',toCSV(s.head,s.rows),'text/csv;charset=utf-8');
+  msg.textContent=tr('xRowsMsg',s.rows.length)}catch(e){msg.textContent=tr('xErr',e.message||e)}}
+async function xRaw(btn){const f=btn.dataset.raw,d=btn.dataset.d,old='CSV';let err=null;btn.disabled=true;btn.textContent='…';btn.title='';
+ try{const r=await fetch(xBase()+f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);let buf=new Uint8Array(await r.arrayBuffer());
+  if(buf[0]===0x1f&&buf[1]===0x8b)buf=new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const items=new TextDecoder().decode(buf).split('\n').filter(x=>x.trim()).map(x=>JSON.parse(x)),nm_=D?srcNames('full'):{};
+  const head=['date','src','source','title','url','rank','heat','seen','weight','role','desc'];
+  saveAs(`hypemeter_${X.r}_raw_${d}.csv`,toCSV(head,items.map(it=>[d,it.src,nm_[it.src]||it.src,it.title,it.url||'',it.rank??'',it.heat??'',it.seen??'',it.w??'',it.role||'',it.desc||''])),'text/csv;charset=utf-8')}
+ catch(e){err=e;btn.title=tr('xErr',e.message||e)}finally{btn.disabled=false;btn.textContent=err?'!':old}}
 function setLang(l){if(!LS.includes(l))return;const changed=l!==L;L=l;try{localStorage.setItem('xhs-lang',l)}catch(e){}statics();if(changed)load();else if(D)all()}
-const PN=['dash','mapping','threshold','outlook','radar','method'];
-function route(){if(!D)return;const h=location.hash.slice(1);let k=PN.includes(h)?h:'dash';if(!D.themes.length)k='method';PN.forEach(p=>$('p-'+p).classList.toggle('on',p===k));document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));requestAnimationFrame(()=>{draw();rdraw();satDraw()})}
+const PN=['dash','mapping','threshold','outlook','radar','method','data'];
+function route(){if(!D)return;const h=location.hash.slice(1);let k=PN.includes(h)?h:'dash';if(!D.themes.length&&k!=='data')k='method';if(k==='data')xLoad();PN.forEach(p=>$('p-'+p).classList.toggle('on',p===k));document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));requestAnimationFrame(()=>{draw();rdraw();satDraw()})}
 const seg=(id,key,fn,num)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;S[key]=num?+b.dataset.v:b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn()});
 window.addEventListener('hashchange',route);
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
@@ -753,6 +897,10 @@ $('refresh').addEventListener('click',e=>{const b=e.currentTarget;b.classList.re
 $('msRun').addEventListener('click',score);$('msClr').addEventListener('click',()=>{$('ms').value='';score()});
 $('msCopy').addEventListener('click',async()=>{const t='# '+new Date().toLocaleDateString('zh-CN')+'\n'+$('ms').value.trim()+'\n';try{await navigator.clipboard.writeText(t);$('msMsg').textContent=tr('msCopied')}catch(e){$('msMsg').textContent=tr('msCopyFail')}});
 $('kws').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const t=$('ms');t.value=(t.value?t.value.replace(/\s*$/,'')+'\n':'')+b.dataset.k;t.focus()});
+['xhFrom','xhTo','xhScope','xpFrom','xpTo','xpScope'].forEach(id=>$(id).addEventListener('change',xCount));
+[['xhFmt','h'],['xpFmt','p']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FMT[k]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('xhDl').addEventListener('click',()=>xDl('h'));$('xpDl').addEventListener('click',async()=>{await xDl('p');xCount()});
+$('xRaw').addEventListener('click',e=>{const b=e.target.closest('button[data-raw]');if(b)xRaw(b)});
 statics();load();
 }
 </script>

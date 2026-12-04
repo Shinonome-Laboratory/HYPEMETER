@@ -4,7 +4,7 @@
 
 <p><b>Daily sentiment-heat index for market themes</b> — turns public trending lists and news into a backtestable 0–100 index for China, Japan and the US</p>
 
-<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-16%20unittest-e05d9f" alt="test 16 unittest"></p>
+<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-17%20unittest-e05d9f" alt="test 17 unittest"></p>
 
 <p><a href="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml"><img src="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml/badge.svg" alt="update-index"></a>
 <a href="https://shinonome-laboratory.github.io/HYPEMETER/"><img src="https://img.shields.io/badge/live-shinonome--laboratory.github.io%2FHYPEMETER-ff4d6d" alt="live page"></a></p>
@@ -88,6 +88,7 @@ HYPEMETER 每天定时抓取公开热榜和新闻，按主题统计讨论热度�
 | 04 未来 7 / 15 / 30 天 | 触及极端区的概率、催化剂日历、行动清单 |
 | 05 危机雷达 | 高位且加速的主题、板块共振提示、共同暴露的标的 |
 | 06 数据接入 · 方法论 | 主题自动发现、抓取排程、数据源运行状态、权重、手动样本 |
+| 07 历史 · 下载 | 按日期和主题导出指数历史与行情（CSV / JSON）、按天下载原始样本、月度存档入口 |
 
 ### 自动更新流程
 
@@ -98,7 +99,7 @@ GitHub Actions 每天北京时间 08:05 / 14:05 / 21:05 / 23:05 运行（东京�
 3. **打分**：所有主题计算当天指数，写入历史表。
 4. **选题**：按近 7 天热度决定上线 / 下线。
 5. **行情**：从 Yahoo Finance 拉取标的日线，东方财富作为备用；6 小时内更新过的直接用缓存。
-6. **发布**：生成页面数据，连同历史提交回仓库，并部署到 GitHub Pages。
+6. **发布**：生成页面数据，连同历史提交回仓库；生成下载用的导出文件，把当月原始样本存档到 GitHub Releases，然后部署到 GitHub Pages。
 
 修改配置或代码后推送，工作流会用已保存的原始样本重新计算全部历史并重新部署。
 
@@ -110,6 +111,23 @@ GitHub Actions 每天北京时间 08:05 / 14:05 / 21:05 / 23:05 运行（东京�
 | 第 7 天 | 7 日变化、概率预判、自动选题完全生效 |
 | 第 30 天 | 30 日变化、历史分位 |
 | 约 7 周 | 阈值统计、命中率（几个月后才有统计意义） |
+
+### 历史数据 · 保存与下载
+
+| 数据 | 保存位置 | 保留多久 |
+|---|---|---|
+| 指数历史（每天每个主题的指数、五项构件、提及量、来源） | 仓库 `daily.csv` | 永久，主题下线后仍保留 |
+| 标的日线行情 | 仓库 `data/prices/` | 永久 |
+| 原始样本（每天抓到的全部条目） | 仓库 `raw/` | 最近 120 天，用于修改配置后重算 |
+| 月度存档（当月全部地区的原始样本 + 指数历史） | [GitHub Releases · data-archive](https://github.com/Shinonome-Laboratory/HYPEMETER/releases/tag/data-archive) | 永久，每次运行覆盖当月文件 |
+
+页面的 **07 历史 · 下载** 按当前地区提供：
+- **指数历史**：选日期范围和主题（全部 / 仅上线 / 单个），导出 CSV 或 JSON。
+- **行情**：映射标的的日线收盘价，同样可按日期和主题筛选。
+- **原始样本**：按天下载，CSV 由浏览器即时转换，也可下载原始 `.jsonl.gz`。
+- **存档入口**：月度存档、整个仓库 ZIP、GitHub 上的 `daily.csv`。
+
+导出的 CSV 带 BOM，可以直接用 Excel 打开。Google 新闻检索的条目只保存标题，不存跳转链接，以控制仓库体积。
 
 ### 快速开始
 
@@ -129,6 +147,7 @@ python -m xhs_index.run --region jp --no-market   # 跳过行情
 python -m xhs_index.run --region us --rebuild     # 用已保存的原始样本重算历史
 python -m unittest discover -s tests -t .  # 离线测试
 python -m xhs_index.calibrate              # 查看各构件分布，用于调参
+python -m xhs_index.export --out site/data/export   # 生成页面下载用的导出文件
 ```
 
 ### 配置
@@ -155,9 +174,10 @@ xhs_index/
   analytics.py          分档、信号对账、预判、雷达
   store.py              原始样本与历史表
   run.py                单个地区的完整流程
+  export.py             下载用导出文件、月度存档
 data/                   中国版的原始样本、历史表、行情缓存
 regions/{jp,us}/data/   日本、美国版的数据
-site/                   单页前端；site/data/latest*.json 为页面数据
+site/                   单页前端；site/data/latest*.json 为页面数据，site/data/export/ 为部署时生成的下载文件
 tests/                  离线测试与样本
 ```
 
@@ -247,6 +267,7 @@ Each theme's index is a weighted blend of five components:
 | 04 Next 7/15/30 days | Odds of reaching the extreme zone, catalyst calendar, action checklist |
 | 05 Crisis radar | Themes that are high and accelerating, sector resonance, shared exposure |
 | 06 Data · Methodology | Auto theme discovery, run schedule, per-source status, weights, manual samples |
+| 07 History · Download | Export index history and prices by date range and theme (CSV / JSON), raw samples by day, monthly archive |
 
 ### Automatic update pipeline
 
@@ -257,7 +278,7 @@ GitHub Actions runs daily at 00:05 / 06:05 / 13:05 / 15:05 UTC (08:05 / 14:05 / 
 3. **Score**: compute today's index for every theme and write it to the history table.
 4. **Select**: decide which themes go live or drop out based on 7-day heat.
 5. **Prices**: daily bars from Yahoo Finance, with Eastmoney as backup; tickers refreshed within 6 hours use the cache.
-6. **Publish**: build the page data, commit it with the history back to the repository and deploy to GitHub Pages.
+6. **Publish**: build the page data and commit it with the history; write the download files, archive the month's raw samples to GitHub Releases, then deploy to GitHub Pages.
 
 Pushing a change to the configuration or code re-scores the full history from stored raw samples and redeploys.
 
@@ -269,6 +290,23 @@ Pushing a change to the configuration or code re-scores the full history from st
 | Day 7 | 7-day change, probability outlook, auto theme selection fully active |
 | Day 30 | 30-day change, historical percentile |
 | About 7 weeks | Threshold statistics and hit rate (months before they mean much) |
+
+### History data · storage and download
+
+| Data | Where | Kept for |
+|---|---|---|
+| Index history (daily index, components, mentions and sources per theme) | `daily.csv` in the repository | Permanently, including themes no longer live |
+| Daily ticker prices | `data/prices/` in the repository | Permanently |
+| Raw samples (every item collected each day) | `raw/` in the repository | Last 120 days, used to re-score after a configuration change |
+| Monthly archive (raw samples + index history for all regions) | [GitHub Releases · data-archive](https://github.com/Shinonome-Laboratory/HYPEMETER/releases/tag/data-archive) | Permanently; the current month is overwritten on every run |
+
+Page **07 History · Download** offers, for the region on screen:
+- **Index history**: pick a date range and themes (all / live only / one), export as CSV or JSON.
+- **Prices**: daily closes of the mapped tickers, filtered the same way.
+- **Raw samples**: one file per day, converted to CSV in the browser or downloaded as the stored `.jsonl.gz`.
+- **Archive links**: the monthly archive, the whole repository as ZIP, and `daily.csv` on GitHub.
+
+Exported CSV files include a BOM so they open directly in Excel. Google News search results are stored as titles only, without their redirect links, to keep the repository small.
 
 ### Getting started
 
@@ -288,6 +326,7 @@ python -m xhs_index.run --region jp --no-market   # skip prices
 python -m xhs_index.run --region us --rebuild     # re-score history from stored raw samples
 python -m unittest discover -s tests -t .  # offline tests
 python -m xhs_index.calibrate              # inspect component distributions to tune parameters
+python -m xhs_index.export --out site/data/export   # build the page's download files
 ```
 
 ### Configuration
@@ -314,9 +353,10 @@ xhs_index/
   analytics.py          zones, signal checks, outlook, radar
   store.py              raw samples and the history table
   run.py                the full pipeline for one region
+  export.py             download files and monthly archive
 data/                   China raw samples, history table and price cache
 regions/{jp,us}/data/   Japan and US data
-site/                   single-page front end; site/data/latest*.json is the page data
+site/                   single-page front end; site/data/latest*.json is the page data, site/data/export/ holds download files built at deploy time
 tests/                  offline tests and fixtures
 ```
 
@@ -406,6 +446,7 @@ HYPEMETER は公開されている急上昇ランキングやニュースを毎�
 | 04 今後 7 / 15 / 30 日 | 極端ゾーン到達確率、カタリストカレンダー、アクションリスト |
 | 05 危機レーダー | 高水準かつ加速中のテーマ、セクター共振、共通エクスポージャー |
 | 06 データ · 方法論 | テーマ自動発見、取得スケジュール、情報源の稼働状況、ウェイト、手動サンプル |
+| 07 履歴 · ダウンロード | 期間・テーマを指定して指数履歴と株価を書き出し（CSV / JSON）、生データの日別ダウンロード、月次アーカイブ |
 
 ### 自動更新の流れ
 
@@ -416,7 +457,7 @@ GitHub Actions が毎日日本時間 09:05 / 15:05 / 22:05 / 00:05（北京時�
 3. **採点**：全テーマの当日指数を計算し、履歴表に書き込みます。
 4. **選定**：直近 7 日の熱度で監視の開始 / 終了を決めます。
 5. **株価**：Yahoo Finance から日足を取得し、東方財富を予備に使用。6 時間以内に更新済みならキャッシュを使います。
-6. **公開**：ページ用データを生成し、履歴とともにリポジトリへコミットして GitHub Pages にデプロイします。
+6. **公開**：ページ用データを生成して履歴とともにリポジトリへコミット。ダウンロード用ファイルを書き出し、当月の生データを GitHub Releases にアーカイブしてから GitHub Pages にデプロイします。
 
 設定やコードを変更してプッシュすると、保存済みの生データから全履歴を再計算して再デプロイします。
 
@@ -428,6 +469,23 @@ GitHub Actions が毎日日本時間 09:05 / 15:05 / 22:05 / 00:05（北京時�
 | 7 日目 | 7 日変化、確率予測、テーマ自動選定が本格稼働 |
 | 30 日目 | 30 日変化、過去分位 |
 | 約 7 週間 | 閾値統計、的中率（統計的に意味を持つには数か月） |
+
+### 履歴データ · 保存とダウンロード
+
+| データ | 保存場所 | 保存期間 |
+|---|---|---|
+| 指数履歴（テーマごとの日次指数・構成要素・言及量・情報源） | リポジトリ `daily.csv` | 永久（監視終了後も保持） |
+| 銘柄の日足 | リポジトリ `data/prices/` | 永久 |
+| 生データ（その日に取得した全項目） | リポジトリ `raw/` | 直近 120 日（設定変更時の再計算用） |
+| 月次アーカイブ（当月の全地域の生データ＋指数履歴） | [GitHub Releases · data-archive](https://github.com/Shinonome-Laboratory/HYPEMETER/releases/tag/data-archive) | 永久（実行のたびに当月分を上書き） |
+
+ページの **07 履歴 · ダウンロード** では、表示中の地域について次を提供します。
+- **指数履歴**：期間とテーマ（全テーマ / 監視中のみ / 1 テーマ）を指定して CSV または JSON で書き出し。
+- **株価**：対応銘柄の日足終値。同じく期間とテーマで絞り込めます。
+- **生データ**：日別にダウンロード。CSV はブラウザで変換し、元の `.jsonl.gz` も取得できます。
+- **アーカイブ**：月次アーカイブ、リポジトリ全体の ZIP、GitHub 上の `daily.csv`。
+
+書き出す CSV は BOM 付きで、Excel でそのまま開けます。Google ニュース検索の項目は見出しのみを保存し、転送用リンクは保存しません（リポジトリ容量の抑制のため）。
 
 ### はじめかた
 
@@ -447,6 +505,7 @@ python -m xhs_index.run --region jp --no-market   # 株価取得を省略
 python -m xhs_index.run --region us --rebuild     # 保存済み生データから履歴を再計算
 python -m unittest discover -s tests -t .  # オフラインテスト
 python -m xhs_index.calibrate              # 構成要素の分布を確認してパラメータ調整
+python -m xhs_index.export --out site/data/export   # ページのダウンロード用ファイルを生成
 ```
 
 ### 設定
@@ -473,9 +532,10 @@ xhs_index/
   analytics.py          ゾーン、シグナル照合、予測、レーダー
   store.py              生データと履歴表
   run.py                1 地域分の全処理
+  export.py             ダウンロード用ファイル、月次アーカイブ
 data/                   中国版の生データ、履歴表、株価キャッシュ
 regions/{jp,us}/data/   日本版・米国版のデータ
-site/                   単一ページのフロントエンド。site/data/latest*.json がページ用データ
+site/                   単一ページのフロントエンド。site/data/latest*.json がページ用データ、site/data/export/ はデプロイ時に生成するダウンロード用ファイル
 tests/                  オフラインテストとサンプル
 ```
 
