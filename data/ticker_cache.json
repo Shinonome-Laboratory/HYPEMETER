@@ -1,0 +1,44 @@
+{
+ "minimax": {
+  "t": 1796377886.1626916,
+  "tickers": [
+   {
+    "secid": "yf.0100.HK",
+    "name": "MINIMAX-W",
+    "market": "港股"
+   },
+   {
+    "secid": "yf.E5A.F",
+    "name": "MINIMAX GROUP INC.            R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.E5A.MU",
+    "name": "MINIMAX GROUP INC.            R",
+    "market": "美股"
+   }
+  ]
+ },
+ "mate": {
+  "t": 1796377886.6819162,
+  "tickers": [
+   {
+    "secid": "yf.MATE",
+    "name": "Man Active Trend Enhanced ETF",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "qwen4": {
+  "t": 1796377887.1439424,
+  "tickers": []
+ },
+ "anthropic": {
+  "t": 1796377887.6139832,
+  "tickers": []
+ },
+ "viper": {
+  "t": 1796377888.0837643,
+  "tickers": []
+ }
+}

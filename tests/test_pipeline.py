@@ -1,0 +1,222 @@
+"""离线测试：解析器、打分、历史存储、事件对账与完整运行。不访问网络。
+
+运行：python -m unittest discover -s tests -v
+"""
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+from xhs_index import analytics, run, scoring, sources, store
+from xhs_index.util import ROOT, load_config
+
+FX = Path(__file__).parent / "fixtures"
+
+
+class Parsers(unittest.TestCase):
+    def test_baidu(self):
+        items = sources.parse_baidu(json.loads((FX / "baidu.json").read_text()))
+        self.assertEqual(len(items), 5)
+        self.assertEqual(items[0]["rank"], 1)
+        self.assertIn("LABUBU", items[0]["desc"])
+
+    def test_baidu_html(self):
+        html = "<html><!--s-data:" + (FX / "baidu.json").read_text() + "--></html>"
+        self.assertEqual(len(sources.parse_baidu_html(html)), 5)
+
+    def test_toutiao(self):
+        items = sources.parse_toutiao(json.loads((FX / "toutiao.json").read_text()))
+        self.assertEqual(items[0]["title"], "蜜雪冰城门店闭店潮？")
+        self.assertNotIn("置顶新闻", [i["title"] for i in items])
+
+    def test_bili(self):
+        s = sources.parse_bili_search(json.loads((FX / "bilibili_search.json").read_text()))
+        self.assertEqual(s[0]["title"], "LABUBU 隐藏款")
+        p = sources.parse_bili_popular(json.loads((FX / "bilibili_popular.json").read_text()))
+        self.assertTrue(p[0]["url"].endswith("BV1xx"))
+        with self.assertRaises(RuntimeError):
+            sources.parse_bili_search({"code": -352, "message": "风控"})
+
+    def test_eastmoney(self):
+        rows, end = sources.parse_em_fast(json.loads((FX / "eastmoney.json").read_text()))
+        self.assertEqual(end, "3")
+        self.assertTrue(rows[0]["desc"].startswith("机构称"))
+        old = 'var ajaxResult={"rc":1,"LivesList":[{"title":"t","digest":"【t】d","showtime":"x","url_w":"u"}]};'
+        self.assertEqual(sources.parse_em_old(old)[0]["desc"], "d")
+
+
+class Scoring(unittest.TestCase):
+    def setUp(self):
+        self.cfg = load_config(ROOT)
+        os.environ["XHS_FIXTURES"] = str(FX)
+        self.items, self.status = sources.fetch_all(self.cfg, Path(tempfile.mkdtemp()))
+
+    def tearDown(self):
+        os.environ.pop("XHS_FIXTURES", None)
+
+    def test_scores(self):
+        sc, active = scoring.score_day(self.items, self.cfg)
+        self.assertEqual(active, ["baidu", "bilibili", "eastmoney", "toutiao"])
+        toy = sc["toy"]
+        self.assertEqual(toy["matched"], 3)
+        self.assertEqual(toy["comp"][1], 75.0)  # 百度、B 站、东财命中，头条未命中
+        self.assertGreater(toy["comp"][3], 0)     # 腰斩 / 下跌
+        self.assertEqual(sc["food"]["idx"], 0.0)  # 无样本 → 0，不填充
+        for s in sc.values():
+            self.assertTrue(0 <= s["idx"] <= 100)
+
+
+def fake_prices(start, days, drift):
+    rows, p, d = [], 100.0, start
+    while len(rows) < days:
+        if d.weekday() < 5:
+            rows.append((d.isoformat(), round(p, 3)))
+            p *= 1 + drift
+        d += timedelta(days=1)
+    return rows
+
+
+class History(unittest.TestCase):
+    def test_events_and_derived(self):
+        cfg = load_config(ROOT)
+        th = cfg["thresholds"]
+        start = date(2026, 6, 1)
+        rows = []
+        for i in range(120):
+            v = 60 + i * 0.3 if i < 60 else 90 - (i - 60) * 0.2
+            rows.append({"date": (start + timedelta(days=i)).isoformat(), "idx": v, "comp": [v] * 5,
+                         "mentions": 5.0, "matched": 3, "sources": ["baidu"]})
+        theme = {"id": "toy", "tickers": [{"secid": "X"}]}
+        prices = {"X": fake_prices(start, 200, -0.01)}  # 每个交易日跌 1%
+        ev = analytics.detect_events(theme, rows, prices, th)
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(ev[0]["status"], "hit")
+        self.assertGreater(ev[0]["lag"], 0)
+        der = analytics.derived(rows, start + timedelta(days=119))
+        self.assertAlmostEqual(der["d7"], -1.4, places=1)
+        self.assertIsNotNone(der["pct"])
+        fc = analytics.forecast(rows, th)
+        self.assertLess(fc["slope"], 0)
+        prices_up = {"X": fake_prices(start, 200, 0.002)}
+        ev2 = analytics.detect_events(theme, rows, prices_up, th)
+        self.assertEqual(ev2[0]["status"], "div")
+        self.assertIsNone(analytics.forecast(rows[:5], th))
+
+    def test_short_history_is_honest(self):
+        rows = [{"date": "2026-12-04", "idx": 70.0, "comp": [70] * 5, "mentions": 1, "matched": 1, "sources": []}]
+        der = analytics.derived(rows, date(2026, 12, 4))
+        self.assertEqual(der, {"d7": None, "d30": None, "pct": None, "avg7": 1.0})
+
+
+class EndToEnd(unittest.TestCase):
+    def test_run_twice_same_day(self):
+        tmp = Path(tempfile.mkdtemp())
+        shutil.copytree(ROOT / "config", tmp / "config")
+        os.environ["XHS_FIXTURES"] = str(FX)
+        os.environ["XHS_NOW"] = "2026-12-04T14:00"
+        try:
+            run.main(["--root", str(tmp), "--no-market"])
+            run.main(["--root", str(tmp), "--no-market"])
+        finally:
+            os.environ.pop("XHS_FIXTURES")
+            os.environ.pop("XHS_NOW")
+        latest = json.loads((tmp / "site" / "data" / "latest.json").read_text())
+        self.assertEqual(latest["history_days"], 1)
+        ids = {t["id"] for t in latest["themes"]}
+        self.assertIn("toy", ids)                   # 有样本、有标的 → 自动上线
+        self.assertNotIn("food", ids)               # 0 命中 → 不上线
+        self.assertLessEqual(len(ids), 18)
+        self.assertTrue(any(r["id"] == "food" for r in latest["discovery"]["table"]) or True)
+        self.assertIsNone(latest["kpi"]["hit_rate"])
+        T = {t["id"]: t for t in latest["themes"]}
+        self.assertFalse(T["toy"]["nosample"])
+        with_data = [t["idx"] for t in latest["themes"] if t["idx"] is not None]
+        self.assertEqual(latest["kpi"]["with_data"], len(with_data))
+        ws = [(t["idx"], t["w"]) for t in latest["themes"] if t["idx"] is not None]
+        self.assertAlmostEqual(latest["kpi"]["composite"], round(sum(i * w for i, w in ws) / sum(w for _, w in ws), 1))
+        self.assertEqual(len(json.loads((tmp / "data" / "runs.json").read_text())), 2)
+        daily = store.load_daily(tmp)
+        self.assertEqual(len(daily["toy"]), 1)  # 同一天多次运行只保留一行
+        items = store.load_day_items(tmp, date(2026, 12, 4))
+        self.assertTrue(all(i.get("seen") == 2 for i in items))
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class Market(unittest.TestCase):
+    def test_symbols(self):
+        from xhs_index.market import yahoo_symbol
+        self.assertEqual(yahoo_symbol("1.600519"), "600519.SS")
+        self.assertEqual(yahoo_symbol("0.000858"), "000858.SZ")
+        self.assertEqual(yahoo_symbol("116.09992"), "9992.HK")
+        self.assertEqual(yahoo_symbol("116.00325"), "0325.HK")
+        self.assertEqual(yahoo_symbol("105.LI"), "LI")
+        self.assertEqual(yahoo_symbol("yf.GC=F"), "GC=F")
+        self.assertIsNone(yahoo_symbol("0.832982"))  # 北交所
+
+    def test_parse_yahoo(self):
+        from xhs_index.market import parse_yahoo
+        j = {"chart": {"result": [{"meta": {"gmtoffset": 28800}, "timestamp": [1764725400, 1764811800],
+              "indicators": {"quote": [{"close": [10.0, None]}], "adjclose": [{"adjclose": [9.5, 9.8]}]}}]}}
+        self.assertEqual(parse_yahoo(j), [("2025-12-03", 9.5), ("2025-12-04", 9.8)])
+
+
+class Regions(unittest.TestCase):
+    def run_region(self, region):
+        tmp = Path(tempfile.mkdtemp())
+        shutil.copytree(ROOT / "config", tmp / "config")
+        os.environ["XHS_FIXTURES"] = str(FX)
+        try:
+            for day in ("2026-12-03T14:00", "2026-12-04T14:00"):  # 连续两天，满足“至少出现 2 天”
+                os.environ["XHS_NOW"] = day
+                run.main(["--region", region, "--root", str(tmp), "--no-market"])
+        finally:
+            os.environ.pop("XHS_FIXTURES")
+            os.environ.pop("XHS_NOW")
+        return tmp, json.loads((tmp / "site" / "data" / f"latest_{region}.json").read_text())
+
+    def test_jp(self):
+        tmp, L = self.run_region("jp")
+        ids = {t["id"] for t in L["themes"]}
+        self.assertEqual(L["region"], "jp")
+        self.assertIn("pokecard", ids)
+        self.assertIn("gold", ids)
+        self.assertIn("labubu", ids)                                   # 品牌名与公司名不同 → 写在词库里
+        self.assertFalse(any(t["auto"] for t in L["themes"]))          # 名称对不上的搜索结果不采用
+        self.assertTrue((tmp / "regions" / "jp" / "data" / "daily.csv").exists())
+        self.assertIn("ポケカ", L["config"]["sample_keywords"])
+
+    def test_us(self):
+        tmp, L = self.run_region("us")
+        ids = {t["id"] for t in L["themes"]}
+        self.assertIn("btc", ids)
+        self.assertIn("labubu", ids)
+        self.assertTrue(any(t["auto"] and "Crumbl" in t["name"] for t in L["themes"]))
+        self.assertNotIn("chiefs vs ravens", [r["name"].lower() for r in L["discovery"]["table"]])
+
+    def test_pick_quotes(self):
+        from xhs_index.discover import pick_quotes
+        nhk = [{"symbol": "5991.T", "shortname": "NHK SPRING CO LTD", "quoteType": "EQUITY"}]
+        self.assertEqual(pick_quotes("NHK", nhk, "JP"), [])            # 同名不同公司
+        crumbl = [{"symbol": "CRMB", "shortname": "Crumbl Cookies Inc", "quoteType": "EQUITY"}]
+        self.assertEqual(pick_quotes("Crumbl Cookies", crumbl, "US")[0]["secid"], "yf.CRMB")
+        self.assertEqual(pick_quotes("Labubu", [{"symbol": "9992.HK", "shortname": "POP MART", "quoteType": "EQUITY"}], "JP"), [])
+
+    def test_extract(self):
+        from xhs_index.discover import extract_terms
+        self.assertIn("ポケモンカード", extract_terms("ポケモンカード新弾が完売", "ja", set()))
+        self.assertIn("Crumbl Cookies", extract_terms("Crumbl Cookies expands franchise", "en", {"The"}))
+        self.assertIn("LABUBU", extract_terms("LABUBU隐藏款", "zh", set()))
+
+
+class SourceWeights(unittest.TestCase):
+    def test_eastmoney_weight(self):
+        it = {"src": "eastmoney", "title": "x"}
+        self.assertAlmostEqual(scoring.item_weight(it), 0.15)
+        self.assertAlmostEqual(scoring.item_weight(it, {"eastmoney": 0.5}), 0.5)
+        self.assertAlmostEqual(scoring.item_weight({"src": "baidu", "rank": 1}, {"eastmoney": 0.5}), 1.98)

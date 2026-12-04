@@ -1,0 +1,52 @@
+{
+ "x_e1b0dd23": {
+  "id": "x_e1b0dd23",
+  "name": "MiniMax",
+  "keywords": [
+   "MiniMax"
+  ],
+  "aliases": [
+   "MiniMax"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.0100.HK",
+    "name": "MINIMAX-W",
+    "market": "港股"
+   },
+   {
+    "secid": "yf.E5A.F",
+    "name": "MINIMAX GROUP INC.            R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.E5A.MU",
+    "name": "MINIMAX GROUP INC.            R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-04"
+ },
+ "x_7c13aea4": {
+  "id": "x_7c13aea4",
+  "name": "Mate",
+  "keywords": [
+   "Mate"
+  ],
+  "aliases": [
+   "Mate"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MATE",
+    "name": "Man Active Trend Enhanced ETF",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-04"
+ }
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "at": "2026-12-04T16:29:51+08:00",
+  "ok": true,
+  "items": 2661,
+  "sources": [
+   {
+    "id": "trends",
+    "name": "Google 急上昇",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.3
+   },
+   {
+    "id": "hatena",
+    "name": "はてブ 人気",
+    "count": 40,
+    "ok": true,
+    "error": null,
+    "secs": 0.3
+   },
+   {
+    "id": "gnews_top",
+    "name": "Google ニュース",
+    "count": 30,
+    "ok": true,
+    "error": null,
+    "secs": 0.3
+   },
+   {
+    "id": "yahoo_top",
+    "name": "Yahoo!ニュース",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 0.8
+   },
+   {
+    "id": "nhk",
+    "name": "NHK 主要",
+    "count": 7,
+    "ok": true,
+    "error": null,
+    "secs": 1.0
+   },
+   {
+    "id": "yahoo_biz",
+    "name": "Yahoo!ニュース 経済",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 0.2
+   },
+   {
+    "id": "nhk_biz",
+    "name": "NHK 経済",
+    "count": 60,
+    "ok": true,
+    "error": null,
+    "secs": 0.0
+   }
+  ]
+ },
+ {
+  "at": "2026-12-04T17:51:30+08:00",
+  "ok": true,
+  "items": 2703,
+  "sources": [
+   {
+    "id": "trends",
+    "name": "Google 急上昇",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.2
+   },
+   {
+    "id": "hatena",
+    "name": "はてブ 人気",
+    "count": 40,
+    "ok": true,
+    "error": null,
+    "secs": 0.5
+   },
+   {
+    "id": "gnews_top",
+    "name": "Google ニュース",
+    "count": 30,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "yahoo_top",
+    "name": "Yahoo!ニュース",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 0.4
+   },
+   {
+    "id": "nhk",
+    "name": "NHK 主要",
+    "count": 7,
+    "ok": true,
+    "error": null,
+    "secs": 1.4
+   },
+   {
+    "id": "yahoo_biz",
+    "name": "Yahoo!ニュース 経済",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "nhk_biz",
+    "name": "NHK 経済",
+    "count": 60,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   }
+  ]
+ }
+]

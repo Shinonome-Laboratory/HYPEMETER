@@ -1,0 +1,136 @@
+# 日本版（日文界面）。未写的权重、刻度、阈值沿用 config/themes.yaml
+region: jp
+lang: ja
+word_boundary: true          # 英文字母关键词按整词匹配
+google: {hl: ja, gl: JP, ceid: "JP:ja"}
+yahoo_region: JP             # 自动发现时只接受东证代码（.T）
+scaling: {mention_k: 8.0, pseudo_count: 2, expert_full: 0.4, emotion_full: 0.3, commerce_full: 0.3}
+
+# role：trend=热搜（按排名 1–2 加权）social=社区热榜（同上）news=综合新闻（0.5）finance=财经媒体（0.5，计入“专业视角”）
+sources:
+  - {id: trends, name: Google 急上昇, role: trend, url: "https://trends.google.com/trending/rss?geo=JP"}
+  - {id: hatena, name: はてブ 人気, role: social, url: "https://b.hatena.ne.jp/hotentry/all.rss"}
+  - {id: gnews_top, name: Google ニュース, role: news, url: "https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja"}
+  - {id: yahoo_top, name: Yahoo!ニュース, role: news, url: "https://news.yahoo.co.jp/rss/topics/top-picks.xml"}
+  - {id: nhk, name: NHK 主要, role: news, url: "https://www3.nhk.or.jp/rss/news/cat0.xml"}
+  - {id: yahoo_biz, name: Yahoo!ニュース 経済, role: finance, url: "https://news.yahoo.co.jp/rss/topics/business.xml"}
+  - {id: nhk_biz, name: NHK 経済, role: finance, url: "https://www3.nhk.or.jp/rss/news/cat5.xml"}
+gnews_search: {enabled: true, weight: 0.2, max_items: 60}   # 每个主题每天查一次 Google ニュース
+
+lexicon:
+  emotion_strong: [暴落, 急落, 崩壊, バブル, 爆騰, 争奪戦, 破綻, パニック, 投げ売り, 爆買い, 品切れ続出, 大暴落]
+  emotion_mild: [下落, 値下がり, 値上がり, 上昇, 完売, 転売, 行列, 炎上, 値上げ, 不足, 品薄, 高騰, 過去最高, 最安値, 人気殺到, 売り切れ, 急増, 減少]
+  expert: [決算, 業績, 株価, 前年比, 証券, アナリスト, 見通し, 売上高, 営業利益, 純利益, 上方修正, 下方修正, 市場予想]
+  commerce: [転売, 予約, 発売, セール, 買取, フランチャイズ, 出店, 抽選, 値引き, 定価, ポイント還元, 新商品]
+sample_keywords: [ポケカ, 金価格, 新NISA, 転売, 円安, 暴落, 品薄]
+
+discovery:
+  max_auto: 15        # 同时监测的主题上限
+  min_days: 2         # 近 7 天至少出现几天（历史不足时自动放宽）
+  keep_days: 14       # 掉出前列后保留几天再下线
+  yahoo_lookups: 25   # 每次最多查几个新词的对应标的
+  pinned: []          # 永远监测的词库 id
+  blacklist: []       # 不想要的词或 id
+  stopwords: ["ニュース", "コメント", "ランキング", "スポーツ", "チーム", "ドラマ", "テレビ", "サッカー", "プロ野球", "オリンピック", "ワールドカップ", "インタビュー", "ライブ", "イベント", "メンバー", "ファン", "コンサート", "ツアー", "シーズン", "ゴール", "マンション", "アプリ", "サービス", "システム", "データ", "センター", "グループ", "トップ", "ポイント"]
+
+thresholds: {high: 70, extreme: 95, extreme_pct: 99, signal: 85, cooldown_days: 30, hit_drawdown: 0.10, window_trading_days: 30, crisis_d7: 3, resonance_category: 資産}
+
+catalysts:
+  recurring:
+    - {md: "01-01", title: 初売り・福袋商戦, themes: [brand, reuse, uniqlo]}
+    - {md: "02-14", title: バレンタイン商戦, themes: [cosme, brand]}
+    - {md: "03-14", title: ホワイトデー, themes: [cosme]}
+    - {md: "03-31", title: 年度末（決算期末）, themes: [nikkei, nisa]}
+    - {md: "12-25", title: クリスマス商戦, themes: [pokecard, tcg, nintendo, sanrio]}
+    - {md: "12-31", title: 大晦日・年末商戦, themes: [inbound, travel]}
+  once: []
+
+checklist:
+  - {tag: "01 · トレカ", text: "ポケモンカードの人気弾の買取価格と販売価格の差を確認：差が 30% を超えて縮小したら転売需要の減速。"}
+  - {tag: "02 · 中古ブランド", text: "大手買取店のエルメス・ロレックス買取価格を前月と比較：2 か月連続で下落なら天井サイン。"}
+  - {tag: "03 · 新NISA", text: "ネット証券の新規口座開設数の月次発表を確認：前年比マイナスに転じたら個人マネー流入の鈍化。"}
+groups:
+  - {id: pokecard, name: "ポケモンカード", category: "趣味", aliases: ["ポケモンカード", "ポケカ", "ポケモン"],
+     tickers: [{secid: "yf.7974.T", name: "任天堂", market: 日股}, {secid: "yf.7832.T", name: "バンダイナムコHD", market: 日股}]}
+  - {id: tcg, name: "トレカ", category: "趣味", aliases: ["トレカ", "トレーディングカード", "ワンピースカード", "遊戯王"],
+     tickers: [{secid: "yf.7832.T", name: "バンダイナムコHD", market: 日股}, {secid: "yf.9766.T", name: "コナミグループ", market: 日股}]}
+  - {id: nintendo, name: "任天堂", category: "ゲーム", aliases: ["任天堂", "スイッチ2", "Switch 2", "ニンテンドー"],
+     tickers: [{secid: "yf.7974.T", name: "任天堂", market: 日股}]}
+  - {id: sony, name: "ソニー", category: "ゲーム", aliases: ["ソニー", "プレステ", "PS5", "プレイステーション"],
+     tickers: [{secid: "yf.6758.T", name: "ソニーグループ", market: 日股}]}
+  - {id: games, name: "ゲーム", category: "ゲーム", aliases: ["カプコン", "スクエニ", "スクウェア・エニックス", "モンハン", "モンスターハンター"],
+     tickers: [{secid: "yf.9697.T", name: "カプコン", market: 日股}, {secid: "yf.9684.T", name: "スクウェア・エニックスHD", market: 日股}]}
+  - {id: anime, name: "アニメ", category: "コンテンツ", aliases: ["アニメ", "鬼滅", "ワンピース", "ジブリ", "ONE PIECE"],
+     tickers: [{secid: "yf.4816.T", name: "東映アニメーション", market: 日股}, {secid: "yf.9468.T", name: "KADOKAWA", market: 日股}, {secid: "yf.9602.T", name: "東宝", market: 日股}]}
+  - {id: labubu, name: "LABUBU", category: "推し活", aliases: ["LABUBU", "ラブブ", "ポップマート"],
+     tickers: [{secid: "yf.9992.HK", name: "ポップマート", market: 港股}]}
+  - {id: sanrio, name: "サンリオ", category: "推し活", aliases: ["サンリオ", "ハローキティ", "キティちゃん", "クロミ"],
+     tickers: [{secid: "yf.8136.T", name: "サンリオ", market: 日股}]}
+  - {id: oshi, name: "推し活", category: "推し活", aliases: ["推し活", "グッズ", "ガチャ"],
+     tickers: [{secid: "yf.7832.T", name: "バンダイナムコHD", market: 日股}, {secid: "yf.8136.T", name: "サンリオ", market: 日股}]}
+  - {id: disney, name: "東京ディズニー", category: "レジャー", aliases: ["ディズニーランド", "ディズニーシー", "東京ディズニー", "オリエンタルランド"],
+     tickers: [{secid: "yf.4661.T", name: "オリエンタルランド", market: 日股}]}
+  - {id: brand, name: "中古ブランド", category: "リユース", aliases: ["中古ブランド", "ブランド買取", "ブランド品", "エルメス", "シャネル", "ロレックス", "ルイ・ヴィトン", "ヴィトン"],
+     tickers: [{secid: "yf.2780.T", name: "コメ兵HD", market: 日股}, {secid: "yf.9270.T", name: "バリュエンスHD", market: 日股}, {secid: "yf.MC.PA", name: "LVMH", market: 欧股}]}
+  - {id: reuse, name: "リユース", category: "リユース", aliases: ["リユース", "古着", "セカンドストリート", "セカスト", "ブックオフ", "メルカリ"],
+     tickers: [{secid: "yf.2681.T", name: "ゲオHD", market: 日股}, {secid: "yf.9278.T", name: "ブックオフGHD", market: 日股}, {secid: "yf.4385.T", name: "メルカリ", market: 日股}]}
+  - {id: gold, name: "金価格", category: "資産", aliases: ["金価格", "金相場", "純金", "金地金", "金投資", "金の価格"],
+     tickers: [{secid: "yf.1540.T", name: "純金上場信託", market: ETF/基金}, {secid: "yf.GC=F", name: "COMEX金先物", market: 期货}]}
+  - {id: silver, name: "銀・プラチナ", category: "資産", aliases: ["銀価格", "銀相場", "プラチナ"],
+     tickers: [{secid: "yf.1542.T", name: "純銀上場信託", market: ETF/基金}, {secid: "yf.SI=F", name: "COMEX銀先物", market: 期货}]}
+  - {id: nisa, name: "新NISA", category: "資産", aliases: ["NISA", "新NISA", "つみたて投資", "オルカン", "投資信託"],
+     tickers: [{secid: "yf.8473.T", name: "SBIHD", market: 日股}, {secid: "yf.8698.T", name: "マネックスG", market: 日股}, {secid: "yf.8604.T", name: "野村HD", market: 日股}]}
+  - {id: nikkei, name: "日経平均", category: "相場", aliases: ["日経平均", "東証", "株価"],
+     tickers: [{secid: "yf.1321.T", name: "日経225連動型ETF", market: ETF/基金}]}
+  - {id: yen, name: "円相場", category: "相場", aliases: ["円安", "円高", "為替", "ドル円"],
+     tickers: [{secid: "yf.JPY=X", name: "ドル円", market: 外汇}, {secid: "yf.7203.T", name: "トヨタ自動車", market: 日股}]}
+  - {id: boj, name: "日銀・利上げ", category: "相場", aliases: ["日銀", "利上げ", "金利", "植田総裁"],
+     tickers: [{secid: "yf.8306.T", name: "三菱UFJ FG", market: 日股}, {secid: "yf.8316.T", name: "三井住友FG", market: 日股}, {secid: "yf.8411.T", name: "みずほFG", market: 日股}]}
+  - {id: btc, name: "ビットコイン", category: "資産", aliases: ["ビットコイン", "仮想通貨", "暗号資産", "BTC"],
+     tickers: [{secid: "yf.BTC-USD", name: "ビットコイン", market: 加密}, {secid: "yf.3350.T", name: "メタプラネット", market: 日股}]}
+  - {id: semis, name: "半導体", category: "テック", aliases: ["半導体", "東京エレクトロン", "アドバンテスト", "エヌビディア", "NVIDIA", "ラピダス"],
+     tickers: [{secid: "yf.8035.T", name: "東京エレクトロン", market: 日股}, {secid: "yf.6857.T", name: "アドバンテスト", market: 日股}, {secid: "yf.NVDA", name: "エヌビディア", market: 美股}]}
+  - {id: genai, name: "生成AI", category: "テック", aliases: ["生成AI", "ChatGPT", "OpenAI", "オープンAI", "AI"],
+     tickers: [{secid: "yf.9984.T", name: "ソフトバンクG", market: 日股}, {secid: "yf.6857.T", name: "アドバンテスト", market: 日股}]}
+  - {id: softbank, name: "ソフトバンク", category: "テック", aliases: ["ソフトバンク", "孫正義"],
+     tickers: [{secid: "yf.9984.T", name: "ソフトバンクG", market: 日股}]}
+  - {id: inbound, name: "インバウンド", category: "旅行", aliases: ["インバウンド", "訪日客", "訪日外国人", "観光客"],
+     tickers: [{secid: "yf.4661.T", name: "オリエンタルランド", market: 日股}, {secid: "yf.3099.T", name: "三越伊勢丹HD", market: 日股}, {secid: "yf.8233.T", name: "高島屋", market: 日股}]}
+  - {id: travel, name: "旅行・航空", category: "旅行", aliases: ["旅行", "航空", "日本航空", "全日空", "JAL", "ANA"],
+     tickers: [{secid: "yf.9201.T", name: "日本航空", market: 日股}, {secid: "yf.9202.T", name: "ANAHD", market: 日股}]}
+  - {id: uniqlo, name: "ユニクロ", category: "アパレル", aliases: ["ユニクロ", "ファーストリテイリング"],
+     tickers: [{secid: "yf.9983.T", name: "ファーストリテイリング", market: 日股}]}
+  - {id: workman, name: "ワークマン", category: "アパレル", aliases: ["ワークマン"],
+     tickers: [{secid: "yf.7564.T", name: "ワークマン", market: 日股}]}
+  - {id: asics, name: "アシックス", category: "アパレル", aliases: ["アシックス", "オニツカタイガー", "ランニングシューズ"],
+     tickers: [{secid: "yf.7936.T", name: "アシックス", market: 日股}]}
+  - {id: outdoor, name: "アウトドア", category: "アパレル", aliases: ["アウトドア", "キャンプ", "ゴールドウイン", "ノースフェイス"],
+     tickers: [{secid: "yf.8111.T", name: "ゴールドウイン", market: 日股}]}
+  - {id: cosme, name: "コスメ", category: "美容", aliases: ["コスメ", "化粧品", "資生堂", "花王", "コーセー", "韓国コスメ"],
+     tickers: [{secid: "yf.4911.T", name: "資生堂", market: 日股}, {secid: "yf.4452.T", name: "花王", market: 日股}, {secid: "yf.4922.T", name: "コーセー", market: 日股}]}
+  - {id: sushi, name: "回転寿司", category: "外食", aliases: ["スシロー", "くら寿司", "回転寿司"],
+     tickers: [{secid: "yf.3563.T", name: "FOOD & LIFE COMPANIES", market: 日股}, {secid: "yf.2695.T", name: "くら寿司", market: 日股}]}
+  - {id: mcd, name: "マクドナルド", category: "外食", aliases: ["マクドナルド"],
+     tickers: [{secid: "yf.2702.T", name: "日本マクドナルドHD", market: 日股}]}
+  - {id: conbini, name: "コンビニ", category: "小売", aliases: ["コンビニ", "セブンイレブン", "セブン‐イレブン", "セブン&アイ"],
+     tickers: [{secid: "yf.3382.T", name: "セブン&アイHD", market: 日股}]}
+  - {id: donki, name: "ドン・キホーテ", category: "小売", aliases: ["ドン・キホーテ", "ドンキ"],
+     tickers: [{secid: "yf.7532.T", name: "PPIH", market: 日股}]}
+  - {id: rakuten, name: "楽天", category: "EC", aliases: ["楽天"],
+     tickers: [{secid: "yf.4755.T", name: "楽天グループ", market: 日股}]}
+  - {id: rice, name: "コメ価格", category: "食品", aliases: ["コメ", "米価格", "備蓄米", "お米"],
+     tickers: [{secid: "yf.2700.T", name: "木徳神糧", market: 日股}]}
+  - {id: beer, name: "ビール", category: "食品", aliases: ["ビール", "アサヒ", "キリン"],
+     tickers: [{secid: "yf.2502.T", name: "アサヒGHD", market: 日股}, {secid: "yf.2503.T", name: "キリンHD", market: 日股}]}
+  - {id: realestate, name: "不動産", category: "不動産", aliases: ["不動産", "マンション価格", "住宅価格", "タワマン"],
+     tickers: [{secid: "yf.8801.T", name: "三井不動産", market: 日股}, {secid: "yf.8802.T", name: "三菱地所", market: 日股}]}
+  - {id: defense, name: "防衛", category: "産業", aliases: ["防衛費", "防衛", "三菱重工"],
+     tickers: [{secid: "yf.7011.T", name: "三菱重工業", market: 日股}]}
+  - {id: auto, name: "自動車", category: "自動車", aliases: ["トヨタ", "ホンダ", "日産", "自動車", "EV"],
+     tickers: [{secid: "yf.7203.T", name: "トヨタ自動車", market: 日股}, {secid: "yf.7267.T", name: "ホンダ", market: 日股}, {secid: "yf.7201.T", name: "日産自動車", market: 日股}]}
+  - {id: oil, name: "原油・ガソリン", category: "資源", aliases: ["原油", "ガソリン価格", "ガソリン", "石油"],
+     tickers: [{secid: "yf.CL=F", name: "WTI原油先物", market: 期货}, {secid: "yf.1605.T", name: "INPEX", market: 日股}]}
+  - {id: pharma, name: "製薬", category: "医薬", aliases: ["武田薬品", "第一三共", "創薬", "新薬"],
+     tickers: [{secid: "yf.4502.T", name: "武田薬品工業", market: 日股}, {secid: "yf.4568.T", name: "第一三共", market: 日股}]}
+  - {id: glp1, name: "痩せ薬", category: "医薬", aliases: ["GLP-1", "痩せ薬", "マンジャロ", "オゼンピック", "ウゴービ"],
+     tickers: [{secid: "yf.LLY", name: "イーライリリー", market: 美股}, {secid: "yf.NVO", name: "ノボ ノルディスク", market: 美股}]}

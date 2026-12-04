@@ -1,0 +1,75 @@
+name: update-index
+
+on:
+  schedule:
+    # 北京时间 08:05 / 14:05 / 21:05 / 23:05（UTC 00:05 / 06:05 / 13:05 / 15:05）
+    # GitHub 的定时任务在高峰期可能延迟几分钟到几十分钟
+    - cron: "5 0,6,13,15 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["site/index.html", "config/**", "xhs_index/**", "tests/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 同步最新数据
+        # 排队等待期间可能已有别的运行提交了数据，先拉到最新再计算
+        run: git pull --ff-only origin main || true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 单元测试
+        run: python -m unittest discover -s tests -t .
+
+      - name: 抓取并打分（中国 / 日本 / 美国）
+        run: |
+          for r in cn jp us; do
+            root=$([ "$r" = cn ] && echo data || echo regions/$r/data)
+            if [ "${{ github.event_name }}" = "push" ] && [ -f "$root/daily.csv" ]; then
+              # 改了代码或配置：不抓取，只用已有样本按新配置重算
+              python -m xhs_index.run --region $r --rebuild || echo "::warning::[$r] 重算失败"
+            else
+              python -m xhs_index.run --region $r || echo "::warning::[$r] 运行失败"
+            fi
+          done
+
+      - name: 提交数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data regions site/data
+          if ! git diff --cached --quiet; then
+            git commit -m "data: $(TZ=Asia/Shanghai date '+%F %H:%M')"
+            # 生成文件若与远端冲突，以本次运行的结果为准
+            git pull --rebase -X theirs origin main
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

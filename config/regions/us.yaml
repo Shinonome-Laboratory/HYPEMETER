@@ -1,0 +1,133 @@
+# US edition (English UI). Weights, scales and thresholds not set here come from config/themes.yaml
+region: us
+lang: en
+word_boundary: true
+google: {hl: en-US, gl: US, ceid: "US:en"}
+yahoo_region: US
+scaling: {mention_k: 8.0, pseudo_count: 2, expert_full: 0.4, emotion_full: 0.3, commerce_full: 0.3}
+
+sources:
+  - {id: trends, name: Google Trends, role: trend, url: "https://trends.google.com/trending/rss?geo=US"}
+  - {id: reddit, name: Reddit Popular, role: social, url: "https://www.reddit.com/r/popular/.rss"}
+  - {id: gnews_top, name: Google News, role: news, url: "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"}
+  - {id: cnbc, name: CNBC, role: finance, url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"}
+  - {id: yf_news, name: Yahoo Finance, role: finance, url: "https://finance.yahoo.com/news/rssindex"}
+  - {id: marketwatch, name: MarketWatch, role: finance, url: "https://feeds.marketwatch.com/marketwatch/topstories/"}
+  - {id: nyt_biz, name: NYT Business, role: finance, url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"}
+gnews_search: {enabled: true, weight: 0.2, max_items: 60}
+
+lexicon:
+  emotion_strong: [crash, plunge, plunges, collapse, bubble, frenzy, mania, meltdown, panic, bankrupt, bankruptcy, skyrocket, soars, sell-off, selloff]
+  emotion_mild: [drop, drops, fall, falls, slump, surge, surges, rally, sold out, shortage, scalpers, hype, viral, record high, record low, layoffs, recall, lawsuit, price hike, slashes, tumbles, jumps]
+  expert: [analyst, analysts, earnings, revenue, guidance, forecast, downgrade, upgrade, quarterly, shares, investors, outlook, profit, valuation]
+  commerce: [preorder, pre-order, resale, resell, reseller, franchise, discount, deal, deals, giveaway, launch, coupon, markup, retail price, sold out]
+sample_keywords: [Labubu, bitcoin, Ozempic, sold out, tariffs, crash, resale]
+
+discovery:
+  max_auto: 15
+  min_days: 2
+  keep_days: 14
+  yahoo_lookups: 25
+  pinned: []
+  blacklist: []
+  stopwords: ["The", "A", "An", "In", "On", "At", "For", "With", "From", "How", "Why", "What", "Who", "When", "Where", "This", "That", "These", "Those", "New", "Breaking", "Live", "Update", "Watch", "Video", "Photos", "Opinion", "Analysis", "Exclusive", "Report", "Here", "Is", "Are", "Was", "Will", "Can", "Could", "Should", "Would", "After", "Before", "Over", "Under", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "US", "U.S.", "USA", "America", "American", "Americans", "Trump", "Biden", "Harris", "Vance", "White House", "Congress", "Senate", "House", "Republicans", "Democrats", "GOP", "NFL", "NBA", "MLB", "NHL", "NCAA", "CNN", "Fox", "CNBC", "Reuters", "AP", "CEO", "Inc", "Corp", "Co", "Ltd", "LLC", "Mr", "Mrs", "Ms", "Dr", "I", "We", "You", "He", "She", "They", "It", "My", "Your", "His", "Her", "Our", "Their"]
+
+thresholds: {high: 70, extreme: 95, extreme_pct: 99, signal: 85, cooldown_days: 30, hit_drawdown: 0.10, window_trading_days: 30, crisis_d7: 3, resonance_category: Collectibles}
+
+catalysts:
+  recurring:
+    - {md: "02-14", title: "Valentine's Day spending", themes: [luxury, beauty, cocoa]}
+    - {md: "10-31", title: Halloween spending, themes: [cocoa, holiday]}
+    - {md: "12-25", title: Christmas, themes: [holiday, gaming, pokemon, labubu]}
+    - {md: "12-31", title: Year-end, themes: [btc, gold]}
+  once: []
+
+checklist:
+  - {tag: "01 · Collectibles", text: "Compare StockX / eBay resale prices for the hottest collectible with retail: a premium shrinking below 30% means flippers are leaving."}
+  - {tag: "02 · GLP-1", text: "Check weekly prescription data headlines for GLP-1 drugs: two weeks of decline after a hype peak is a cooling signal."}
+  - {tag: "03 · Crypto", text: "Watch spot bitcoin ETF flows: three straight days of net outflows while search interest is at a high is a classic top pattern."}
+groups:
+  - {id: ai, name: "AI", category: "Tech", aliases: ["AI", "artificial intelligence", "ChatGPT", "OpenAI", "generative AI"],
+     tickers: [{secid: "yf.NVDA", name: "Nvidia", market: 美股}, {secid: "yf.MSFT", name: "Microsoft", market: 美股}]}
+  - {id: nvidia, name: "Nvidia", category: "Tech", aliases: ["Nvidia"],
+     tickers: [{secid: "yf.NVDA", name: "Nvidia", market: 美股}]}
+  - {id: chips, name: "Semiconductors", category: "Tech", aliases: ["semiconductor", "semiconductors", "chipmaker", "chipmakers", "AMD", "Broadcom", "TSMC"],
+     tickers: [{secid: "yf.SMH", name: "VanEck Semiconductor ETF", market: ETF/基金}, {secid: "yf.AMD", name: "AMD", market: 美股}, {secid: "yf.AVGO", name: "Broadcom", market: 美股}]}
+  - {id: datacenter, name: "Data centers", category: "Tech", aliases: ["data center", "data centers"],
+     tickers: [{secid: "yf.VRT", name: "Vertiv", market: 美股}, {secid: "yf.EQIX", name: "Equinix", market: 美股}]}
+  - {id: palantir, name: "Palantir", category: "Tech", aliases: ["Palantir"],
+     tickers: [{secid: "yf.PLTR", name: "Palantir", market: 美股}]}
+  - {id: quantum, name: "Quantum computing", category: "Tech", aliases: ["quantum computing", "quantum computer"],
+     tickers: [{secid: "yf.IONQ", name: "IonQ", market: 美股}, {secid: "yf.RGTI", name: "Rigetti", market: 美股}]}
+  - {id: apple, name: "Apple", category: "Tech", aliases: ["Apple", "iPhone"],
+     tickers: [{secid: "yf.AAPL", name: "Apple", market: 美股}]}
+  - {id: glp1, name: "GLP-1 drugs", category: "Health", aliases: ["GLP-1", "Ozempic", "Wegovy", "Zepbound", "Mounjaro", "weight-loss drug", "weight loss drug"],
+     tickers: [{secid: "yf.LLY", name: "Eli Lilly", market: 美股}, {secid: "yf.NVO", name: "Novo Nordisk", market: 美股}]}
+  - {id: btc, name: "Bitcoin", category: "Crypto", aliases: ["bitcoin", "crypto", "cryptocurrency", "BTC"],
+     tickers: [{secid: "yf.BTC-USD", name: "Bitcoin", market: 加密}, {secid: "yf.COIN", name: "Coinbase", market: 美股}, {secid: "yf.MSTR", name: "Strategy", market: 美股}]}
+  - {id: eth, name: "Ethereum", category: "Crypto", aliases: ["ethereum", "ether"],
+     tickers: [{secid: "yf.ETH-USD", name: "Ethereum", market: 加密}]}
+  - {id: gold, name: "Gold", category: "Assets", aliases: ["gold price", "gold prices", "gold"],
+     tickers: [{secid: "yf.GLD", name: "SPDR Gold Shares", market: ETF/基金}, {secid: "yf.GC=F", name: "COMEX gold futures", market: 期货}]}
+  - {id: silver, name: "Silver", category: "Assets", aliases: ["silver price", "silver prices", "silver"],
+     tickers: [{secid: "yf.SLV", name: "iShares Silver Trust", market: ETF/基金}, {secid: "yf.SI=F", name: "COMEX silver futures", market: 期货}]}
+  - {id: labubu, name: "Labubu", category: "Collectibles", aliases: ["Labubu", "Pop Mart"],
+     tickers: [{secid: "yf.9992.HK", name: "Pop Mart", market: 港股}]}
+  - {id: pokemon, name: "Pokémon cards", category: "Collectibles", aliases: ["Pokémon", "Pokemon", "trading cards", "TCG"],
+     tickers: [{secid: "yf.NTDOY", name: "Nintendo ADR", market: 美股}, {secid: "yf.HAS", name: "Hasbro", market: 美股}]}
+  - {id: sneakers, name: "Sneakers", category: "Apparel", aliases: ["sneaker", "sneakers", "Nike", "Air Jordan"],
+     tickers: [{secid: "yf.NKE", name: "Nike", market: 美股}]}
+  - {id: runshoes, name: "Running shoes", category: "Apparel", aliases: ["Hoka", "On Running", "Deckers"],
+     tickers: [{secid: "yf.DECK", name: "Deckers", market: 美股}, {secid: "yf.ONON", name: "On Holding", market: 美股}]}
+  - {id: lulu, name: "Lululemon", category: "Apparel", aliases: ["Lululemon"],
+     tickers: [{secid: "yf.LULU", name: "Lululemon", market: 美股}]}
+  - {id: crocs, name: "Crocs", category: "Apparel", aliases: ["Crocs"],
+     tickers: [{secid: "yf.CROX", name: "Crocs", market: 美股}]}
+  - {id: luxury, name: "Luxury resale", category: "Luxury", aliases: ["luxury", "Hermès", "Hermes", "Birkin", "Rolex", "Louis Vuitton", "LVMH"],
+     tickers: [{secid: "yf.MC.PA", name: "LVMH", market: 欧股}, {secid: "yf.REAL", name: "The RealReal", market: 美股}, {secid: "yf.TPR", name: "Tapestry", market: 美股}]}
+  - {id: tesla, name: "Tesla", category: "Auto", aliases: ["Tesla", "Cybertruck", "robotaxi", "Elon Musk"],
+     tickers: [{secid: "yf.TSLA", name: "Tesla", market: 美股}]}
+  - {id: ev, name: "EVs", category: "Auto", aliases: ["electric vehicle", "electric vehicles", "EV", "EVs", "Rivian", "Lucid"],
+     tickers: [{secid: "yf.RIVN", name: "Rivian", market: 美股}, {secid: "yf.LCID", name: "Lucid", market: 美股}]}
+  - {id: meme, name: "Meme stocks", category: "Speculation", aliases: ["GameStop", "AMC", "meme stock", "meme stocks", "Roaring Kitty"],
+     tickers: [{secid: "yf.GME", name: "GameStop", market: 美股}, {secid: "yf.AMC", name: "AMC Entertainment", market: 美股}]}
+  - {id: betting, name: "Sports betting", category: "Speculation", aliases: ["sports betting", "DraftKings", "FanDuel", "Kalshi", "Polymarket", "prediction market", "prediction markets"],
+     tickers: [{secid: "yf.DKNG", name: "DraftKings", market: 美股}, {secid: "yf.FLUT", name: "Flutter", market: 美股}]}
+  - {id: travel, name: "Travel", category: "Travel", aliases: ["travel", "airline", "airlines", "flights", "airfare", "TSA"],
+     tickers: [{secid: "yf.JETS", name: "U.S. Global Jets ETF", market: ETF/基金}, {secid: "yf.DAL", name: "Delta", market: 美股}, {secid: "yf.UAL", name: "United Airlines", market: 美股}]}
+  - {id: airbnb, name: "Airbnb", category: "Travel", aliases: ["Airbnb"],
+     tickers: [{secid: "yf.ABNB", name: "Airbnb", market: 美股}]}
+  - {id: holiday, name: "Holiday shopping", category: "Retail", aliases: ["Black Friday", "Cyber Monday", "holiday shopping", "holiday sales"],
+     tickers: [{secid: "yf.XRT", name: "SPDR S&P Retail ETF", market: ETF/基金}, {secid: "yf.AMZN", name: "Amazon", market: 美股}, {secid: "yf.WMT", name: "Walmart", market: 美股}]}
+  - {id: amazon, name: "Amazon", category: "Retail", aliases: ["Amazon", "Prime Day"],
+     tickers: [{secid: "yf.AMZN", name: "Amazon", market: 美股}]}
+  - {id: walmart, name: "Walmart", category: "Retail", aliases: ["Walmart"],
+     tickers: [{secid: "yf.WMT", name: "Walmart", market: 美股}]}
+  - {id: costco, name: "Costco", category: "Retail", aliases: ["Costco"],
+     tickers: [{secid: "yf.COST", name: "Costco", market: 美股}]}
+  - {id: beauty, name: "Beauty", category: "Beauty", aliases: ["Sephora", "Ulta", "e.l.f.", "skincare", "makeup"],
+     tickers: [{secid: "yf.ULTA", name: "Ulta Beauty", market: 美股}, {secid: "yf.ELF", name: "e.l.f. Beauty", market: 美股}]}
+  - {id: eggs, name: "Egg prices", category: "Food", aliases: ["egg prices", "eggs", "bird flu"],
+     tickers: [{secid: "yf.CALM", name: "Cal-Maine Foods", market: 美股}]}
+  - {id: coffee, name: "Coffee", category: "Food", aliases: ["coffee", "coffee prices", "Starbucks", "Dutch Bros"],
+     tickers: [{secid: "yf.SBUX", name: "Starbucks", market: 美股}, {secid: "yf.BROS", name: "Dutch Bros", market: 美股}, {secid: "yf.KC=F", name: "Coffee futures", market: 期货}]}
+  - {id: cocoa, name: "Cocoa & chocolate", category: "Food", aliases: ["cocoa", "chocolate"],
+     tickers: [{secid: "yf.CC=F", name: "Cocoa futures", market: 期货}, {secid: "yf.HSY", name: "Hershey", market: 美股}]}
+  - {id: fastfood, name: "Fast food", category: "Food", aliases: ["McDonald's", "Chipotle", "Wendy's", "Taco Bell"],
+     tickers: [{secid: "yf.MCD", name: "McDonald's", market: 美股}, {secid: "yf.CMG", name: "Chipotle", market: 美股}]}
+  - {id: streaming, name: "Streaming", category: "Media", aliases: ["Netflix", "streaming"],
+     tickers: [{secid: "yf.NFLX", name: "Netflix", market: 美股}]}
+  - {id: disney, name: "Disney", category: "Media", aliases: ["Disney", "Disneyland", "Disney World"],
+     tickers: [{secid: "yf.DIS", name: "Disney", market: 美股}]}
+  - {id: gaming, name: "Video games", category: "Media", aliases: ["video game", "video games", "Nintendo Switch", "Switch 2", "PlayStation", "Xbox", "GTA"],
+     tickers: [{secid: "yf.NTDOY", name: "Nintendo ADR", market: 美股}, {secid: "yf.SONY", name: "Sony", market: 美股}, {secid: "yf.TTWO", name: "Take-Two", market: 美股}]}
+  - {id: oil, name: "Oil & gas prices", category: "Energy", aliases: ["oil prices", "gas prices", "crude oil", "OPEC"],
+     tickers: [{secid: "yf.CL=F", name: "WTI crude futures", market: 期货}, {secid: "yf.XOM", name: "ExxonMobil", market: 美股}]}
+  - {id: nuclear, name: "Nuclear & uranium", category: "Energy", aliases: ["nuclear", "uranium", "SMR"],
+     tickers: [{secid: "yf.CCJ", name: "Cameco", market: 美股}, {secid: "yf.URA", name: "Global X Uranium ETF", market: ETF/基金}]}
+  - {id: housing, name: "Housing", category: "Real estate", aliases: ["mortgage rates", "housing market", "home prices", "mortgage"],
+     tickers: [{secid: "yf.ITB", name: "iShares U.S. Home Construction ETF", market: ETF/基金}]}
+  - {id: fed, name: "Fed & rates", category: "Macro", aliases: ["Federal Reserve", "the Fed", "rate cut", "rate cuts", "interest rates", "Powell"],
+     tickers: [{secid: "yf.TLT", name: "iShares 20+ Year Treasury ETF", market: ETF/基金}, {secid: "yf.XLF", name: "Financial Select Sector SPDR", market: ETF/基金}]}
+  - {id: tariffs, name: "Tariffs", category: "Macro", aliases: ["tariff", "tariffs", "trade war"],
+     tickers: [{secid: "yf.SPY", name: "SPDR S&P 500 ETF", market: ETF/基金}]}

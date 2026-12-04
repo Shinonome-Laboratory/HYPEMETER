@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYPEMETER · 舆情热度仪</title>
+<script>try{var t=localStorage.getItem('hm-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* 终端风格：深黑底、等宽数字、红紫渐变标记、琥珀走势线、紧凑面板 */
+:root{
+  color-scheme:dark;
+  --bg:var(--bg);--panel:#0a0c11;--panel2:#0e1117;--panel3:#121620;
+  --line:#191d26;--line2:#252b38;
+  --txt:#e9edf4;--dim:var(--dim);--dim2:var(--dim2);
+  --red:#ff3d4d;--red2:var(--red2);--amber:#ffb020;--orange:#ff8a3d;
+  --teal:#2ed3ab;--green:#35c98a;--blue:#5b7cff;--purple:#a06bff;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;
+  --txt2:#c9d1e0;--axis:#4d5464;--line3:#3a4254;--track:#161a23;--grid:#151922;--input:#0b0e14;--th:#0b0e14;
+  --wash:rgba(255,255,255,.02);--wash2:rgba(255,255,255,.04);--panel-a:rgba(15,18,25,.92);--panel-b:rgba(9,11,16,.92);
+  --top-a:rgba(18,22,32,.92);--top-b:rgba(8,10,14,.92);--tabs-bg:rgba(8,10,14,.6);--tip-bg:rgba(10,13,19,.96);--accent-txt:#bfcaff;
+  --glow1:rgba(91,124,255,.10);--glow2:rgba(255,61,77,.07);
+}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#f3f4f7;--panel:#ffffff;--panel2:#f7f8fa;--panel3:#eef0f4;--line:#e2e5eb;--line2:#d2d7df;--line3:#b6bdc9;
+  --txt:#141821;--txt2:#2b3240;--dim:#566070;--dim2:#7b8494;--axis:#98a0ad;--track:#e7eaf0;--grid:#eceef2;--input:#ffffff;--th:#f6f7f9;
+  --red:#e0283a;--red2:#d9473b;--amber:#c98200;--orange:#dd6418;--teal:#0e9c7d;--green:#14945f;--blue:#3b5bdb;--purple:#7c4ddb;
+  --wash:rgba(16,24,40,.025);--wash2:rgba(16,24,40,.05);--panel-a:#ffffff;--panel-b:#fcfcfd;--top-a:#ffffff;--top-b:#f8f9fb;
+  --tabs-bg:#ffffff;--tip-bg:#ffffff;--accent-txt:#2c45c9;--glow1:rgba(91,124,255,.06);--glow2:rgba(255,61,77,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:radial-gradient(1100px 520px at 82% -12%,var(--glow1),transparent 62%),radial-gradient(800px 460px at 6% 108%,var(--glow2),transparent 60%),var(--bg);
+  color:var(--txt);font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
+html:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+html:lang(en) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--line3);border-radius:4px}
+.mono{font-family:var(--mono)}
+a{color:var(--accent-txt)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.up{color:var(--red)}.down{color:var(--green)}.flat{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* shell：宽屏时整屏终端，窄屏时正常滚动 */
+.app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);min-height:100vh}
+@media(min-width:1180px){body{overflow:hidden}.app{height:100vh;grid-template-rows:52px 41px minmax(0,1fr)}#view{overflow-y:auto}}
+
+/* topbar */
+.topbar{display:flex;align-items:center;gap:20px;padding:0 16px;min-height:52px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--top-a),var(--top-b));flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0;padding:8px 0}
+.mark{width:28px;height:28px;flex:none;display:block}
+.brand h1{font-size:13.5px;font-weight:650;letter-spacing:.02em;line-height:1.15}
+.brand small{display:block;font-size:10px;color:var(--dim2);letter-spacing:.1em;font-weight:500}
+.kpis{display:flex;align-items:center;flex:1;min-width:0;overflow-x:auto;padding:6px 0}
+.kpi{padding:0 16px;border-left:1px solid var(--line);flex:none}
+@media(max-width:720px){.topbar{gap:8px}.kpis{order:3;flex-basis:100%}.topright{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;gap:6px}.badge{display:none}}
+.kpi:first-child{border-left:none;padding-left:2px}
+.kpi .l{display:block;font-size:10px;color:var(--dim2);letter-spacing:.08em;white-space:nowrap}
+.kpi .v{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.kpi .v small{font-size:11px;color:var(--dim);font-weight:500;margin-left:2px}
+.topright{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:6px 0}
+.live{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:pulse 2.2s infinite}
+.live.stale i{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.live.stale{color:var(--orange)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.iconbtn{width:30px;height:30px;border-radius:6px;border:1px solid var(--line2);background:var(--wash);cursor:pointer;color:var(--dim);font-size:14px}
+.iconbtn:hover{color:var(--txt);border-color:var(--line3)}
+.iconbtn.spin{animation:sp .6s linear}@keyframes sp{to{transform:rotate(360deg)}}
+.badge{font-size:10px;letter-spacing:.06em;color:var(--teal);border:1px solid rgba(46,211,171,.35);background:rgba(46,211,171,.08);padding:3px 7px;border-radius:4px;white-space:nowrap}
+.badge.bad{color:var(--orange);border-color:rgba(255,138,61,.4);background:rgba(255,138,61,.08)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:5px;overflow:hidden}
+.lang button{appearance:none;border:0;border-left:1px solid var(--line2);background:none;color:var(--dim);font-size:11px;padding:4px 8px;cursor:pointer}
+.lang button:first-child{border-left:0}
+.lang button[aria-pressed=true]{background:rgba(91,124,255,.18);color:var(--accent-txt)}
+
+/* tabs */
+.tabs{display:flex;align-items:stretch;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--tabs-bg);overflow-x:auto;min-height:41px;position:sticky;top:0;z-index:6}
+.tab{flex:none;appearance:none;border:0;background:none;color:var(--dim);font-size:12.5px;padding:0 15px;cursor:pointer;position:relative;white-space:nowrap;display:flex;align-items:center;gap:7px;text-decoration:none}
+.tab .n{font-family:var(--mono);font-size:10px;color:var(--dim2)}
+.tab:hover{color:var(--txt)}
+.tab[aria-current=page]{color:var(--txt);font-weight:600}
+.tab[aria-current=page]::after{content:'';position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--red),var(--purple));box-shadow:0 0 12px rgba(255,61,77,.5)}
+.tab .dot{width:5px;height:5px;border-radius:50%;background:var(--red);display:none}
+.tab.alert .dot{display:block;box-shadow:0 0 8px var(--red)}
+
+/* view & panels */
+#view{padding:11px 12px 20px;overflow-x:hidden}
+.pane{display:none;animation:fade .22s ease}.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(180deg,var(--panel-a),var(--panel-b));border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 11px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.08em;color:var(--dim);font-weight:600;flex-shrink:0;background:var(--wash);flex-wrap:wrap}
+.ph::before{content:'';width:2px;height:9px;background:var(--red);border-radius:1px;flex-shrink:0}
+.ph .right{margin-left:auto;font-weight:400;letter-spacing:0;color:var(--dim2);font-size:10.5px;display:flex;gap:10px;align-items:center}
+.pb{padding:10px 11px}
+.empty{color:var(--dim2);font-size:11.5px;padding:18px 12px;text-align:center;line-height:1.7}
+.footnote{margin-top:9px;font-size:10.5px;color:var(--dim2);line-height:1.7;padding:0 2px}
+.footnote b{color:var(--dim);font-weight:600}
+.seg{display:flex;border:1px solid var(--line2);border-radius:5px;overflow:hidden;flex-shrink:0}
+.seg button{appearance:none;border:0;border-left:1px solid var(--line2);background:none;color:var(--dim);font-size:11px;padding:4px 10px;cursor:pointer;font-family:var(--mono)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:rgba(91,124,255,.18);color:var(--accent-txt)}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:3px;border:1px solid;white-space:nowrap;line-height:1.6}
+.tag.hit{color:var(--teal);border-color:rgba(46,211,171,.3);background:rgba(46,211,171,.08)}
+.tag.div,.tag.miss{color:var(--red);border-color:rgba(255,61,77,.35);background:rgba(255,61,77,.09)}
+.tag.pend{color:var(--amber);border-color:rgba(255,176,32,.3);background:rgba(255,176,32,.08)}
+.tag.nomap,.tag.z-cold{color:var(--dim2);border-color:var(--line3);background:var(--wash)}
+.tag.z-extreme{color:var(--red2);border-color:rgba(255,61,77,.4);background:rgba(255,61,77,.1)}
+.tag.z-high{color:var(--orange);border-color:rgba(255,138,61,.35);background:rgba(255,138,61,.08)}
+.tag.z-watch{color:var(--amber);border-color:rgba(255,176,32,.3);background:rgba(255,176,32,.07)}
+.tag.z-normal{color:var(--teal);border-color:rgba(46,211,171,.25);background:rgba(46,211,171,.06)}
+.chip{font-size:10px;color:var(--dim);border:1px solid var(--line2);border-radius:3px;padding:1px 5px;background:var(--wash);white-space:nowrap}
+.tblw{overflow:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl th{text-align:left;font-weight:500;color:var(--dim2);font-size:10px;letter-spacing:.06em;padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--th);z-index:2;white-space:nowrap}
+.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:hover td{background:var(--wash)}
+.tbl .num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.tbl th.num{text-align:right}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="7" fill="var(--panel-a)" stroke="var(--line2)"/><g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M6 19A8 8 0 0 1 9.07 12.7" stroke="var(--teal)"/><path d="M10.24 11.94A8 8 0 0 1 17.76 11.94" stroke="var(--amber)"/><path d="M18.93 12.7A8 8 0 0 1 22 19" stroke="var(--red)"/></g><path d="M14 19L17.4 13.4" stroke="var(--txt)" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="19" r="2.1" fill="var(--txt)"/></svg><div><h1>HYPEMETER</h1><small data-i="brandSub"></small></div></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="topright">
+  <div class="live" id="live"><i></i><span id="liveText"></span></div>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="zh" lang="zh-CN">中文</button><button data-l="ja" lang="ja">日本語</button><button data-l="en" lang="en">EN</button></div>
+  <button class="iconbtn" id="themeBtn"></button>
+  <button class="iconbtn" id="refresh">↻</button>
+  <div class="badge" id="badge"></div>
+ </div>
+</header>
+<nav class="tabs" id="tabs">
+ <a class="tab" href="#dash"><span class="n">01</span><span data-i="tab1"></span></a>
+ <a class="tab" href="#mapping"><span class="n">02</span><span data-i="tab2"></span></a>
+ <a class="tab" href="#threshold"><span class="n">03</span><span data-i="tab3"></span></a>
+ <a class="tab" href="#outlook" id="tabFc"><span class="dot"></span><span class="n">04</span><span data-i="tab4"></span></a>
+ <a class="tab" href="#radar"><span class="n">05</span><span data-i="tab5"></span></a>
+ <a class="tab" href="#method"><span class="n">06</span><span data-i="tab6"></span></a>
+</nav>
+<main id="view">
+<div class="panel" id="loadErr" hidden><div class="ph" data-i="noDataH"></div><div class="empty" id="loadMsg"></div></div>
+
+<style>
+.dash-grid{display:grid;grid-template-columns:262px minmax(0,1fr) 296px;gap:9px;height:470px}
+.assetlist{overflow-y:auto;flex:1;min-height:0}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:7px 10px;cursor:pointer;border-left:2px solid transparent;transition:background .12s;width:100%;text-align:left;background:none;border-top:0;border-right:0;border-bottom:0}
+.arow:hover{background:var(--wash2)}
+.arow[aria-pressed=true]{background:linear-gradient(90deg,rgba(91,124,255,.13),transparent);border-left-color:var(--blue)}
+.arow .n{font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px;min-width:0}
+.arow .n>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zd{width:5px;height:5px;border-radius:50%;flex:none}
+.arow .s{font-size:10.5px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arow .v{font-family:var(--mono);font-size:13px;font-weight:600;text-align:right}
+.arow .c{font-family:var(--mono);font-size:10.5px;text-align:right}
+.arow .bar{grid-column:1/-1;height:2px;background:var(--track);border-radius:2px;margin-top:4px;overflow:hidden}
+.arow .bar i{display:block;height:100%;border-radius:2px;transition:width .4s}
+.arow.stale{opacity:.6}
+.stag{font-size:9.5px;color:var(--dim);border:1px solid var(--line2);border-radius:2px;padding:0 3px;line-height:1.5;flex:none}
+.chart-tools{display:flex;align-items:center;gap:10px;padding:8px 11px;border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:wrap}
+.chart-tools .an{font-size:14px;font-weight:650}
+.chart-tools .as{font-size:10.5px;color:var(--dim2);margin-left:4px}
+.chart-tools .seg{margin-left:auto}
+#chartHost{flex:1;min-height:220px;position:relative}
+#chartHost svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--tip-bg);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;font-size:11px;font-family:var(--mono);white-space:nowrap;opacity:0;transition:opacity .1s;z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.tip .t{color:var(--dim2);font-size:10px;display:block}
+.chart-foot{display:flex;gap:18px;padding:7px 11px;border-top:1px solid var(--line);flex-shrink:0;flex-wrap:wrap}
+.cf{font-size:10.5px;color:var(--dim2)}
+.cf b{display:block;font-family:var(--mono);font-size:13px;color:var(--txt);font-weight:600}
+.comp{display:flex;flex-direction:column;gap:9px;padding:11px}
+.cp{display:grid;grid-template-columns:1fr auto;gap:3px 8px}
+.cp .k{font-size:11px;color:var(--dim)}.cp .k span{color:var(--dim2)}
+.cp .v{font-family:var(--mono);font-size:11px}
+.cp .t{grid-column:1/-1;height:3px;background:var(--track);border-radius:2px;overflow:hidden}
+.cp .t i{display:block;height:100%;border-radius:2px;transition:width .45s}
+.verdict{margin-top:auto;padding:9px 11px;border-top:1px solid var(--line);font-size:11px;line-height:1.65;color:var(--dim)}
+.verdict b{font-weight:600}
+.jump{display:flex;gap:6px;align-items:center;padding:8px 11px;border-top:1px solid var(--line);font-size:11px;color:var(--dim2);cursor:pointer;text-decoration:none}
+.jump b{color:var(--txt);font-family:var(--mono);font-weight:600}
+.jump:hover{background:rgba(91,124,255,.06);color:var(--dim)}
+.realnote{margin-top:9px;padding:8px 11px;font-size:11px;line-height:1.7;color:var(--txt2);background:rgba(46,211,171,.07);border:1px solid rgba(46,211,171,.2);border-radius:5px}
+.realnote b{color:var(--teal);font-weight:600}
+.realnote q{color:var(--txt2);quotes:"「" "」"}
+.recon-head{display:flex;align-items:center;gap:14px;padding:9px 11px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.recon-head .ph{border:0;padding:0;background:none}
+.stat{display:flex;align-items:baseline;gap:5px;font-size:11px;color:var(--dim2)}
+.stat b{font-family:var(--mono);font-size:14px;color:var(--txt);font-weight:600}
+.stat.ok b{color:var(--teal)}.stat.bad b{color:var(--red)}
+.legend{margin-left:auto;font-size:10.5px;color:var(--dim2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.recon-wrap{max-height:326px;overflow:auto}
+@media(max-width:1179px){.dash-grid{grid-template-columns:240px minmax(0,1fr);height:auto}.dash-grid>.side{grid-column:1/-1}.dash-grid>aside:first-child{height:470px}#chartHost{min-height:300px}}
+@media(max-width:720px){.dash-grid{grid-template-columns:minmax(0,1fr)}.dash-grid>aside:first-child{height:300px}}
+</style>
+<section class="pane" id="p-dash">
+ <div class="dash-grid">
+  <aside class="panel"><div class="ph"><span data-i="monitored"></span><span class="right" id="acount"></span></div><div class="assetlist" id="alist"></div></aside>
+  <div class="panel">
+   <div class="chart-tools"><div><span class="an" id="aname"></span><span class="as" id="asub"></span></div><div class="seg" id="range"><button data-v="90">3M</button><button data-v="180">6M</button><button data-v="365" aria-pressed="true">12M</button></div></div>
+   <div id="chartHost"><svg id="chartsvg" role="img"></svg><div class="tip" id="tip"></div></div>
+   <div class="chart-foot" id="afoot"></div>
+  </div>
+  <aside class="panel side"><div class="ph"><span data-i="compsH"></span><span class="right" id="compSum"></span></div><div class="comp" id="comps"></div><div class="verdict" id="verdict"></div><a class="jump" id="jump" href="#mapping"></a></aside>
+ </div>
+ <div class="realnote" id="realnote"></div>
+ <div class="panel" style="margin-top:9px">
+  <div class="recon-head"><div class="ph" data-i="reconH"></div><div id="tally" style="display:flex;gap:14px;flex-wrap:wrap"></div>
+   <div class="legend"><span><span class="tag hit" data-i="tHit"></span> <span data-i="legHit"></span></span><span><span class="tag div" data-i="tDiv"></span> <span data-i="legMiss"></span></span><span class="seg" id="evscope"><button data-v="all" aria-pressed="true" data-i="scAll"></button><button data-v="one" data-i="scOne"></button></span></div></div>
+  <div class="recon-wrap"><table class="tbl" id="evtab"></table></div>
+ </div>
+ <div class="footnote" id="evrule"></div>
+</section>
+
+<section class="pane" id="p-mapping">
+ <div class="panel">
+  <div class="ph"><span data-i="mapH"></span><span class="right"><span id="mcount" class="mono"></span></span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:9px 11px;border-bottom:1px solid var(--line)"><div class="seg" id="mkt"></div><div class="seg"><button id="risk75" aria-pressed="false" data-i="risk75"></button></div><span style="font-size:11px;color:var(--dim2)" data-i="mapP"></span></div>
+  <div class="tblw"><table class="tbl" id="maptab"></table></div>
+ </div>
+ <div class="footnote" data-i="mapNote"></div>
+</section>
+
+<style>
+.g2{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:9px}
+.g2 .col{display:flex;flex-direction:column;gap:9px;min-width:0}
+@media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr)}}
+.calc{padding:10px;display:flex;flex-direction:column;gap:9px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:4px}
+.sl label{font-size:11px;color:var(--dim)}
+.sl b{font-family:var(--mono);font-size:11.5px}
+.sl input[type=range]{grid-column:1/-1;width:100%;height:3px;-webkit-appearance:none;appearance:none;background:var(--track);border-radius:2px;outline:none;margin:8px 0 6px}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--blue);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--blue),0 0 10px rgba(91,124,255,.6);cursor:pointer}
+.sl input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--panel);cursor:pointer}
+.sl select{grid-column:1/-1;background:var(--input);border:1px solid var(--line2);border-radius:5px;padding:6px 8px;font-size:12px}
+.calc-out{border:1px solid var(--line2);border-radius:6px;background:rgba(91,124,255,.05);padding:10px}
+.calc-out .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;color:var(--dim);padding:3px 0}
+.calc-out .row b{font-family:var(--mono);font-size:13px;color:var(--txt);font-weight:600;text-align:right}
+.calc-out .big{border-top:1px dashed var(--line2);margin-top:6px;padding-top:8px}
+.calc-out .big b{font-size:18px;color:var(--amber)}
+.calc-note{font-size:10.5px;color:var(--dim2);line-height:1.6;border-left:2px solid var(--line2);padding-left:8px}
+.chk{display:flex;flex-direction:column}
+.ci{display:grid;grid-template-columns:15px 1fr auto;gap:8px;padding:7px 11px;border-bottom:1px solid var(--line);align-items:start}
+.ci:last-child{border-bottom:0}
+.ci .box{width:13px;height:13px;border-radius:3px;border:1px solid var(--line3);display:flex;align-items:center;justify-content:center;font-size:9px;margin-top:2px}
+.ci.yes .box{background:rgba(255,61,77,.15);border-color:rgba(255,61,77,.5);color:var(--red)}
+.ci.na{opacity:.55}
+.ci .tx{font-size:11.5px;line-height:1.5}
+.ci .tx small{display:block;color:var(--dim2);font-size:10.5px;margin-top:1px}
+.ci .sc{font-family:var(--mono);font-size:10.5px;color:var(--dim2);padding-top:2px}
+.bandviz{display:flex;flex-direction:column;gap:8px;padding:10px 11px;border-top:1px solid var(--line)}
+.bv{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:10.5px}
+.bv .t{height:6px;background:var(--track);border-radius:3px;overflow:hidden}.bv .t i{display:block;height:100%;border-radius:3px}
+#satHost{height:230px;position:relative}#satHost svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<section class="pane" id="p-threshold">
+ <div class="g2">
+  <div class="col">
+   <div class="panel"><div class="ph"><span data-i="bandsPh"></span><span class="right" id="bandsRight"></span></div><div class="tblw"><table class="tbl" id="bandtab"></table></div><div id="bandviz"></div></div>
+   <div class="panel"><div class="ph"><span data-i="satPh"></span><span class="right mono" id="satRight"></span></div><div id="satHost"><svg id="satsvg" role="img"></svg></div></div>
+  </div>
+  <div class="col">
+   <div class="panel"><div class="ph"><span data-i="calcPh"></span><span class="right" id="calcRight"></span></div>
+    <div class="calc">
+     <div class="sl"><label for="bTheme" data-i="cvTheme"></label><b></b><select id="bTheme"></select></div>
+     <div class="sl"><label for="bI" data-i="cvI"></label><b id="vI"></b><input type="range" id="bI" min="0" max="100" step="0.1"></div>
+     <div class="sl"><label for="bM" data-i="cvM"></label><b id="vM"></b><input type="range" id="bM" min="0" max="40" step="0.5"></div>
+     <div class="calc-out" id="bOut"></div>
+     <div class="calc-note" id="bNote"></div>
+    </div>
+   </div>
+   <div class="panel"><div class="ph"><span data-i="trigPh"></span><span class="right" id="trigRight"></span></div><div class="chk" id="bTrig"></div></div>
+  </div>
+ </div>
+ <div class="footnote" data-i="thP"></div>
+</section>
+
+<style>
+.fbar{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.hint{font-size:11px;color:var(--dim2)}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:9px}
+.fc{border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,var(--panel-a),var(--panel-b));padding:11px 12px;position:relative;overflow:hidden;transition:border-color .15s,transform .15s}
+.fc:hover{border-color:var(--line2);transform:translateY(-1px)}
+.fc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px}
+.fc.r::before{background:linear-gradient(180deg,var(--red),rgba(255,61,77,.15))}
+.fc.o::before{background:linear-gradient(180deg,var(--orange),rgba(255,138,61,.15))}
+.fc.y::before{background:linear-gradient(180deg,var(--amber),rgba(255,176,32,.12))}
+.fc.g::before{background:linear-gradient(180deg,var(--teal),rgba(46,211,171,.1))}
+.fc-top{display:flex;align-items:center;gap:11px}
+.ring{width:52px;height:52px;flex-shrink:0;position:relative}
+.ring svg{width:52px;height:52px;transform:rotate(-90deg)}
+.ring .rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .rt b{font-family:var(--mono);font-size:13px;font-weight:650;line-height:1}
+.ring .rt span{font-size:8.5px;color:var(--dim2);margin-top:1px}
+.fc-name{flex:1;min-width:0}
+.fc-name h3{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fc-name .m{font-family:var(--mono);font-size:10.5px;color:var(--dim2);margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
+.fc-name .m b{color:var(--dim);font-weight:500}
+.fc-body{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.fc-line{font-size:10.5px;color:var(--dim);display:flex;gap:6px;line-height:1.55}
+.fc-line i{color:var(--dim2);font-style:normal;flex-shrink:0;min-width:3.2em}
+.fc-line em{font-style:normal;color:var(--txt2)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.cd{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;padding:9px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cd .d b{display:block;font-family:var(--mono);font-size:13px}
+.cd .d span{font-size:10px;color:var(--dim2)}
+.cd .e{font-size:11px;color:var(--txt2);line-height:1.55}
+.cd .tg{grid-column:2;display:flex;gap:4px;flex-wrap:wrap}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.act{padding:10px 12px;border-right:1px solid var(--line);display:grid;grid-template-columns:16px 1fr;gap:4px 8px;cursor:pointer}
+.act input{margin-top:2px;accent-color:var(--red)}
+.act .n{font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.04em}
+.act .t{grid-column:2;font-size:11.5px;color:var(--txt2);line-height:1.6}
+.act input:checked~.t{color:var(--dim2);text-decoration:line-through}
+</style>
+<section class="pane" id="p-outlook">
+ <div class="fbar"><div class="seg" id="win"><button data-v="0" aria-pressed="true" data-i="w7"></button><button data-v="1" data-i="w15"></button><button data-v="2" data-i="w30"></button></div><span class="hint" id="fcHint"></span></div>
+ <div class="fcards" id="fcCards"></div>
+ <div class="panel" style="margin-top:9px"><div class="ph"><span data-i="calH"></span><span class="right" data-i="calRight"></span></div><div class="cal" id="cal"></div></div>
+ <div class="panel" style="margin-top:9px"><div class="ph"><span data-i="chkH"></span><span class="right"><span data-i="chkRight"></span><button class="chip" id="chkReset" style="cursor:pointer" data-i="chkReset"></button></span></div><div class="acts" id="chk"></div></div>
+ <div class="footnote" data-i="olP"></div>
+</section>
+
+<style>
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:9px}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+#radarHost{height:340px;position:relative}#radarHost svg{position:absolute;inset:0;width:100%;height:100%}
+.rleg{display:flex;gap:12px;flex-wrap:wrap;padding:8px 11px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
+.rleg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.crisis{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.crisis h3{font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+.crisis .v{font-family:var(--mono);font-size:18px;font-weight:650;text-align:right;grid-row:1/3;grid-column:2}
+.crisis .m{font-size:10.5px;color:var(--dim2);font-family:var(--mono)}
+.sysbar{margin-top:9px;border:1px solid var(--line2);border-radius:8px;background:var(--wash);padding:10px 13px;display:flex;align-items:flex-start;gap:12px}
+.sysbar.hot{border-color:rgba(255,61,77,.3);background:linear-gradient(90deg,rgba(255,61,77,.1),rgba(255,61,77,.02))}
+.sysbar .ic{width:22px;height:22px;border-radius:50%;background:var(--wash2);display:flex;align-items:center;justify-content:center;color:var(--dim);flex:none;font-weight:700}
+.sysbar.hot .ic{background:rgba(255,61,77,.15);color:var(--red)}
+.sysbar h3{font-size:12.5px;font-weight:600;margin-bottom:3px}
+.sysbar p{font-size:11px;color:var(--dim);line-height:1.65}
+.sysbar p b{font-family:var(--mono);color:var(--txt)}
+.prow{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:6px 11px;border-bottom:1px solid var(--line);font-size:11.5px}
+.prow small{color:var(--dim2)}
+.prow .t{height:4px;background:var(--track);border-radius:2px;overflow:hidden}.prow .t i{display:block;height:100%;border-radius:2px}
+.prow b{font-family:var(--mono);text-align:right;font-weight:600}
+</style>
+<section class="pane" id="p-radar">
+ <div class="g3">
+  <div class="panel"><div class="ph"><span data-i="radarPh"></span><span class="right" id="radarRight"></span></div><div id="radarHost"><svg id="radarsvg" role="img"></svg></div><div class="rleg" id="rleg"></div></div>
+  <div class="panel"><div class="ph"><span id="rTitle"></span></div><div id="crises"></div><div class="footnote" style="padding:8px 11px" id="rSub"></div></div>
+ </div>
+ <div class="sysbar" id="reso"></div>
+ <div class="panel" style="margin-top:9px"><div class="ph"><span data-i="rExpH"></span><span class="right"><span class="seg" id="rwin"><button data-v="0" aria-pressed="true" data-i="rw7"></button><button data-v="1" data-i="rw15"></button><button data-v="2" data-i="rw30"></button></span></span></div><div id="rlist"></div></div>
+</section>
+
+<style>
+.sch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.sch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.si{padding:11px 13px 12px;border-right:1px solid var(--line);position:relative}
+.si:last-child{border-right:0}
+.si .h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.si .t{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--txt)}
+.si .st{font-size:9.5px;padding:1px 5px;border-radius:3px}
+.si.done .st{color:var(--teal);background:rgba(46,211,171,.1);border:1px solid rgba(46,211,171,.28)}
+.si.now .st{color:var(--amber);background:rgba(255,176,32,.11);border:1px solid rgba(255,176,32,.3)}
+.si.pending .st{color:var(--dim);background:var(--wash);border:1px solid var(--line2)}
+.si.missed .st{color:var(--orange);background:rgba(255,138,61,.1);border:1px solid rgba(255,138,61,.3)}
+.si .m{font-size:10.5px;color:var(--dim2);margin-top:6px;line-height:1.6}
+.si .bar2{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--wash2)}
+.si.done .bar2{background:linear-gradient(90deg,var(--teal),transparent)}
+.si.now .bar2{background:linear-gradient(90deg,var(--amber),transparent)}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin-top:9px}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
+.wts{display:flex;height:34px;margin:10px 11px 4px;border-radius:5px;overflow:hidden}
+.wts div{display:grid;place-items:center;color:#0a0c11;font-size:10px;font-weight:700;text-align:center;line-height:1.15;overflow:hidden;padding:0 3px}
+.ok{color:var(--teal)}.bad{color:var(--orange)}
+textarea{width:100%;background:var(--input);border:1px solid var(--line2);border-radius:6px;padding:8px 10px;font-size:13px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--wash);color:var(--dim);border-radius:5px;padding:5px 11px;font-size:11.5px;cursor:pointer}
+.btn:hover{color:var(--txt);border-color:var(--line3)}
+.btn.pri{background:rgba(91,124,255,.18);border-color:rgba(91,124,255,.45);color:var(--accent-txt)}
+.lim{padding:8px 11px 10px 28px;font-size:11.5px;color:var(--dim);line-height:1.7}
+</style>
+<section class="pane" id="p-method">
+ <div class="panel" id="discPanel" style="margin-bottom:9px" hidden><div class="ph"><span data-i="discH"></span><span class="right" id="discRight"></span></div><div class="tblw" style="max-height:420px"><table class="tbl" id="disctab"></table></div><div class="tblw"><table class="tbl" id="pendtab"></table></div><div class="footnote" style="padding:6px 11px 10px" data-i="discNote"></div></div>
+ <div class="panel"><div class="ph"><span data-i="schedH"></span><span class="right" data-i="schedRight"></span></div><div class="sch" id="sched"></div></div>
+ <div class="mg">
+  <div class="panel"><div class="ph"><span data-i="srcH"></span></div><div class="tblw"><table class="tbl" id="srctab"></table></div><div class="tblw" style="border-top:1px solid var(--line)"><table class="tbl" id="runtab"></table></div></div>
+  <div class="panel"><div class="ph"><span data-i="wH"></span></div><div class="wts" id="wts"></div><div class="tblw"><table class="tbl" id="wtab"></table></div></div>
+ </div>
+ <div class="mg">
+  <div class="panel"><div class="ph"><span data-i="msH"></span><span class="right" data-i="msRight"></span></div>
+   <div class="pb"><p class="hint" data-i="msNote" style="line-height:1.65"></p>
+    <textarea id="ms" rows="5" style="margin-top:8px"></textarea>
+    <div class="btns"><button class="btn pri" id="msRun" data-i="msRun"></button><button class="btn" id="msCopy" data-i="msCopy"></button><button class="btn" id="msClr" data-i="msClr"></button><span id="msMsg" class="hint"></span></div>
+    <div class="btns" id="kws"></div></div>
+   <div class="tblw"><table class="tbl" id="msOut"></table></div>
+  </div>
+  <div class="panel"><div class="ph"><span data-i="limH"></span></div><ol class="lim" id="lim"></ol><div class="footnote" style="padding:0 11px 10px" data-i="mP"></div></div>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=v=>v==null?'—':(Math.round(v*10)/10).toFixed(1);
+const sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+f1(Math.abs(v));
+const pc=v=>v==null?'—':f1(v)+'%';
+const md=s=>s?`${s.slice(5,7)}/${s.slice(8,10)}`:'—';
+const ud=v=>v==null?'flat':v>0?'up':v<0?'down':'flat';
+const ZC={extreme:'var(--red)',high:'var(--orange)',watch:'var(--amber)',normal:'var(--teal)',cold:'var(--dim2)'};
+const ZK=['cold','normal','watch','high','extreme'];
+const zoneOf=v=>v==null?null:v>=95?'extreme':v>=85?'high':v>=70?'watch':v>=50?'normal':'cold';
+const zc=v=>ZC[zoneOf(v)]||'var(--line3)';
+const grad=c=>`linear-gradient(90deg,color-mix(in srgb,${c} 35%,transparent),${c})`;
+
+/* 文案：每行 [中文, 日本語, English] */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const W={
+title:['HYPEMETER · 舆情热度仪','HYPEMETER · 世論ヒートメーター','HYPEMETER · Sentiment Heat Meter'],
+themeToLight:['切换到浅色主题','ライトテーマに切替','Switch to light theme'],themeToDark:['切换到深色主题','ダークテーマに切替','Switch to dark theme'],
+brandSub:['舆情热度仪 · 见顶预警终端','世論ヒートメーター · ピーク警報','Sentiment heat meter · peak early warning'],
+refresh:['重新读取数据','データを再読み込み','Reload data'],
+tab1:['指数看板 · 事件对账','指数ボード · イベント照合','Index board · Event check'],tab2:['股 / 基 / 期货映射','株・ファンド・先物マッピング','Stocks / funds / futures'],tab3:['阈值 · 爆发预判','閾値 · バースト予測','Thresholds · Burst outlook'],tab4:['未来 7/15/30 天','今後 7/15/30 日','Next 7/15/30 days'],tab5:['危机雷达','危機レーダー','Crisis radar'],tab6:['数据接入 · 方法论','データ · 方法論','Data · Methodology'],
+noDataH:['还没有可读取的数据','まだ読み込めるデータがありません','No data yet'],
+noDataMsg:[e=>`没有读到 data/latest.json（${e}）。在 GitHub 仓库的 Actions 页运行一次 “update-index” 工作流即可生成。`,e=>`data/latest.json を読み込めませんでした（${e}）。GitHub の Actions で “update-index” を一度実行すると生成されます。`,e=>`Could not read data/latest.json (${e}). Run the “update-index” workflow once from the repository’s Actions tab.`],
+loading:['读取中','読み込み中','Loading'],noData:['无数据','データなし','No data'],badgeOk:['公开源','公開ソース','Public'],srcBad:[n=>`${n} 个源异常`,n=>`${n} 件の情報源に異常`,n=>`${n} source(s) failing`],
+liveText:[(r,t)=>`${r} · 公开源 · ${t}`,(r,t)=>`${r} · 公開ソース · ${t}`,(r,t)=>`${r} · Public · ${t}`],
+regionName:{cn:['中国大陆','中国','China'],jp:['日本','日本','Japan'],us:['美国','米国','US']},
+noThemesH:['今天还没有上线的主题','本日はまだ監視テーマがありません','No themes are active yet'],
+noThemes:['词库里还没有主题满足“近 7 天有样本、且能对上行情”。下方“主题自动发现”里能看到候选词的热度，数据积累一两天后会自动上线。','「直近 7 日にサンプルがあり、銘柄に対応する」テーマがまだありません。下の「テーマ自動発見」で候補の熱度を確認できます。1〜2 日でデータがたまると自動で監視を始めます。','No theme yet has samples in the last 7 days and a mapped ticker. See the candidates in “Auto theme discovery” below; themes go live automatically after a day or two of data.'],
+autoTag:['自动','自動','auto'],
+discH:['主题自动发现','テーマ自動発見','Auto theme discovery'],
+discRight:[(n,g,a)=>`近 7 天加权提及量排名，前 ${n} 个自动上线 · 词库 ${g} 个（其中新发现 ${a} 个）`,(n,g,a)=>`直近 7 日の加重言及量で順位付け、上位 ${n} を自動監視 · 辞書 ${g} 件（新規発見 ${a}）`,(n,g,a)=>`Ranked by 7-day weighted mentions; top ${n} go live · ${g} dictionary entries (${a} newly discovered)`],
+dName:['主题','テーマ','Theme'],dS:['7 天热度','7日熱度','7-day heat'],dDays:['出现天数','出現日数','Days seen'],dToday:['今日命中','本日ヒット','Today'],dTk:['对应标的','対応銘柄','Tickers'],dSt:['状态','状態','Status'],
+dStatus:{active:['监测中','監視中','Active'],candidate:['候选','候補','Candidate'],cold:['热度不足','熱度不足','Too cold'],blocked:['黑名单','除外','Blocked'],nomap:['无对应标的','銘柄なし','No ticker'],pending:['待查标的','銘柄確認待ち','Lookup pending']},
+pendH:['新出现、还没对上标的的词','新出現・銘柄未対応の語','New terms without a ticker yet'],
+discNote:['词库在 config 里维护；新词每次运行去 Yahoo Finance 搜索对应标的，公司名能对上的立即加入，对不上的要连续出现 2 天才采用搜索结果。掉出前列 14 天后自动下线，历史保留。','辞書は config で管理。新しい語は毎回 Yahoo Finance で銘柄を検索し、社名が一致すれば即追加、一致しない場合は 2 日連続で出現したときに検索結果を採用します。上位から外れて 14 日で自動的に監視終了（履歴は保持）。','The dictionary lives in config. New terms are looked up on Yahoo Finance each run: a company-name match is added at once; otherwise the top search result is used only after the term shows up two days running. Themes drop out 14 days after leaving the top ranks; history is kept.'],liveTip:[t=>`北京时间 ${t} 抓取 · 百度热搜 / 头条热榜 / B 站热搜 / 东财 7×24`,t=>`北京時間 ${t} 取得 · Baidu / Toutiao / bilibili / 東方財富 7×24`,t=>`Collected ${t} Beijing time · Baidu / Toutiao / bilibili / Eastmoney 7×24`],
+stale:[h=>`${h} 小时未更新`,h=>`${h} 時間未更新`,h=>`${h}h without update`],
+kC:['综合指数','総合指数','Composite'],kX:['极端区标的','極端ゾーン','Extreme zone'],kH7:['7日高危预告','7日高リスク','7-day alerts'],kHR:['对账命中率','照合ヒット率','Hit rate'],kLag:['平均滞后','平均ラグ','Avg lag'],kHist:['已积累','蓄積','History'],kData:['今日有样本','本日サンプルあり','With data today'],
+kCtip:[(n,m)=>`有样本的 ${n}/${m} 个主题按权重加权`,(n,m)=>`サンプルのある ${n}/${m} テーマの加重平均`,(n,m)=>`Weighted mean of the ${n}/${m} themes with data`],
+dayU:['天','日','d'],na7:['需 ≥7 天','7日以上必要','needs ≥7d'],naHit:['暂无到期信号','満期シグナルなし','no matured signals'],
+monitored:['监测标的','監視テーマ','Themes'],
+noSample:['无样本','サンプルなし','no data'],noSampleToday:['今日无样本','本日サンプルなし','No samples today'],
+zone:{extreme:['极端区','極端ゾーン','Extreme'],high:['高危','高リスク','High risk'],watch:['警戒','警戒','Watch'],normal:['正常','正常','Normal'],cold:['冷','低調','Cold']},
+pts:[v=>`${v} 分`,v=>`${v} pt`,v=>`${v} pts`],
+fIdx:['当前指数','現在の指数','Index'],f7:['7日变化','7日変化','7-day'],f30:['30日变化','30日変化','30-day'],fPct:['历史分位','過去分位','Percentile'],fMatched:['今日命中','本日ヒット','Matches today'],fW:['权重','ウェイト','Weight'],
+cHigh:['警戒','警戒','Watch'],cSig:['高危','高リスク','High'],
+chartNeed:[n=>`已积累 ${n} 天实测点，走势需要至少 2 天`,n=>`実測 ${n} 日分。推移の表示には 2 日以上必要です`,n=>`${n} measured day(s); the chart needs at least 2`],
+month:[m=>`${m}月`,m=>`${m}月`,m=>MON[m-1]],
+compsH:['指数构件拆解','構成要素','Components'],compSum:[v=>`加权 ${v}`,v=>`加重 ${v}`,v=>`Weighted ${v}`],
+comp:[['提及量强度','跨平台扩散','专业视角介入','情绪强度','商业链路密度'],['言及量','クロス拡散','専門家の関与','感情強度','商業導線'],['Mention volume','Cross-platform spread','Expert involvement','Emotional intensity','Commercial links']],
+intent:['内容意图：','コンテンツの意図：','Content intent: '],latest:['最新命中：','直近のヒット：','Latest match: '],
+noSampleV:[d=>`今天抓到的内容里没有命中这个主题的关键词，所以没有分数，也不计入综合指数。${d?'最近一次有样本是 '+d+'。':'还没有过有样本的日子。'}`,d=>`本日の取得内容にこのテーマのキーワードがなく、スコアなし・総合指数対象外です。${d?'直近のサンプル日：'+d+'。':'サンプルがあった日はまだありません。'}`,d=>`Nothing collected today matched this theme, so it has no score and is left out of the composite. ${d?'Last day with data: '+d+'.':'No day with data yet.'}`],
+jump:[(n,t)=>`关联标的 <b>${n}</b> 个${t?' · 近 20 日 '+t:''}`,(n,t)=>`関連銘柄 <b>${n}</b>${t?' · 20 日 '+t:''}`,(n,t)=>`<b>${n}</b> linked tickers${t?' · 20-day '+t:''}`],
+real:[(n,k,s,d)=>`<b>今日实测</b> 命中公开信息 <b>${n}</b> 条 · 覆盖 <b>${k}</b> 个平台。${s?'命中样本：'+s:''}<br>曲线只画实测点（已积累 ${d} 天），不足的部分留空，不做填充。`,(n,k,s,d)=>`<b>本日の実測</b> 公開情報 <b>${n}</b> 件にヒット · <b>${k}</b> プラットフォーム。${s?'ヒット例：'+s:''}<br>グラフは実測点のみ（蓄積 ${d} 日）。足りない部分は空欄のままで補完しません。`,(n,k,s,d)=>`<b>Measured today</b>: <b>${n}</b> public items matched across <b>${k}</b> platform(s). ${s?'Examples: '+s:''}<br>The chart plots measured days only (${d} so far); gaps stay empty and nothing is back-filled.`],
+realNo:[(n,d)=>`<b>今日实测</b> 今天抓到的内容里没有命中「${n}」的关键词，不计分，也不计入综合指数。已积累 ${d} 天。`,(n,d)=>`<b>本日の実測</b> 本日の取得内容に「${n}」のキーワードはなく、スコアなし・総合指数対象外です。蓄積 ${d} 日。`,(n,d)=>`<b>Measured today</b>: nothing collected today matched “${n}”, so it has no score and is left out of the composite. ${d} day(s) collected.`],
+reconH:['事件对账 · 指数 vs 真实行情','イベント照合 · 指数 vs 実際の相場','Event check · index vs real prices'],
+tHit:['命中','的中','Hit'],tDiv:['背离','乖離','Diverged'],tPend:['观察中','観察中','Watching'],tDone:['已到期','満期','Matured'],tNomap:['无映射','対応なし','No mapping'],
+legHit:['指数见顶后价格回落','ピーク後に価格下落','price fell after the peak'],legMiss:['指数见顶但价格未跌','ピーク後も下落せず','price held after the peak'],
+scAll:['全部','すべて','All'],scOne:['当前主题','選択中','This theme'],
+eDate:['日期','日付','Date'],eTheme:['标的','テーマ','Theme'],eIdx:['指数','指数','Index'],eLag:['滞后','ラグ','Lag'],eDD:['篮子回撤','バスケット下落','Basket DD'],eSt:['判定','判定','Verdict'],eNote:['说明','説明','Notes'],
+evHit:[(l,p)=>`篮子 ${l} 天内回撤达 ${p}`,(l,p)=>`${l} 日以内にバスケットが ${p} 下落`,(l,p)=>`Basket fell ${p} within ${l} days`],
+evDiv:[(n,d,p)=>`${n} 个交易日最大回撤 ${d}%，未达 ${p}`,(n,d,p)=>`${n} 営業日の最大下落 ${d}%、${p} に届かず`,(n,d,p)=>`Max drawdown ${d}% over ${n} trading days, short of ${p}`],
+evWait:['等待信号后的行情','シグナル後の相場待ち','Waiting for post-signal prices'],
+evPend:[(e,n,d)=>`已过 ${e}/${n} 个交易日，最大回撤 ${d}%`,(e,n,d)=>`${e}/${n} 営業日経過、最大下落 ${d}%`,(e,n,d)=>`${e}/${n} trading days elapsed, max drawdown ${d}%`],
+evNomap:['无映射标的','対応銘柄なし','No mapped tickers'],
+noEvents:[s=>`还没有预警信号。主题指数上穿 ${s} 时会记一次信号，之后自动跟踪映射篮子的回撤。`,s=>`まだシグナルはありません。テーマ指数が ${s} を上抜けるとシグナルを記録し、対応バスケットの下落を自動追跡します。`,s=>`No signals yet. A signal is logged when a theme index crosses above ${s}; the mapped basket is then tracked automatically.`],
+evRule:[(s,c,n,p)=>`<b>对账口径：</b>指数上穿 ${s} 记信号（同主题间隔 ≥${c} 天）；以信号后第一个交易日收盘为基准，${n} 个交易日内映射篮子（等权）回撤 ≥${p}% 为命中，到期未达为背离。行情来自东方财富日线。`,(s,c,n,p)=>`<b>照合ルール：</b>指数が ${s} を上抜けるとシグナル（同一テーマは ${c} 日以上空ける）。シグナル翌営業日の終値を基準に、${n} 営業日以内に対応バスケット（等加重）が ${p}% 以上下落すれば的中、届かず満期なら乖離。株価は東方財富の日足。`,(s,c,n,p)=>`<b>Rule:</b> a signal fires when the index crosses above ${s} (≥${c} days apart per theme). From the first trading day after the signal, an equal-weight basket drawdown of ${p}%+ within ${n} trading days is a hit; otherwise it matures as diverged. Prices: Eastmoney daily closes.`],
+mapH:['主题 → 标的映射总表','テーマ → 銘柄マッピング','Theme → ticker map'],
+mapP:['风险分 = 该主题当前指数；行情为东方财富日线','リスク = テーマの現在指数 · 株価は東方財富日足','Risk = theme index · Eastmoney daily closes'],
+nTickers:[n=>`共 ${n} 个标的`,n=>`${n} 銘柄`,n=>`${n} tickers`],risk75:['风险 ≥ 75','リスク ≥ 75','Risk ≥ 75'],
+mapNote:['映射在 config/themes.yaml 中维护。行情优先取 Yahoo Finance，东方财富备用；国内期货拿不到稳定日线，用 COMEX / NYMEX 同品种合约代替。统计传导不构成推荐。','マッピングは config/themes.yaml で管理。株価は Yahoo Finance を優先し東方財富を予備に使用。国内先物は安定した日足が取れないため COMEX / NYMEX の同種先物で代替。統計的な連動であり推奨ではありません。','Mappings live in config/themes.yaml. Prices come from Yahoo Finance first, Eastmoney as backup; Chinese futures lack a stable daily feed, so COMEX / NYMEX contracts on the same commodity stand in. Statistical linkage, not a recommendation.'],
+cTheme:['主题','テーマ','Theme'],cTicker:['标的','銘柄','Ticker'],cCode:['代码','コード','Code'],cMkt:['市场','市場','Market'],cLast:['最新收盘','直近終値','Last'],cChg:['近20日','20日','20-day'],cSince:['信号后最大回撤','シグナル後最大下落','DD since signal'],cRisk:['风险分','リスク','Risk'],
+priceFail:['行情失败','取得失敗','Price error'],noFut:['还没有可用的期货行情。','利用可能な先物データはまだありません。','No futures data available yet.'],noMatch:['没有符合筛选条件的标的。','条件に合う銘柄はありません。','No tickers match the filters.'],
+bandsPh:['指数区间 → 后续回撤条件概率','指数帯 → 事後下落の条件付き確率','Index band → conditional drawdown odds'],
+bandsRight:[n=>`实测样本 ${n} 个主题·日`,n=>`実測 ${n} テーマ·日`,n=>`${n} measured theme-days`],
+bBand:['指数区间','指数帯','Band'],bObs:['观测数','観測数','Obs'],bLag:['中位滞后','中央ラグ','Median lag'],bNote:['解读','解釈','Reading'],
+bandNotes:[['低分位，情绪未参与定价','讨论启动，仍以兴趣人群为主','警戒，开始对账','高危，检查触发器','极端区，回撤概率显著抬升'],['低水準、センチメントは価格に未反映','話題化の初期、関心層が中心','警戒、照合を開始','高リスク、トリガーを確認','極端ゾーン、下落確率が大きく上昇'],['Low; sentiment not yet priced in','Talk is starting, mostly enthusiasts','Watch; start checking','High risk; check triggers','Extreme; drawdown odds jump']],
+needBands:[h=>`后续回撤统计需要指数历史与信号后至少 7 个交易日的行情。当前已积累 ${h} 天，表格会随每天的抓取自动填满。`,h=>`事後下落の統計には指数履歴とシグナル後 7 営業日以上の株価が必要です。現在 ${h} 日。毎日の取得で自動的に埋まります。`,h=>`Drawdown statistics need index history plus at least 7 trading days of prices afterwards. ${h} day(s) so far; the table fills in automatically.`],
+satPh:['边际效用衰减 · 加权提及量 → 提及量构件','限界効用の逓減 · 加重言及量 → 言及量スコア','Diminishing returns · weighted mentions → mention score'],
+calcPh:['临界事件量换算器','臨界量コンバーター','Critical-volume converter'],calcRight:[x=>`提及量口径 · 目标 ${x}`,x=>`言及量ベース · 目標 ${x}`,x=>`Mention basis · target ${x}`],
+cvTheme:['主题','テーマ','Theme'],cvI:['当日指数 I','当日の指数 I','Today’s index I'],cvM:['当日加权提及量 M','当日の加重言及量 M','Weighted mentions M'],
+oAvg:['近 7 日日均加权提及','直近 7 日平均の加重言及','7-day avg weighted mentions'],oGap:[x=>`距极端区（${x} 分）`,x=>`極端ゾーン（${x}）まで`,x=>`Gap to extreme (${x})`],
+oNeed:['需达到的日加权提及量','必要な日次加重言及量','Daily weighted mentions needed'],unreach:['仅靠提及量无法到达','言及量だけでは届かない','Out of reach via mentions'],
+oShort:['还差','不足分','Shortfall'],oEta:['按当前趋势预计进入极端区','現トレンドでの到達見込み','ETA at current trend'],
+etaIn:['已在极端区','既に極端ゾーン','Already extreme'],etaNeed:['需 ≥7 天历史','7 日以上の履歴が必要','Needs ≥7 days'],etaDown:['趋势向下','下降トレンド','Trending down'],etaDays:[n=>`约 ${n} 天`,n=>`約 ${n} 日`,n=>`~${n} days`],
+bNoteT:[(k,w,v)=>`提及量构件 = 100·(1−e^(−M/${k}))，权重 ${w}%：越接近满分，推升 1 分需要的提及量越多。其他构件不变时，指数每升 1 分需要提及量构件升 ${v} 分。热榜第 1 名权重 2.0、第 50 名 1.0，东财快讯每条 0.5。`,(k,w,v)=>`言及量スコア = 100·(1−e^(−M/${k}))、ウェイト ${w}%。満点に近づくほど 1 pt 上げるのに必要な言及量が増えます。他を固定すると指数 1 pt に言及量スコア ${v} pt が必要。ランキング 1 位の重み 2.0、50 位 1.0、東方財富速報は 1 件 0.5。`,(k,w,v)=>`Mention score = 100·(1−e^(−M/${k})), weight ${w}%: the closer to 100, the more mentions each point costs. Holding the rest fixed, each index point needs ${v} points of mention score. Trending rank 1 weighs 2.0, rank 50 weighs 1.0, each Eastmoney flash 0.5.`],
+trigPh:['当前爆发触发器','バーストトリガー','Burst triggers'],trigOn:[(n,z)=>`触发 ${n} / 6 · ${z}`,(n,z)=>`${n} / 6 点灯 · ${z}`,(n,z)=>`${n} / 6 on · ${z}`],
+trig:[{idx85:['指数进入高危区（≥85）',v=>`当前 ${v}，阈值 85`],d7:['7 日加速度 ≥ +2',v=>`当前 ${v}，正加速度意味着热度仍在上升`],d30:['30 日涨幅 ≥ +8',v=>`当前 ${v}`],pct98:['历史分位 ≥ 98%',v=>`当前 ${v}，需 ≥30 天历史`],spread75:['跨平台扩散 ≥ 75',v=>`当前 ${v}，多平台同时命中说明已越出圈层`],expert60:['专业视角介入 ≥ 60',v=>`当前 ${v}，券商 / 机构 / 业绩类内容占比`]},
+ {idx85:['指数が高リスク帯（85 以上）',v=>`現在 ${v}、閾値 85`],d7:['7 日加速 +2 以上',v=>`現在 ${v}、プラスは熱度上昇中`],d30:['30 日上昇 +8 以上',v=>`現在 ${v}`],pct98:['過去分位 98% 以上',v=>`現在 ${v}、30 日以上の履歴が必要`],spread75:['クロス拡散 75 以上',v=>`現在 ${v}、複数プラットフォームで同時ヒット`],expert60:['専門家の関与 60 以上',v=>`現在 ${v}、証券・機関・業績系の比率`]},
+ {idx85:['Index in the high-risk zone (≥85)',v=>`now ${v}, threshold 85`],d7:['7-day acceleration ≥ +2',v=>`now ${v}; positive means heat is still rising`],d30:['30-day rise ≥ +8',v=>`now ${v}`],pct98:['Percentile ≥ 98%',v=>`now ${v}; needs ≥30 days of history`],spread75:['Cross-platform spread ≥ 75',v=>`now ${v}; matches on several platforms at once`],expert60:['Expert involvement ≥ 60',v=>`now ${v}; share of broker / earnings content`]}],
+naShort:['数据不足','データ不足','not enough data'],
+w7:['7 天','7 日','7 days'],w15:['15 天','15 日','15 days'],w30:['30 天','30 日','30 days'],
+fcHint:[l=>`按概率降序 · 窗口 ${l} · 概率 = 触及 95 分的趋势外推估计`,l=>`確率の高い順 · 期間 ${l} · 95 到達のトレンド外挿推定`,l=>`Sorted by probability · window ${l} · odds of touching 95 by trend extrapolation`],
+fcNeed:[h=>`趋势外推需要至少 7 天的实测点，当前已积累 ${h} 天。之后这里会按概率列出每个主题的卡片。`,h=>`トレンド外挿には 7 日以上の実測点が必要です（現在 ${h} 日）。その後、確率順にテーマのカードが並びます。`,h=>`Trend extrapolation needs at least 7 measured days (currently ${h}). Theme cards will then appear here, sorted by probability.`],
+fcSlope:['趋势','トレンド','Trend'],fcEta:['预计进入','到達見込み','ETA'],fcSamples:['最新样本','最新サンプル','Latest'],fcIntent:['意图','意図','Intent'],perDay:['/天','/日','/day'],
+calH:['未来 7 天催化剂日历','今後 7 日のカタリスト','Catalysts, next 7 days'],calRight:['节点可能放大或证伪指数信号','節目はシグナルを増幅または否定し得る','Dates that may amplify or refute signals'],
+calEmpty:['未来 7 天没有登记的催化剂。可在 config/themes.yaml 的 catalysts 中添加。','今後 7 日に登録済みのカタリストはありません。config/themes.yaml で追加できます。','No catalysts registered for the next 7 days. Add them in config/themes.yaml.'],
+wd:[['周日','周一','周二','周三','周四','周五','周六'],['日','月','火','水','木','金','土'],['Sun','Mon','Tue','Wed','Thu','Fri','Sat']],
+chkH:['未来 7 天行动清单','今後 7 日のアクション','Actions for the next 7 days'],chkRight:['把预警变成可执行清单','警報を実行可能なリストに','Turn alerts into actions'],chkReset:['清空','クリア','Clear'],chkEmpty:['清单为空，可在 config 中添加。','リストは空です。','The list is empty.'],
+olP:['<b>口径：</b>概率为最近 14 天实测指数的线性趋势外推，叠加残差波动后估计窗口内触及 95 分的可能性；概率≠幅度，也不代表必然发生。','<b>算出方法：</b>直近 14 日の実測指数の線形トレンドに残差の変動を加え、期間内に 95 に達する可能性を推定。確率≠下落幅であり、必ず起きるわけではありません。','<b>Method:</b> a linear trend over the last 14 measured days plus residual volatility, estimating the chance of touching 95 within the window. Probability is not magnitude, and nothing is certain.'],
+radarPh:['构件雷达','構成要素レーダー','Component radar'],
+rRes:[c=>`${c} 条危机同时处于高位并加速`,c=>`${c} つの危機が同時に高水準かつ加速`,c=>`${c} crises high and accelerating at once`],rSome:[c=>`${c} 个主题处于高位并加速`,c=>`${c} テーマが高水準かつ加速`,c=>`${c} theme(s) high and accelerating`],rNone:['暂无主题同时满足“高位 + 加速”，下列为指数最高的主题','「高水準 + 加速」のテーマはなく、以下は指数上位','No theme is high and accelerating; showing the top themes'],
+rSub:[(h,d)=>`危机定义：指数 ≥${h} 且 7 日变化 ≥ +${d}（需 ≥7 天历史）。`,(h,d)=>`危機の定義：指数 ${h} 以上かつ 7 日変化 +${d} 以上（7 日以上の履歴が必要）。`,(h,d)=>`Crisis = index ≥ ${h} and 7-day change ≥ +${d} (needs ≥7 days of history).`],
+resoH:[o=>`共振预警 · ${o?'已触发':'未触发'}`,o=>`共振警報 · ${o?'発動中':'未発動'}`,o=>`Resonance alert · ${o?'on':'off'}`],
+resoOn:[c=>`两个及以上「${c}」板块主题同时处于“高位 + 加速”。`,c=>`「${c}」セクターの 2 テーマ以上が同時に「高水準 + 加速」。`,c=>`Two or more “${c}” themes are high and accelerating together.`],
+resoOff:[c=>`当两个及以上「${c}」板块主题同时处于“高位 + 加速”时触发。`,c=>`「${c}」セクターの 2 テーマ以上が同時に「高水準 + 加速」になると発動。`,c=>`Fires when two or more “${c}” themes are high and accelerating together.`],
+expNa:[n=>`共同暴露：历史共振样本不足（${n} 个可评估日），满 30 个交易日后显示相关篮子的回撤中位数。`,n=>`共通エクスポージャー：過去の共振サンプル不足（評価可能日 ${n}）。30 営業日後に関連バスケットの下落中央値を表示。`,n=>`Shared exposure: not enough past resonance yet (${n} evaluable days). The median basket drawdown appears after 30 trading days.`],
+exp:[(v,n)=>`共同暴露：历史上共振出现后，相关篮子 30 个交易日内回撤中位数为 <b>${v}%</b>（${n} 个样本日）。`,(v,n)=>`共通エクスポージャー：過去の共振後、関連バスケットの 30 営業日以内の下落中央値は <b>${v}%</b>（${n} サンプル日）。`,(v,n)=>`Shared exposure: after past resonance, the related basket’s median 30-trading-day drawdown was <b>${v}%</b> (${n} sample days).`],
+rExpH:['暴露标的 · 按概率排序','エクスポージャー銘柄 · 確率順','Exposed tickers · by probability'],rw7:['7天内','7日以内','7d'],rw15:['半个月内','半月以内','15d'],rw30:['一个月内','1か月以内','30d'],
+rNoP:['概率需要 ≥7 天历史，当前按主题指数排序。','確率には 7 日以上の履歴が必要です。現在は指数順。','Probabilities need ≥7 days of history; sorted by index for now.'],rNoMap:['相关主题没有映射标的。','関連テーマに対応銘柄がありません。','No mapped tickers.'],
+cPct:['分位','分位','Pctl'],
+schedH:['今日抓取排程（北京时间）','本日の取得スケジュール（北京時間）','Today’s schedule (Beijing time)'],schedRight:['GitHub Actions 定时运行，可能延迟数分钟；超过 24 小时未更新顶栏变橙色','GitHub Actions で定時実行（数分遅れることあり）。24 時間更新がないと上部がオレンジに','Runs on GitHub Actions, often a few minutes late; the top bar turns orange after 24h without data'],
+sDone:['已完成','完了','Done'],sNow:['下一次','次回','Next'],sPend:['待执行','未実行','Pending'],sMiss:['未见记录','記録なし','No record'],
+sRan:[(t,n)=>`实际 <b>${t}</b> 运行 · 当日累计 ${n} 条`,(t,n)=>`実行 <b>${t}</b> · 当日累計 ${n} 件`,(t,n)=>`Ran at <b>${t}</b> · ${n} items today`],sWait:['等待定时任务触发','定時実行を待機中','Waiting for the scheduled run'],
+srcH:['最近一次运行 · 数据源状态','直近の実行 · 情報源の状態','Last run · source status'],srcC:['来源','情報源','Source'],srcN:['条数','件数','Items'],srcS:['状态','状態','Status'],ok:['正常','正常','OK'],fail:['失败','失敗','Failed'],
+srcFull:[{baidu:'百度热搜',toutiao:'头条热榜',bilibili:'B 站热搜',eastmoney:'东财 7×24',manual:'手动样本'},{baidu:'Baidu 急上昇',toutiao:'Toutiao 急上昇',bilibili:'bilibili 急上昇',eastmoney:'東方財富 7×24',manual:'手動サンプル'},{baidu:'Baidu trending',toutiao:'Toutiao trending',bilibili:'bilibili trending',eastmoney:'Eastmoney 7×24',manual:'Manual samples'}],
+srcShort:[{baidu:'百度',toutiao:'头条',bilibili:'B站',eastmoney:'东财',manual:'手动'},{baidu:'Baidu',toutiao:'Toutiao',bilibili:'bili',eastmoney:'東財',manual:'手動'},{baidu:'Baidu',toutiao:'Toutiao',bilibili:'bili',eastmoney:'EM',manual:'Manual'}],
+runT:['运行时间','実行時刻','Run'],runItems:['当日累计','当日累計','Today'],
+wH:['指数构件及权重','構成要素とウェイト','Components and weights'],wComp:['构件','要素','Component'],wW:['权重','ウェイト','Weight'],wCalc:['计算','計算','Calculation'],
+wDesc:[(k,e,m,c)=>[`当日加权提及量 M，100·(1−e^(−M/${k}))`,'命中来源数 / 当日有效来源数',`财经快讯或含研报、业绩等专业词的样本占比，达 ${e}% 满分`,`崩盘、暴跌、疯抢等情绪词强度，达 ${m} 满分`,`含加盟、代购、带货等商业词的样本占比，达 ${c}% 满分`],
+ (k,e,m,c)=>[`当日の加重言及量 M、100·(1−e^(−M/${k}))`,'ヒットした情報源数 / 当日の有効な情報源数',`東方財富速報や研報・業績語を含む比率（${e}% で満点）`,`暴落・急落・争奪などの感情語の強度（${m} で満点）`,`加盟・代理購入・ライブコマース語を含む比率（${c}% で満点）`],
+ (k,e,m,c)=>[`Daily weighted mentions M, 100·(1−e^(−M/${k}))`,'Sources with a match / sources fetched that day',`Share from Eastmoney or with research / earnings terms; full at ${e}%`,`Intensity of words like crash, plunge, frenzy; full at ${m}`,`Share with franchise / daigou / live-selling terms; full at ${c}%`]],
+wDescG:[(k,e,m,c)=>[`当日加权提及量 M（热搜 / 社区按排名 1–2，新闻 0.5，Google 新闻每篇 0.2），100·(1−e^(−M/${k}))`,'命中来源数 / 当日有效来源数（不含 Google 新闻搜索）',`来自财经媒体或含业绩、分析师等词的样本占比，达 ${e}% 满分`,`当地语言情绪词强度，达 ${m} 满分`,`当地语言商业词（预售、转卖、加盟等）占比，达 ${c}% 满分`],
+ (k,e,m,c)=>[`当日の加重言及量 M（急上昇・コミュニティは順位で 1–2、ニュース 0.5、Google ニュース検索は 1 件 0.2）、100·(1−e^(−M/${k}))`,'ヒットした情報源数 / 当日の有効な情報源数（Google ニュース検索を除く）',`経済メディア由来、または決算・アナリスト等の語を含む比率（${e}% で満点）`,`日本語の感情語の強度（${m} で満点）`,`予約・転売・買取などの商業語の比率（${c}% で満点）`],
+ (k,e,m,c)=>[`Daily weighted mentions M (trends / community by rank 1–2, news 0.5, each Google News search hit 0.2), 100·(1−e^(−M/${k}))`,'Sources with a match / sources fetched that day (Google News search excluded)',`Share from finance outlets or with earnings / analyst terms; full at ${e}%`,`Intensity of emotional words; full at ${m}`,`Share with commercial terms (preorder, resale, franchise); full at ${c}%`]],
+bNoteG:[(k,w,v)=>`提及量构件 = 100·(1−e^(−M/${k}))，权重 ${w}%。其他构件不变时，指数每升 1 分需要提及量构件升 ${v} 分。热搜第 1 名权重 2.0，新闻每条 0.5，Google 新闻搜索每篇 0.2。`,(k,w,v)=>`言及量スコア = 100·(1−e^(−M/${k}))、ウェイト ${w}%。他を固定すると指数 1 pt に言及量スコア ${v} pt が必要。急上昇 1 位の重み 2.0、ニュース 1 件 0.5、Google ニュース検索 1 件 0.2。`,(k,w,v)=>`Mention score = 100·(1−e^(−M/${k})), weight ${w}%. Holding the rest fixed, each index point needs ${v} points of mention score. Trend rank 1 weighs 2.0, each news item 0.5, each Google News search hit 0.2.`],
+limG:[['主题由词库和自动发现决定，冷门话题可能因为样本少而一直没有上线。','新词靠 Yahoo Finance 搜索对应标的，可能对错公司，可在 config 的 blacklist 里排除。','热搜偏好突发事件，平静上涨的行情会被低估。','Google 新闻搜索每个主题每天只查一次，条数上限 60。','统计关联不构成投资建议；阈值统计与命中率需要数月历史。'],
+ ['テーマは辞書と自動発見で決まるため、話題の少ないテーマはサンプル不足で監視されないことがあります。','新しい語の銘柄は Yahoo Finance の検索で決めるため、別の会社に対応することがあります。config の blacklist で除外できます。','急上昇ワードは突発的な出来事に偏り、静かな上昇相場は過小評価されます。','Google ニュース検索は各テーマ 1 日 1 回、最大 60 件。','統計的な関連であり投資助言ではありません。閾値統計とヒット率は数か月の履歴が必要です。'],
+ ['Themes come from the dictionary plus auto-discovery, so quiet topics may never collect enough samples to go live.','New terms are mapped via Yahoo Finance search and can hit the wrong company; exclude them with blacklist in config.','Trending lists favour sudden events, so quiet rallies are under-weighted.','Google News search runs once per theme per day, up to 60 items.','Statistical associations, not investment advice; threshold stats and hit rates need months of history.']],
+msH:['手动补充样本','手動サンプル','Manual samples'],msRight:['仅本地打分 · 不写回线上数据','ブラウザ内で採点 · サイトには反映されません','Scored locally · not written back'],
+msNote:['每行一条链接或标题，按与服务端相同的规则打分（中文关键词）。要计入正式指数，把生成的文本提交到仓库 data/manual/ 目录。','1 行に 1 件。サーバーと同じルール（中国語キーワード）で採点します。正式な指数に含めるには、生成テキストを data/manual/ にコミットしてください。','One link or headline per line, scored with the server’s rules (Chinese keywords). To include them in the official index, commit the generated text to data/manual/.'],
+msPh:['例：金豆回收价跌了，柜姐说现在不适合入手','例：金豆回收价跌了，柜姐说现在不适合入手','e.g. 金豆回收价跌了，柜姐说现在不适合入手'],
+msRun:['打分','採点','Score'],msCopy:['复制为 data/manual 文本','data/manual 用にコピー','Copy for data/manual'],msClr:['清空','クリア','Clear'],
+msCopied:['已复制','コピーしました','Copied'],msCopyFail:['浏览器不允许复制，请手动选择','コピーできません。手動で選択してください','Copy blocked; select manually'],
+msItem:['样本','サンプル','Item'],msTheme:['归入主题','テーマ','Theme'],msEmo:['情绪','感情','Emotion'],msExp:['专业','専門','Expert'],msCom:['商业','商業','Commercial'],yes:['是','はい','Yes'],no:['否','いいえ','No'],zeroHit:['0 命中','該当なし','No match'],
+limH:['已知限制','既知の制約','Known limitations'],
+lim:[['单次样本约 550 条，消费类主题（奶茶加盟、宠物、民宿、露营）经常 0 命中，此时显示“无样本”。','衡量的是公开讨论热度，不等于任何单一平台的发帖量。','热榜偏好冲突与极端事件，平静上涨的行情被系统性低估。','对政策或流动性驱动的资产解释力弱。','标的映射是统计传导，不构成推荐；阈值统计与命中率需要数月历史才有意义。'],
+ ['1 回約 550 件のため、消費系テーマ（ミルクティー加盟、ペット、民泊、キャンプ）はヒット 0 の日が多く、その場合「サンプルなし」と表示します。','測っているのは公開された話題の熱度で、特定プラットフォームの投稿数ではありません。','ランキングは対立や極端な出来事を好むため、静かな上昇相場は過小評価されます。','政策・流動性主導の資産への説明力は弱いです。','銘柄マッピングは統計的連動で推奨ではありません。閾値統計とヒット率は数か月の履歴が必要です。'],
+ ['About 550 items per run, so consumer themes (tea franchises, pets, homestays, camping) often get zero matches and show “no data”.','It measures public discussion, not post counts on any single platform.','Trending lists favour conflict and extreme events, so quiet rallies are under-weighted.','Weak on assets driven by policy or liquidity.','Ticker mappings are statistical linkage, not recommendations; threshold stats and hit rates need months of history.']],
+mP:['研究原型：输出是统计关联而非因果，不构成投资建议。','研究プロトタイプ：出力は統計的関連であり因果ではなく、投資助言ではありません。','Research prototype: statistical associations, not causation, and not investment advice.'],
+thP:['<b>口径：</b>每天每个主题的实测指数落在哪个区间，之后其映射篮子（等权）在 7 / 30 个交易日内的最大回撤。没有样本的日子不计入。随历史积累自动更新。','<b>算出方法：</b>各テーマの日次実測指数がどの帯にあったか、その後 7 / 30 営業日で対応バスケット（等加重）がどれだけ下落したか。サンプルのない日は含めません。','<b>Method:</b> which band each theme’s measured daily index fell in, and how far its equal-weight basket fell over the next 7 / 30 trading days. Days without samples are excluded.'],
+sep:['、','、',', '],
+};
+const MKT={'日股':['日股','日本株','Japan'],'加密':['加密货币','暗号資産','Crypto'],'外汇':['外汇','為替','FX'],'欧股':['欧股','欧州株','Europe'],'A股':['A股','A株','China A'],'港股':['港股','香港株','HK'],'美股':['美股','米国株','US'],'ETF/基金':['ETF/基金','ETF・投信','ETF/funds'],'期货':['期货','先物','Futures'],'全部':['全部','すべて','All']};
+const CATS={'消费':['消费','消費','Consumer'],'科技':['科技','テック','Tech'],'大宗':['大宗','コモディティ','Commodities']};
+const LS=['zh','ja','en'],HL={zh:'zh-CN',ja:'ja',en:'en'},DATA={zh:'latest.json',ja:'latest_jp.json',en:'latest_us.json'};
+let L='zh';try{L=localStorage.getItem('xhs-lang')||''}catch(e){}
+if(!LS.includes(L)){const n=(navigator.language||'').toLowerCase();L=n.startsWith('ja')?'ja':n.startsWith('zh')?'zh':'en'}
+const li=()=>LS.indexOf(L);
+const tr=(k,...a)=>{const r=W[k];if(!r)return k;const v=r[li()];return typeof v==='function'?v(...a):v};
+const nm=t=>L==='zh'?t.name:(t['name_'+L]||t.name);
+const sb=t=>L==='zh'?t.sub:(t['sub_'+L]||t.sub);
+const tk=k=>L==='zh'?k.name:(k.en||k.name);
+const mk=m=>(MKT[m]||[m,m,m])[li()];
+const ct=c=>(CATS[c]||[c,c,c])[li()];
+const zl=z=>z?W.zone[z][li()]:'';
+const loc=(o,f)=>L==='zh'?o[f]:(o[f+'_'+L]||o[f]);
+const iv=t=>t.idx??-1;
+const srcNames=k=>(D.region||'cn')==='cn'?tr(k==='full'?'srcFull':'srcShort'):(D.config.source_names||{});
+
+let D=null,T={};
+const S={a:null,range:365,ev:'all',mkt:'全部',r75:false,win:0,rwin:0};
+const th=()=>D.config.thresholds;
+
+const isLight=()=>document.documentElement.dataset.theme==='light';
+function themeUI(){const b=$('themeBtn');b.textContent=isLight()?'☾':'☀';b.title=tr(isLight()?'themeToDark':'themeToLight');b.setAttribute('aria-label',b.title)}
+function statics(){document.documentElement.lang=HL[L];document.title=tr('title');themeUI();
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=tr(el.dataset.i);if(/<b>/.test(v))el.innerHTML=v;else el.textContent=v});
+ $('refresh').title=tr('refresh');$('refresh').setAttribute('aria-label',tr('refresh'));$('ms').placeholder=tr('msPh');
+ $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ $('lim').innerHTML=tr('lim').map(x=>`<li>${esc(x)}</li>`).join('');
+ if(!D)$('badge').textContent=tr('loading')}
+
+function kpis(){const k=D.kpi,h=(Date.now()-new Date(D.generated_at))/36e5,t=md(D.generated_at)+' '+D.generated_at.slice(11,16);
+ const it=[[tr('kC'),k.composite==null?'—':f1(k.composite),'',tr('kCtip',k.with_data??0,k.themes)],[tr('kX'),k.extreme,`/${k.themes}`],[tr('kH7'),k.high7??'—',k.high7==null?tr('na7'):''],[tr('kHR'),k.hit_rate??'—',k.hit_rate==null?tr('naHit'):'%'],[tr('kLag'),k.avg_lag??'—',k.avg_lag==null?'':tr('dayU')],[tr('kData'),k.with_data??'—',`/${k.themes}`],[tr('kHist'),D.history_days,tr('dayU')]];
+ $('kpis').innerHTML=it.map(([l,v,s,tip])=>`<div class="kpi"${tip?` title="${esc(tip)}"`:''}><span class="l">${esc(l)}</span><span class="v">${esc(v)}${s?`<small>${esc(s)}</small>`:''}</span></div>`).join('');
+ const rn=W.regionName[D.region||'cn'][li()];$('live').classList.toggle('stale',h>24);$('liveText').textContent=h>24?rn+' · '+tr('stale',Math.floor(h)):tr('liveText',rn,t);$('live').title=(D.region||'cn')==='cn'?tr('liveTip',t):D.sources.map(s=>s.name).join(' / ');
+ const bad=D.sources.filter(s=>!s.ok);$('badge').textContent=bad.length?tr('srcBad',bad.length):tr('badgeOk');$('badge').classList.toggle('bad',bad.length>0);
+ $('tabFc').classList.toggle('alert',D.themes.some(x=>x.forecast&&x.forecast.p[0]>=.5))}
+
+function alist(){$('acount').textContent=`${D.kpi.with_data??0}/${D.themes.length}`;
+ $('alist').innerHTML=[...D.themes].sort((a,b)=>iv(b)-iv(a)).map(a=>{const c=zc(a.idx),st=a.idx==null;
+  return`<button class="arow${st?' stale':''}" data-a="${esc(a.id)}" aria-pressed="${a.id===S.a}"><div class="n"><span class="zd" style="background:${st?esc(a.color):c};box-shadow:0 0 6px ${st?'transparent':c}"></span><span>${esc(nm(a))}</span>${st?`<span class="stag">${tr('noSample')}</span>`:a.auto?`<span class="stag">${tr('autoTag')}</span>`:''}</div><div class="v" style="color:${st?'var(--dim2)':'var(--txt)'}">${f1(a.idx)}</div><div class="s">${esc(sb(a))}</div><div class="c ${ud(a.d7)}">${st?'':sg(a.d7)}</div><div class="bar"><i style="width:${a.idx??0}%;background:${grad(c)}"></i></div></button>`}).join('')}
+
+function evText(e){const p=Math.round(e.thr*100)+'%';
+ if(e.status==='hit')return tr('evHit',e.lag,p);if(e.status==='div')return tr('evDiv',e.window,f1(e.maxdd),p);
+ if(e.status==='nomap')return tr('evNomap');return e.elapsed?tr('evPend',e.elapsed,e.window,f1(e.maxdd)):tr('evWait')}
+const EVK={hit:'tHit',div:'tDiv',pend:'tPend',nomap:'tNomap'};
+
+function dash(){const a=T[S.a],st=a.idx==null,c=zc(a.idx);
+ $('aname').textContent=nm(a);$('asub').textContent=`${sb(a)} · ${ct(a.category)}`;$('chartsvg').setAttribute('aria-label',nm(a));
+ $('afoot').innerHTML=[[tr('fIdx'),f1(a.idx),st?'':`color:${c}`],[tr('f7'),sg(a.d7),'',ud(a.d7)],[tr('f30'),sg(a.d30),'',ud(a.d30)],[tr('fPct'),pc(a.pct)],[tr('fMatched'),a.matched],[tr('fW'),Math.round(a.w*1000)/10+'%']].map(([l,v,s,cl])=>`<div class="cf">${esc(l)}<b class="${cl||''}" style="${s||''}">${esc(v)}</b></div>`).join('');
+ const Wt=D.config.weights,N=tr('comp'),sum=a.comp.reduce((s,v,k)=>s+v*Wt[k],0);
+ $('compSum').textContent=st?tr('noSample'):tr('compSum',f1(sum));
+ $('comps').innerHTML=a.comp.map((v,k)=>{const cc=v>=85?'var(--red)':v>=60?'var(--amber)':'var(--blue)';return`<div class="cp"><div class="k">${esc(N[k])} <span>· ${Math.round(Wt[k]*100)}%</span></div><div class="v" style="color:${st?'var(--dim2)':v>=60?cc:'var(--dim)'}">${Math.round(v)}</div><div class="t"><i style="width:${st?0:v}%;background:${grad(cc)}"></i></div></div>`}).join('');
+ const top=a.samples[0];
+ $('verdict').innerHTML=st?`<b style="color:var(--dim)">${esc(tr('noSampleToday'))}</b><br>${esc(tr('noSampleV',a.last_data_date?md(a.last_data_date):null))}<br><span style="color:var(--dim2)">${esc(tr('intent'))}${esc(loc(a,'intent'))}</span>`
+  :`<b style="color:${c}">${esc(zl(a.zone))} · ${esc(tr('pts',f1(a.idx)))}</b><br>${top?esc(tr('latest'))+`<span style="color:var(--txt2)">${esc(top.title)}</span>`:''}<br><span style="color:var(--dim2)">${esc(tr('intent'))}${esc(loc(a,'intent'))}</span>`;
+ const mv=a.tickers.filter(k=>k.chg20!=null).sort((x,y)=>Math.abs(y.chg20)-Math.abs(x.chg20))[0];
+ $('jump').innerHTML=`${tr('jump',a.tickers.length,mv?`${esc(tk(mv))} <b class="${ud(mv.chg20)}">${sg(mv.chg20)}%</b>`:'')}<span style="margin-left:auto">→</span>`;
+ const SS=srcNames('short'),k=new Set(a.sources).size;
+ $('realnote').innerHTML=st?tr('realNo',esc(nm(a)),D.history_days):tr('real',a.matched,k,a.samples.slice(0,3).map(s=>`<q>${esc(s.title)}</q><span style="color:var(--dim2)">（${esc(SS[s.src]||s.src)}）</span>`).join(' '),D.history_days);
+ const ec=D.event_counts;
+ $('tally').innerHTML=`<div class="stat ok">${tr('tHit')} <b>${ec.hit}</b></div><div class="stat bad">${tr('tDiv')} <b>${ec.div}</b></div><div class="stat">${tr('tPend')} <b>${ec.pend}</b></div><div class="stat">${tr('tDone')} <b>${ec.hit+ec.div}</b></div>`;
+ const ev=D.events.filter(e=>S.ev==='all'||e.theme===S.a);
+ $('evtab').innerHTML=ev.length?`<thead><tr><th>${tr('eDate')}</th><th>${tr('eTheme')}</th><th class="num">${tr('eIdx')}</th><th class="num">${tr('eLag')}</th><th class="num">${tr('eDD')}</th><th>${tr('eSt')}</th><th>${tr('eNote')}</th></tr></thead><tbody>${ev.map(e=>`<tr><td class="mono" style="color:var(--dim)">${md(e.date)}</td><td>${esc(T[e.theme]?nm(T[e.theme]):e.theme)}</td><td class="num">${f1(e.idx)}</td><td class="num" style="color:var(--dim)">${e.lag==null?'—':e.lag+tr('dayU')}</td><td class="num"><span class="${ud(e.maxdd)}">${e.maxdd==null?'—':f1(e.maxdd)+'%'}</span></td><td><span class="tag ${esc(e.status)}">${tr(EVK[e.status]||'tPend')}</span></td><td style="color:var(--dim);font-size:11px">${esc(evText(e))}</td></tr>`).join('')}</tbody>`:`<tbody><tr><td><div class="empty">${esc(tr('noEvents',th().signal))}</div></td></tr></tbody>`;
+ $('evrule').innerHTML=tr('evRule',th().signal,th().cooldown_days,th().window_trading_days,Math.round(th().hit_drawdown*100));
+ draw()}
+
+/* 主图：琥珀色面积线，70 警戒 / 85 高危 虚线，悬停提示 */
+const svg=$('chartsvg'),tip=$('tip');let CP=[];
+function draw(){if(!D||!S.a)return;const a=T[S.a],Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
+ const cut=new Date(D.date);cut.setDate(cut.getDate()-S.range);const cs=cut.toISOString().slice(0,10),d=a.series.filter(p=>p[0]>=cs);
+ const m={l:34,r:L==='zh'?54:L==='ja'?82:66,t:16,b:24},iw=Wd-m.l-m.r,ih=H-m.t-m.b,y=v=>m.t+(1-v/100)*ih;
+ let g=`<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--amber)" stop-opacity=".32"/><stop offset="1" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs>`;
+ g+=`<rect x="${m.l}" y="${y(100)}" width="${iw}" height="${y(85)-y(100)}" fill="rgba(255,61,77,.06)"/><rect x="${m.l}" y="${y(85)}" width="${iw}" height="${y(70)-y(85)}" fill="rgba(255,176,32,.035)"/>`;
+ for(let v=0;v<=100;v+=20)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+3}" text-anchor="end" font-size="10" fill="var(--axis)" font-family="var(--mono)">${v}</text>`;
+ [[th().high,'cHigh','var(--amber)'],[th().signal,'cSig','var(--red2)']].forEach(([v,l,c])=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="3 4" opacity=".6"/><text x="${m.l+iw+6}" y="${y(v)+3}" font-size="10" fill="${c}" font-family="var(--mono)">${v} ${tr(l)}</text>`});
+ CP=[];
+ if(d.length<2){g+=`<text x="${m.l+iw/2}" y="${m.t+ih/2}" text-anchor="middle" font-size="12" fill="var(--dim2)">${esc(tr('chartNeed',d.length))}</text>`;
+  if(d.length===1){const p=d[0];g+=`<circle cx="${m.l+iw}" cy="${y(p[1])}" r="4" fill="var(--amber)"/><text x="${m.l+iw-8}" y="${y(p[1])-8}" text-anchor="end" font-size="11" fill="var(--amber)" font-family="var(--mono)">${f1(p[1])}</text>`}
+  svg.innerHTML=g;return}
+ const t0=Date.parse(d[0][0]),t1=Date.parse(d[d.length-1][0]),x=s=>m.l+(Date.parse(s)-t0)/((t1-t0)||1)*iw;
+ const nr=Wd<520,step=(t1-t0)/864e5>200?2:1;let mc=0;
+ d.forEach(p=>{if(p[0].slice(8)==='01'){mc++;if((nr||step===2)&&mc%2)return;g+=`<text x="${x(p[0])}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--axis)" font-family="var(--mono)">${tr('month',+p[0].slice(5,7))}</text>`}});
+ if(mc===0)[d[0],d[d.length-1]].forEach((p,i)=>{g+=`<text x="${x(p[0])}" y="${H-6}" text-anchor="${i?'end':'start'}" font-size="10" fill="var(--axis)" font-family="var(--mono)">${md(p[0])}</text>`});
+ const pts=d.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+ g+=`<polygon points="${m.l},${y(0)} ${pts} ${x(d[d.length-1][0])},${y(0)}" fill="url(#fa)"/><polyline points="${pts}" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linejoin="round"/>`;
+ D.events.filter(e=>e.theme===a.id&&e.date>=cs).forEach(e=>{const c=e.status==='hit'?'var(--teal)':e.status==='div'?'var(--red)':'var(--amber)';g+=`<circle cx="${x(e.date)}" cy="${y(e.idx)}" r="4.5" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`});
+ const La=d[d.length-1];g+=`<circle cx="${x(La[0])}" cy="${y(La[1])}" r="4" fill="var(--amber)" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(La[0])}" cy="${y(La[1])}" r="9" fill="none" stroke="var(--amber)" opacity=".35"/><text x="${x(La[0])-10}" y="${y(La[1])-10}" text-anchor="end" font-size="11" font-weight="600" fill="var(--amber)" font-family="var(--mono)">${f1(La[1])}</text>`;
+ g+=`<line id="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line3)" stroke-dasharray="2 3" opacity="0"/>`;
+ svg.innerHTML=g;CP=d.map(p=>[x(p[0]),y(p[1]),p])}
+svg.addEventListener('mousemove',e=>{if(!CP.length)return;const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;let b=CP[0];for(const p of CP)if(Math.abs(p[0]-mx)<Math.abs(b[0]-mx))b=p;
+ const cr=$('cross');if(cr){cr.setAttribute('x1',b[0]);cr.setAttribute('x2',b[0]);cr.setAttribute('opacity',1)}
+ tip.innerHTML=`<span class="t">${esc(b[2][0])}</span>${f1(b[2][1])}`;tip.style.opacity=1;tip.style.left=Math.min(r.width-80,b[0]+10)+'px';tip.style.top=Math.max(0,b[1]-34)+'px'});
+svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;const cr=$('cross');if(cr)cr.setAttribute('opacity',0)});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function mapping(){const all=new Set(D.themes.flatMap(t=>t.tickers.map(k=>k.market)));const M=['全部',...['A股','港股','日股','美股','欧股','ETF/基金','期货','加密','外汇'].filter(m=>all.has(m))];if(!M.includes(S.mkt))S.mkt='全部';
+ $('mkt').innerHTML=M.map(v=>`<button data-v="${v}" aria-pressed="${v===S.mkt}">${esc(mk(v))}</button>`).join('');
+ const rows=D.themes.flatMap(t=>t.tickers.map(k=>({t,k}))).filter(r=>(S.mkt==='全部'||r.k.market===S.mkt)&&(!S.r75||iv(r.t)>=75)).sort((p,q)=>iv(q.t)-iv(p.t));
+ $('mcount').textContent=tr('nTickers',rows.length);
+ $('maptab').innerHTML=rows.length?`<thead><tr><th>${tr('cTheme')}</th><th>${tr('cTicker')}</th><th>${tr('cCode')}</th><th>${tr('cMkt')}</th><th class="num">${tr('cLast')}</th><th class="num">${tr('cChg')}</th><th class="num">${tr('cSince')}</th><th class="num">${tr('cRisk')}</th></tr></thead><tbody>${rows.map(({t,k})=>`<tr><td><span class="zd" style="display:inline-block;margin-right:6px;background:${esc(t.color)}"></span>${esc(nm(t))}</td><td>${esc(tk(k))}</td><td class="mono" style="color:var(--dim2)">${esc(k.secid)}</td><td><span class="chip">${esc(mk(k.market))}</span></td><td class="num">${k.last==null?(k.error?`<span class="bad">${tr('priceFail')}</span>`:'—'):esc(k.last)+` <span style="color:var(--dim2)">${md(k.last_date)}</span>`}</td><td class="num ${ud(k.chg20)}">${k.chg20==null?'—':sg(k.chg20)+'%'}</td><td class="num">${k.dd_since_signal==null?'—':f1(k.dd_since_signal)+'%'}</td><td class="num">${t.idx==null?`<span style="color:var(--dim2)">${tr('noSample')}</span>`:`<span class="tag z-${esc(t.zone)}">${f1(t.idx)}</span>`}</td></tr>`).join('')}</tbody>`:`<tbody><tr><td><div class="empty">${S.mkt==='期货'?tr('noFut'):tr('noMatch')}</div></td></tr></tbody>`}
+
+function thresh(){const B=D.bands,n7=B.reduce((s,b)=>s+b.n7,0),NT=tr('bandNotes'),cell=v=>v==null?'—':Math.round(v)+'%';
+ $('bandsRight').textContent=tr('bandsRight',n7);
+ $('bandtab').innerHTML=`<thead><tr><th>${tr('bBand')}</th><th class="num">${tr('bObs')}</th><th class="num">7d ≥5%</th><th class="num">30d ≥10%</th><th class="num">30d ≥20%</th><th class="num">${tr('bLag')}</th><th>${tr('bNote')}</th></tr></thead><tbody>${B.map(b=>`<tr><td class="mono" style="color:${ZC[ZK[b.key]]}">${esc(b.band)}</td><td class="num">${b.n7}</td><td class="num">${cell(b.p7)}</td><td class="num" style="font-weight:600">${cell(b.p30_10)}</td><td class="num" style="color:var(--dim)">${cell(b.p30_20)}</td><td class="num">${b.lag==null?'—':b.lag+tr('dayU')}</td><td style="color:var(--dim);font-size:11px">${esc(NT[b.key]??b.note)}</td></tr>`).join('')}</tbody>`;
+ $('bandviz').innerHTML=n7?`<div class="bandviz">${B.map(b=>`<div class="bv"><span class="mono">${esc(b.band)}</span><div class="t"><i style="width:${b.p30_10??0}%;background:${grad(ZC[ZK[b.key]])}"></i></div><b class="mono" style="text-align:right">${cell(b.p30_10)}</b></div>`).join('')}</div>`:`<div class="empty" style="border-top:1px solid var(--line)">${esc(tr('needBands',D.history_days))}</div>`;
+ const cur=$('bTheme').value;$('bTheme').innerHTML=[...D.themes].sort((a,b)=>iv(b)-iv(a)).map(t=>`<option value="${esc(t.id)}">${esc(nm(t))}${t.idx==null?' · '+tr('noSample'):''}</option>`).join('');
+ $('bTheme').value=S.bt||S.a;if(cur!==$('bTheme').value)fillB();else burst()}
+function fillB(){const t=T[$('bTheme').value];S.bt=t.id;$('bI').value=t.idx??0;$('bM').value=Math.min(40,t.mentions);burst()}
+function burst(){const t=T[$('bTheme').value],k=D.config.mention_k,w=D.config.weights[0],ext=th().extreme;
+ const M=+$('bM').value,I=+$('bI').value,cM=100*(1-Math.exp(-M/k)),gap=Math.max(0,ext-I),cT=cM+gap/w,MT=cT<100?-k*Math.log(1-cT/100):null,fc=t.forecast;
+ $('vI').textContent=f1(I);$('vM').textContent=f1(M);$('calcRight').textContent=tr('calcRight',ext);
+ const eta=gap===0?tr('etaIn'):!fc?tr('etaNeed'):fc.eta_days==null?tr('etaDown'):tr('etaDays',fc.eta_days);
+ $('bOut').innerHTML=[[tr('oAvg'),t.avg7==null?'—':f1(t.avg7)],[tr('oGap',ext),tr('pts',f1(gap))],[tr('oNeed'),gap===0?'—':MT==null?tr('unreach'):f1(MT)],[tr('oShort'),gap===0||MT==null?'—':'+'+f1(MT-M)]].map(([l,v])=>`<div class="row"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')+`<div class="row big"><span>${esc(tr('oEta'))}</span><b>${esc(eta)}</b></div>`;
+ $('bNote').textContent=tr((D.region||'cn')==='cn'?'bNoteT':'bNoteG',k,Math.round(w*100),f1(1/w));
+ const TL=tr('trig'),val={idx85:f1(t.idx),d7:sg(t.d7),d30:sg(t.d30),pct98:pc(t.pct),spread75:f1(t.comp[1]),expert60:f1(t.comp[2])},on=t.triggers.filter(x=>x.on).length;
+ $('trigRight').textContent=tr('trigOn',on,on>=4?zl('high'):on>=2?zl('watch'):zl('normal'));$('trigRight').style.color=on>=4?'var(--red)':on>=2?'var(--amber)':'var(--dim2)';
+ $('bTrig').innerHTML=t.triggers.map(x=>{const L2=TL[x.key]||[x.key,()=>''];return`<div class="ci${x.on?' yes':''}${x.na?' na':''}"><div class="box">${x.on?'✓':''}</div><div class="tx">${esc(L2[0])}<small>${esc(x.na?tr('naShort'):L2[1](val[x.key]))}</small></div><div class="sc">${x.on?'1':'0'}/1</div></div>`}).join('');
+ satDraw()}
+/* 饱和曲线：真实公式 100·(1−e^(−M/k))，标出当前主题 */
+const ssvg=$('satsvg');
+function satDraw(){if(!D)return;const Wd=ssvg.clientWidth,H=ssvg.clientHeight;if(!Wd)return;const k=D.config.mention_k,mx=Math.max(4*k,+$('bM').value*1.2),m={l:34,r:14,t:14,b:24},iw=Wd-m.l-m.r,ih=H-m.t-m.b,x=v=>m.l+v/mx*iw,y=v=>m.t+(1-v/100)*ih;
+ $('satRight').textContent=`100·(1−e^(−M/${k}))`;
+ let g='';for(let v=0;v<=100;v+=25)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+3}" text-anchor="end" font-size="10" fill="var(--axis)" font-family="var(--mono)">${v}</text>`;
+ for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<text x="${x(v)}" y="${H-6}" text-anchor="${i===0?'start':i===4?'end':'middle'}" font-size="10" fill="var(--axis)" font-family="var(--mono)">M=${f1(v)}</text>`}
+ let p='';for(let i=0;i<=80;i++){const v=mx*i/80;p+=`${x(v).toFixed(1)},${y(100*(1-Math.exp(-v/k))).toFixed(1)} `}
+ g+=`<polyline points="${p}" fill="none" stroke="var(--blue)" stroke-width="1.8"/>`;
+ const M=+$('bM').value,c=100*(1-Math.exp(-M/k));g+=`<line x1="${x(M)}" x2="${x(M)}" y1="${y(0)}" y2="${y(c)}" stroke="var(--amber)" stroke-dasharray="2 3"/><circle cx="${x(M)}" cy="${y(c)}" r="4.5" fill="var(--amber)" stroke="var(--bg)" stroke-width="2"/><text x="${Math.min(x(M)+8,m.l+iw-80)}" y="${y(c)+16}" font-size="11" fill="var(--amber)" font-family="var(--mono)">${f1(c)}</text>`;
+ ssvg.innerHTML=g}
+const ro3=new ResizeObserver(satDraw);ro3.observe(ssvg);
+
+function ring(p,c){const r=22,C=2*Math.PI*r;return`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="none" stroke="var(--track)" stroke-width="4"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*p} ${C}"/></svg>`}
+function outlook(){const w=S.win,Lw=tr(['w7','w15','w30'][w]),fc=D.themes.filter(t=>t.forecast);
+ $('fcHint').textContent=tr('fcHint',Lw);
+ $('fcCards').innerHTML=fc.length?[...fc].sort((p,q)=>q.forecast.p[w]-p.forecast.p[w]).map(t=>{const p=t.forecast.p[w],c=p>=.5?'var(--red)':p>=.35?'var(--orange)':p>=.2?'var(--amber)':'var(--teal)',cl=p>=.5?'r':p>=.35?'o':p>=.2?'y':'g',f=t.forecast;
+  return`<div class="fc ${cl}"><div class="fc-top"><div class="ring">${ring(p,c)}<div class="rt"><b style="color:${c}">${Math.round(p*100)}</b><span>${['7D','15D','30D'][w]}</span></div></div><div class="fc-name"><h3>${esc(nm(t))} <span class="tag z-${esc(t.zone)}">${esc(zl(t.zone))}</span></h3><div class="m"><b>I=${f1(t.idx)}</b><span class="${ud(t.d7)}">7d ${sg(t.d7)}</span><span>${tr('fcSlope')} ${sg(f.slope)}${tr('perDay')}</span></div></div></div><div class="fc-body"><div class="fc-line"><i>${tr('fcEta')}</i><em>${esc(t.idx>=th().extreme?tr('etaIn'):f.eta_days==null?tr('etaDown'):tr('etaDays',f.eta_days))}</em></div><div class="fc-line"><i>${tr('fcSamples')}</i><em style="color:var(--txt2)">${esc(t.samples[0]?.title||'—')}</em></div><div class="fc-line"><i>${tr('fcIntent')}</i><em style="color:var(--dim)">${esc(loc(t,'intent'))}</em></div></div></div>`}).join(''):`<div class="panel" style="grid-column:1/-1"><div class="empty">${esc(tr('fcNeed',D.history_days))}</div></div>`;
+ const WD=tr('wd');
+ $('cal').innerHTML=D.catalysts.length?D.catalysts.map(c=>{const dt=new Date(c.date+'T00:00:00');return`<div class="cd"><div class="d"><b>${md(c.date)}</b><span>${WD[dt.getDay()]}</span></div><div class="e">${esc(loc(c,'title'))}</div><div class="tg">${c.themes.map(id=>T[id]?`<span class="chip">${esc(nm(T[id]))} ${f1(T[id].idx)}</span>`:'').join('')}</div></div>`}).join(''):`<div class="empty" style="grid-column:1/-1">${esc(tr('calEmpty'))}</div>`;
+ let ck={};try{ck=JSON.parse(localStorage.getItem('xhs-chk')||'{}')}catch(e){}
+ $('chk').innerHTML=D.checklist.length?D.checklist.map((c,i)=>`<label class="act"><input type="checkbox" id="ck${i}" ${ck[i]?'checked':''}><span class="n">${esc(loc(c,'tag'))}</span><span class="t">${esc(loc(c,'text'))}</span></label>`).join(''):`<div class="empty">${esc(tr('chkEmpty'))}</div>`}
+
+const rsvg=$('radarsvg'),RC=['var(--red)','var(--amber)','var(--blue)'];
+const rThemes=()=>{const c=D.radar.crises.map(id=>T[id]).filter(Boolean);return(c.length?c:[...D.themes].filter(t=>t.idx!=null).sort((a,b)=>iv(b)-iv(a))).slice(0,3)};
+function rdraw(){if(!D)return;const Wd=rsvg.clientWidth,H=rsvg.clientHeight;if(!Wd)return;const N=tr('comp'),cx=Wd/2,cy=H/2+4,R=Math.min(Wd/2-(L==='en'?100:84),H/2-34),ang=k=>-Math.PI/2+k*2*Math.PI/5,P=(k,v)=>[cx+Math.cos(ang(k))*R*v/100,cy+Math.sin(ang(k))*R*v/100];
+ let g='';[25,50,75,100].forEach(v=>{g+=`<polygon points="${N.map((_,k)=>P(k,v).join(',')).join(' ')}" fill="none" stroke="var(--track)"/>`});
+ N.forEach((c,k)=>{const[x,y]=P(k,100),[lx,ly]=P(k,118);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--track)"/><text x="${lx}" y="${ly+4}" text-anchor="${Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end'}" font-size="11" fill="var(--dim)">${esc(c)}</text>`});
+ rThemes().forEach((t,i)=>{g+=`<polygon points="${t.comp.map((v,k)=>P(k,v).join(',')).join(' ')}" fill="${RC[i]}" fill-opacity=".12" stroke="${RC[i]}" stroke-width="1.6"/>`});rsvg.innerHTML=g}
+const ro2=new ResizeObserver(rdraw);ro2.observe(rsvg);
+function radar(){const R=D.radar,rt=rThemes(),c=R.crises.length,h=th().high,d=th().crisis_d7,cat=ct(R.category||'消费');
+ $('rTitle').textContent=c?(R.resonance?tr('rRes',c):tr('rSome',c)):tr('rNone');$('rSub').textContent=tr('rSub',h,d);
+ $('radarRight').textContent=rt.length?rt.map(nm).join(' / '):'';
+ $('rleg').innerHTML=rt.map((t,i)=>`<span><i style="background:${RC[i]}"></i>${esc(nm(t))}</span>`).join('');
+ $('crises').innerHTML=rt.length?rt.map((t,i)=>`<div class="crisis"><h3><span class="zd" style="background:${RC[i]}"></span>${esc(nm(t))} <span class="tag z-${esc(t.zone)}">${esc(zl(t.zone))}</span></h3><div class="v" style="color:${zc(t.idx)}">${f1(t.idx)}</div><div class="m">${tr('cPct')} ${pc(t.pct)} · 7d <span class="${ud(t.d7)}">${sg(t.d7)}</span> · 30d <span class="${ud(t.d30)}">${sg(t.d30)}</span> · ${t.triggers.filter(x=>x.on).length}/6</div></div>`).join(''):`<div class="empty">—</div>`;
+ $('reso').className='sysbar'+(R.resonance?' hot':'');
+ $('reso').innerHTML=`<div class="ic">!</div><div><h3>${esc(tr('resoH',R.resonance))}</h3><p>${esc(R.resonance?tr('resoOn',cat):tr('resoOff',cat))}</p><p>${R.exposure_median==null?esc(tr('expNa',R.exposure_n)):tr('exp',f1(R.exposure_median),R.exposure_n)}</p></div>`;
+ const w=S.rwin,rows=rt.flatMap(t=>t.tickers.map(k=>({t,k,p:t.forecast?t.forecast.p[w]:null}))).sort((a,b)=>(b.p??-1)-(a.p??-1)||iv(b.t)-iv(a.t));
+ $('rlist').innerHTML=rows.length?rows.map(r=>`<div class="prow"><span>${esc(tk(r.k))} <small>· ${esc(mk(r.k.market))} · ${esc(nm(r.t))}</small></span><div class="t"><i style="width:${(r.p??0)*100}%;background:${grad('var(--red)')}"></i></div><b>${r.p==null?'—':Math.round(r.p*100)+'%'}</b></div>`).join('')+(rows.some(r=>r.p==null)?`<div class="footnote" style="padding:6px 11px 8px">${esc(tr('rNoP'))}</div>`:''):`<div class="empty">${esc(tr('rNoMap'))}</div>`;rdraw()}
+
+function method(){const C=D.config,N=tr('comp'),F=C.full||{expert_full:.4,emotion_full:.35,commerce_full:.3};
+ const today=D.generated_at.slice(0,10),runs=D.runs.filter(r=>r.at.slice(0,10)===today);
+ let hm=0,nowBJ='';try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');hm=+p[0]*60+ +p[1];nowBJ=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai'}).format(new Date())}catch(e){}
+ const same=nowBJ===today,mins=s=>+s.slice(0,2)*60+ +s.slice(3,5),slotOf=t=>[...C.schedule_bj].reverse().find(s=>mins(s)<=mins(t));
+ const nx=same?C.schedule_bj.find(s=>mins(s)>hm):null;
+ $('sched').innerHTML=C.schedule_bj.map(s=>{const r=runs.filter(x=>slotOf(x.at.slice(11,16))===s).pop(),cls=r?'done':s===nx?'now':same&&mins(s)<=hm?'missed':'pending',lab={done:'sDone',now:'sNow',missed:'sMiss',pending:'sPend'}[cls];
+  return`<div class="si ${cls}"><div class="bar2"></div><div class="h"><span class="t">${s}</span><span class="st">${tr(lab)}</span></div><div class="m">${r?tr('sRan',r.at.slice(11,16),r.items):esc(tr('sWait'))}</div></div>`}).join('');
+ const SF=srcNames('full'),SS=srcNames('short'),ids=D.sources.filter(s=>s.id!=='manual').map(s=>s.id);
+ $('srctab').innerHTML=`<thead><tr><th>${tr('srcC')}</th><th class="num">${tr('srcN')}</th><th>${tr('srcS')}</th></tr></thead><tbody>${D.sources.map(s=>`<tr><td>${esc(SF[s.id]||s.name)}</td><td class="num">${s.count}</td><td class="${s.ok?'ok':'bad'}">${s.ok?tr('ok'):esc(s.error||tr('fail'))}</td></tr>`).join('')}</tbody>`;
+ $('runtab').innerHTML=`<thead><tr><th>${tr('runT')}</th><th class="num">${tr('runItems')}</th>${ids.map(s=>`<th class="num">${SS[s]}</th>`).join('')}</tr></thead><tbody>${[...D.runs].reverse().slice(0,10).map(r=>`<tr><td class="mono">${md(r.at)} ${r.at.slice(11,16)}</td><td class="num">${r.items}</td>${ids.map(s=>`<td class="num ${r.sources[s]?'':'bad'}">${r.sources[s]??0}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const cols=['var(--red)','var(--amber)','var(--blue)','var(--purple)','var(--teal)'];
+ $('wts').innerHTML=N.map((c,k)=>`<div style="flex:${C.weights[k]};background:${cols[k]}">${Math.round(C.weights[k]*100)}%</div>`).join('');
+ const desc=tr((D.region||'cn')==='cn'?'wDesc':'wDescG',C.mention_k,Math.round(F.expert_full*100),F.emotion_full,Math.round(F.commerce_full*100));
+ $('wtab').innerHTML=`<thead><tr><th>${tr('wComp')}</th><th class="num">${tr('wW')}</th><th>${tr('wCalc')}</th></tr></thead><tbody>${N.map((c,k)=>`<tr><td><span class="zd" style="display:inline-block;margin-right:6px;background:${cols[k]}"></span>${esc(c)}</td><td class="num">${Math.round(C.weights[k]*100)}%</td><td style="color:var(--dim);font-size:11px">${esc(desc[k])}</td></tr>`).join('')}</tbody>`;
+ $('kws').innerHTML=(C.sample_keywords||[]).map(k=>`<button class="btn" data-k="${esc(k)}">+ ${esc(k)}</button>`).join('');
+ $('lim').innerHTML=tr((D.region||'cn')==='cn'?'lim':'limG').map(x=>`<li>${esc(x)}</li>`).join('');
+ disc()}
+function disc(){const X=D.discovery;if(!X){$('discPanel').hidden=true;return}$('discPanel').hidden=false;const ST=W.dStatus;
+ $('discRight').textContent=tr('discRight',X.max_auto,X.groups,X.auto_groups);
+ $('disctab').innerHTML=`<thead><tr><th>${tr('dName')}</th><th class="num">${tr('dS')}</th><th class="num">${tr('dDays')}</th><th class="num">${tr('dToday')}</th><th>${tr('dTk')}</th><th>${tr('dSt')}</th></tr></thead><tbody>${X.table.map(r=>`<tr><td>${esc(r.name)}${r.auto?` <span class="chip">${tr('autoTag')}</span>`:''}</td><td class="num">${f1(r.S)}</td><td class="num">${r.days}/7</td><td class="num">${r.today}</td><td style="color:var(--dim);font-size:11px">${esc(r.tickers.join(' · '))}</td><td><span class="tag ${r.status==='active'?'hit':r.status==='candidate'?'pend':'nomap'}">${(ST[r.status]||ST.cold)[li()]}</span></td></tr>`).join('')}</tbody>`;
+ $('pendtab').innerHTML=X.pending&&X.pending.length?`<thead><tr><th>${tr('pendH')}</th><th class="num">${tr('dS')}</th><th class="num">${tr('dDays')}</th><th>${tr('dSt')}</th></tr></thead><tbody>${X.pending.map(r=>`<tr><td>${esc(r.name)}</td><td class="num">${f1(r.S)}</td><td class="num">${r.days}/7</td><td><span class="tag nomap">${(ST[r.status]||ST.pending)[li()]}</span></td></tr>`).join('')}</tbody>`:''}
+
+const nz=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+function score(){const lx=D.config.lexicon,lines=$('ms').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,100);
+ if(!lines.length){$('msOut').innerHTML='';return}
+ $('msOut').innerHTML=`<thead><tr><th>${tr('msItem')}</th><th>${tr('msTheme')}</th><th class="num">${tr('msEmo')}</th><th>${tr('msExp')}</th><th>${tr('msCom')}</th></tr></thead><tbody>${lines.map(l=>{const n=nz(l),hit=D.themes.filter(t=>t.keywords.some(k=>n.includes(nz(k))));let e=lx.emotion_strong.filter(k=>l.includes(k)).length*2+lx.emotion_mild.filter(k=>l.includes(k)).length;e=Math.min(100,40*e+(/[!！]/.test(l)?10:0));return`<tr><td>${esc(l)}</td><td>${hit.length?hit.map(t=>esc(nm(t))).join(tr('sep')):`<span style="color:var(--dim2)">${tr('zeroHit')}</span>`}</td><td class="num">${e}</td><td>${lx.expert.some(k=>l.includes(k))?tr('yes'):tr('no')}</td><td>${lx.commerce.some(k=>l.includes(k))?tr('yes'):tr('no')}</td></tr>`}).join('')}</tbody>`}
+
+function all(){T={};D.themes.forEach(t=>T[t.id]=t);kpis();method();score();
+ if(!D.themes.length){$('loadErr').hidden=false;$('loadErr').querySelector('.ph').textContent=tr('noThemesH');$('loadMsg').textContent=tr('noThemes');return}
+ $('loadErr').hidden=true;if(!T[S.a])S.a=[...D.themes].sort((a,b)=>iv(b)-iv(a))[0].id;alist();dash();mapping();thresh();outlook();radar()}
+async function load(){try{const r=await fetch('data/'+DATA[L]+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);D=await r.json();S.a=null;S.bt=null;$('loadErr').hidden=true;all();route()}
+ catch(e){D=null;S.err=e.message;$('badge').textContent=tr('noData');$('badge').classList.add('bad');$('loadErr').hidden=false;$('loadMsg').textContent=tr('noDataMsg',e.message);document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'))}}
+function setLang(l){if(!LS.includes(l))return;const changed=l!==L;L=l;try{localStorage.setItem('xhs-lang',l)}catch(e){}statics();if(changed)load();else if(D)all()}
+const PN=['dash','mapping','threshold','outlook','radar','method'];
+function route(){if(!D)return;const h=location.hash.slice(1);let k=PN.includes(h)?h:'dash';if(!D.themes.length)k='method';PN.forEach(p=>$('p-'+p).classList.toggle('on',p===k));document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));requestAnimationFrame(()=>{draw();rdraw();satDraw()})}
+const seg=(id,key,fn,num)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;S[key]=num?+b.dataset.v:b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn()});
+window.addEventListener('hashchange',route);
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+$('themeBtn').addEventListener('click',()=>{const t=isLight()?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('hm-theme',t)}catch(e){}themeUI();if(D)all()});
+$('alist').addEventListener('click',e=>{const b=e.target.closest('.arow');if(!b)return;S.a=b.dataset.a;S.bt=null;alist();dash();thresh()});
+seg('range','range',draw,1);seg('evscope','ev',dash);seg('mkt','mkt',mapping);seg('win','win',outlook,1);seg('rwin','rwin',radar,1);
+$('risk75').addEventListener('click',e=>{S.r75=!S.r75;e.currentTarget.setAttribute('aria-pressed',S.r75);mapping()});
+$('bTheme').addEventListener('change',fillB);['bI','bM'].forEach(id=>$(id).addEventListener('input',burst));
+$('chk').addEventListener('change',()=>{const o={};D.checklist.forEach((_,i)=>{o[i]=$('ck'+i).checked});try{localStorage.setItem('xhs-chk',JSON.stringify(o))}catch(e){}});
+$('chkReset').addEventListener('click',()=>{try{localStorage.removeItem('xhs-chk')}catch(e){}outlook()});
+$('refresh').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');load()});
+$('msRun').addEventListener('click',score);$('msClr').addEventListener('click',()=>{$('ms').value='';score()});
+$('msCopy').addEventListener('click',async()=>{const t='# '+new Date().toLocaleDateString('zh-CN')+'\n'+$('ms').value.trim()+'\n';try{await navigator.clipboard.writeText(t);$('msMsg').textContent=tr('msCopied')}catch(e){$('msMsg').textContent=tr('msCopyFail')}});
+$('kws').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const t=$('ms');t.value=(t.value?t.value.replace(/\s*$/,'')+'\n':'')+b.dataset.k;t.focus()});
+statics();load();
+}
+</script>
+</body>
+</html>

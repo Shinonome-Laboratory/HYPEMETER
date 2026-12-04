@@ -1,0 +1,535 @@
+# HYPEMETER · 舆情热度仪 —— 中国大陆版配置
+# 修改后无需改代码，下一次定时运行即生效。
+
+# 指数构件权重（合计 1.0）
+weights:
+  mention: 0.30    # 提及量强度
+  spread: 0.20     # 跨平台扩散
+  expert: 0.20     # 专业视角介入
+  emotion: 0.20    # 情绪强度
+  commerce: 0.10   # 商业链路
+
+scaling:
+  # 当日加权提及量达到 k 时，提及量构件 ≈ 63 分；2k ≈ 86 分；3k ≈ 95 分
+  mention_k: 6.0
+  # 情绪 / 专业 / 商业构件的平滑伪计数，样本少时向 0 收缩，避免 1 条样本就满分
+  pseudo_count: 2
+  # 占比达到下列值即记 100 分。积累几周数据后可运行 python -m xhs_index.calibrate 查看分布再调整
+  expert_full: 0.4     # 40% 的命中样本来自财经快讯或含专业词
+  emotion_full: 0.35   # 情绪分均值 0.35（约每条样本带一个情绪词）
+  commerce_full: 0.3   # 30% 的命中样本含商业链路词
+
+thresholds:
+  high: 70             # 警戒线
+  extreme: 95          # 极端区（指数）
+  extreme_pct: 99      # 极端区（历史分位，需 ≥30 天历史）
+  signal: 85           # 指数上穿此值记一次预警信号
+  cooldown_days: 30    # 同一主题两次信号的最短间隔
+  hit_drawdown: 0.10   # 信号后标的篮子回撤达到 10% 记为“命中”
+  window_trading_days: 30
+  crisis_d7: 3         # 危机雷达：高位 + 7 日变化 ≥ 此值视为“加速”
+  resonance_category: 消费   # 同一板块 ≥2 个危机即触发共振
+
+sources:
+  baidu: true
+  toutiao: true
+  bilibili: true
+  bilibili_popular: true   # 额外抓 B 站热门视频标题（比热搜词更长，命中率更高）
+  eastmoney: true
+  eastmoney_limit: 400
+
+# 每条样本计入提及量的权重。热榜按排名计 1~2，东财快讯量大（每天 400~500 条）且偏财经，
+# 设低一些，避免财经话题挤掉消费主题。东财仍计入“专业视角”和跨平台扩散。
+source_weights:
+  eastmoney: 0.15
+
+retention_days: 120        # 原始样本保留天数（data/raw）
+schedule_bj: ["08:00", "14:00", "21:00", "23:00"]
+
+# 含以下词的样本不计入任何主题（大盘综述、开收盘播报会顺带提到很多个股）
+exclude_global: [港股开盘, 港股收盘, 港股收评, 港股午评, A股收评, A股午评, 收评：, 午评：, 涨幅榜, 跌幅榜]
+
+# 主题 → 关键词 → 映射标的
+# secid：东方财富代码 1.=沪市 0.=深市 116.=港股(5 位) 105.=纳斯达克 106.=纽交所，会自动换算成 Yahoo 代码优先抓取；
+#        只在 Yahoo 上有的写成 yf.<代码>，如 yf.MC.PA（巴黎）、yf.GC=F（COMEX 黄金）
+#   国内期货（沪金、沪银、碳酸锂等）两个源都拿不到稳定日线，用 COMEX / NYMEX 同品种合约代替，名称如实标注
+# market 取值：A股 / 港股 / 美股 / 欧股 / ETF/基金 / 期货
+# w 为该主题在综合指数中的权重（只在有样本的主题之间归一）
+themes:
+  - id: lux
+    name: "二手奢侈品"
+    name_ja: "中古ブランド品"
+    name_en: "Pre-owned luxury"
+    sub: "包袋 / 腕表 · 回收价"
+    sub_ja: "バッグ / 腕時計 · 買取価格"
+    sub_en: "Bags / watches · buy-back prices"
+    category: 消费
+    color: "#ff4d6d"
+    w: 0.12
+    intent: 财富叙事
+    intent_ja: "資産の物語"
+    intent_en: "wealth story"
+    keywords: ["二手奢侈品", "二奢", "奢侈品回收", "中古包", "爱马仕", "香奈儿", "chanel", "路易威登", "古驰", "普拉达", "迪奥", "劳力士", "百达翡丽", "奢侈品", "名表", "寄卖", "lvmh", "开云集团"]
+    tickers:
+      - {secid: "1.601888", name: "中国中免", en: "China Tourism Group Duty Free", market: A股}
+      - {secid: "yf.MC.PA", name: "LVMH", en: "LVMH", market: 欧股}
+      - {secid: "yf.KER.PA", name: "开云集团", en: "Kering", market: 欧股}
+      - {secid: "116.01913", name: "普拉达", en: "Prada", market: 港股}
+      - {secid: "105.REAL", name: "The RealReal", en: "The RealReal", market: 美股}
+      - {secid: "106.TPR", name: "Tapestry", en: "Tapestry", market: 美股}
+
+  - id: gold
+    name: "黄金 / 金饰"
+    name_ja: "金 / 金ジュエリー"
+    name_en: "Gold / jewellery"
+    sub: "金豆 · 古法金 · 积存金"
+    sub_ja: "金粒 · 古法金 · 積立金"
+    sub_en: "Gold beans · heritage gold · savings plans"
+    category: 大宗
+    color: "#ffb020"
+    w: 0.18
+    intent: 财富叙事
+    intent_ja: "資産の物語"
+    intent_en: "wealth story"
+    keywords: ["黄金", "金价", "金饰", "金条", "足金", "金豆", "古法金", "三金", "积存金", "老铺黄金", "周大福", "黄金回收", "克价", "投资金"]
+    tickers:
+      - {secid: "yf.GC=F", name: "COMEX 黄金期货", en: "COMEX gold futures", market: 期货}
+      - {secid: "1.518880", name: "黄金ETF", en: "Huaan Gold ETF", market: ETF/基金}
+      - {secid: "116.06181", name: "老铺黄金", en: "Laopu Gold", market: 港股}
+      - {secid: "116.01929", name: "周大福", en: "Chow Tai Fook", market: 港股}
+      - {secid: "1.600547", name: "山东黄金", en: "Shandong Gold", market: A股}
+
+  - id: toy
+    name: "潮玩 / 谷子"
+    name_ja: "デザイナートイ / グッズ"
+    name_en: "Designer toys / merch"
+    sub: "盲盒 · 隐藏款 · 吧唧"
+    sub_ja: "ブラインドボックス · シークレット · 缶バッジ"
+    sub_en: "Blind boxes · secret editions · badges"
+    category: 消费
+    color: "#a06bff"
+    w: 0.05
+    intent: 投机叙事
+    intent_ja: "投機の物語"
+    intent_en: "speculation story"
+    keywords: ["泡泡玛特", "潮玩", "盲盒", "隐藏款", "labubu", "拉布布", "端盒", "手办", "谷子", "吧唧", "名创优品", "布鲁可", "奥飞"]
+    tickers:
+      - {secid: "116.09992", name: "泡泡玛特", en: "Pop Mart", market: 港股}
+      - {secid: "116.00325", name: "布鲁可", en: "Bloks", market: 港股}
+      - {secid: "0.002292", name: "奥飞娱乐", en: "Alpha Group", market: A股}
+      - {secid: "106.MNSO", name: "名创优品", en: "Miniso", market: 美股}
+
+  - id: aihw
+    name: "AI 硬件"
+    name_ja: "AI ハードウェア"
+    name_en: "AI hardware"
+    sub: "AI 眼镜 · 录音笔 · 陪伴"
+    sub_ja: "AI グラス · ボイスレコーダー · コンパニオン"
+    sub_en: "AI glasses · recorders · companions"
+    category: 科技
+    color: "#5b7cff"
+    w: 0.09
+    intent: 尝鲜叙事
+    intent_ja: "新しもの好きの物語"
+    intent_en: "early-adopter story"
+    keywords: ["ai眼镜", "智能眼镜", "aipc", "ai手机", "ai硬件", "ai玩具", "ai耳机", "录音笔", "ai陪伴", "端侧ai", "消费电子"]
+    tickers:
+      - {secid: "0.300622", name: "博士眼镜", en: "Boshi Eyewear", market: A股}
+      - {secid: "0.002241", name: "歌尔股份", en: "Goertek", market: A股}
+      - {secid: "0.001314", name: "亿道信息", en: "Emdoor Information", market: A股}
+      - {secid: "116.02276", name: "康耐特光学", en: "Conant Optical", market: 港股}
+
+  - id: pet
+    name: "宠物经济"
+    name_ja: "ペット経済"
+    name_en: "Pet economy"
+    sub: "猫粮 · 智能猫砂盆 · 殡葬"
+    sub_ja: "キャットフード · スマート猫トイレ · ペット葬儀"
+    sub_en: "Cat food · smart litter boxes · pet funerals"
+    category: 消费
+    color: "#f4a261"
+    w: 0.04
+    intent: 情感叙事
+    intent_ja: "感情の物語"
+    intent_en: "emotional story"
+    keywords: ["宠物", "猫粮", "狗粮", "猫砂", "宠物医院", "宠物医疗", "宠物殡葬", "铲屎官", "养宠", "养猫", "养狗"]
+    tickers:
+      - {secid: "0.301498", name: "乖宝宠物", en: "Gambol Pet", market: A股}
+      - {secid: "0.002891", name: "中宠股份", en: "China Pet Foods", market: A股}
+      - {secid: "0.300673", name: "佩蒂股份", en: "Petpal Pet Nutrition", market: A股}
+
+  - id: tea
+    name: "新茶饮加盟"
+    name_ja: "新茶飲フランチャイズ"
+    name_en: "New-style tea franchises"
+    sub: "县城开店 · 回本周期"
+    sub_ja: "地方都市での出店 · 投資回収期間"
+    sub_en: "County-town openings · payback period"
+    category: 消费
+    color: "#25d0b0"
+    w: 0.04
+    intent: 创业叙事
+    intent_ja: "起業の物語"
+    intent_en: "side-business story"
+    keywords: ["新茶饮", "奶茶", "茶饮", "蜜雪冰城", "蜜雪", "古茗", "茶百道", "霸王茶姬", "喜茶", "奈雪", "奶茶店", "加盟店"]
+    tickers:
+      - {secid: "116.02097", name: "蜜雪集团", en: "Mixue Group", market: 港股}
+      - {secid: "116.01364", name: "古茗", en: "Guming", market: 港股}
+      - {secid: "105.CHA", name: "霸王茶姬", en: "Chagee", market: 美股}
+      - {secid: "116.02555", name: "茶百道", en: "ChaPanda", market: 港股}
+
+  - id: robot
+    name: "机器人 / 具身智能"
+    name_ja: "ロボット / 身体性 AI"
+    name_en: "Robots / embodied AI"
+    sub: "人形机器人 · 灵巧手"
+    sub_ja: "ヒューマノイド · 多指ハンド"
+    sub_en: "Humanoids · dexterous hands"
+    category: 科技
+    color: "#6c8cff"
+    w: 0.05
+    intent: 科技叙事
+    intent_ja: "テクノロジーの物語"
+    intent_en: "tech story"
+    keywords: ["机器人", "具身智能", "人形机器人", "灵巧手", "宇树", "优必选", "optimus"]
+    tickers:
+      - {secid: "116.09880", name: "优必选", en: "UBTech", market: 港股}
+      - {secid: "0.002050", name: "三花智控", en: "Sanhua Intelligent", market: A股}
+      - {secid: "1.601689", name: "拓普集团", en: "Tuopu Group", market: A股}
+      - {secid: "1.562500", name: "机器人ETF", en: "Robotics ETF", market: ETF/基金}
+
+  - id: med
+    name: "轻医美"
+    name_ja: "美容医療"
+    name_en: "Medical aesthetics"
+    sub: "热玛吉 · 超声炮 · 分期"
+    sub_ja: "サーマクール · HIFU · 分割払い"
+    sub_en: "Thermage · HIFU · instalments"
+    category: 消费
+    color: "#ff8fa3"
+    w: 0.06
+    intent: 消费叙事
+    intent_ja: "消費の物語"
+    intent_en: "consumption story"
+    keywords: ["医美", "轻医美", "玻尿酸", "水光针", "热玛吉", "超声炮", "肉毒", "光子嫩肤", "爱美客", "华熙生物", "锦波"]
+    tickers:
+      - {secid: "0.300896", name: "爱美客", en: "Imeik", market: A股}
+      - {secid: "1.688363", name: "华熙生物", en: "Bloomage Biotech", market: A股}
+      - {secid: "1.688366", name: "昊海生科", en: "Haohai Biological", market: A股}
+
+  - id: silver
+    name: "白银"
+    name_ja: "銀"
+    name_en: "Silver"
+    sub: "银条 · 银饰 · 纸白银"
+    sub_ja: "銀地金 · 銀アクセサリー · 紙銀"
+    sub_en: "Silver bars · jewellery · paper silver"
+    category: 大宗
+    color: "#c0c8d8"
+    w: 0.03
+    intent: 财富叙事
+    intent_ja: "資産の物語"
+    intent_en: "wealth story"
+    keywords: ["白银", "银价", "银条", "银饰", "纸白银"]
+    tickers:
+      - {secid: "yf.SI=F", name: "COMEX 白银期货", en: "COMEX silver futures", market: 期货}
+      - {secid: "0.161226", name: "国投白银LOF", en: "SDIC Silver LOF", market: ETF/基金}
+      - {secid: "0.000603", name: "盛达资源", en: "Shengda Resources", market: A股}
+
+  - id: beauty
+    name: "国货美妆"
+    name_ja: "国産コスメ"
+    name_en: "Chinese beauty brands"
+    sub: "成分党 · 平替"
+    sub_ja: "成分重視 · プチプラ代替"
+    sub_en: "Ingredient-led · dupes"
+    category: 消费
+    color: "#e06b9a"
+    w: 0.05
+    intent: 消费叙事
+    intent_ja: "消費の物語"
+    intent_en: "consumption story"
+    keywords: ["国货美妆", "美妆", "彩妆", "护肤品", "口红", "粉底", "成分党", "珀莱雅", "毛戈平", "巨子生物", "可复美", "上美股份"]
+    tickers:
+      - {secid: "1.603605", name: "珀莱雅", en: "Proya", market: A股}
+      - {secid: "116.02367", name: "巨子生物", en: "Giant Biogene", market: 港股}
+      - {secid: "116.01318", name: "毛戈平", en: "Mao Geping", market: 港股}
+      - {secid: "116.02145", name: "上美股份", en: "Chicmax", market: 港股}
+
+  - id: coffee
+    name: "咖啡加盟"
+    name_ja: "コーヒーFC"
+    name_en: "Coffee franchises"
+    sub: "9.9 店 · 转让 / 闭店"
+    sub_ja: "9.9 元店 · 譲渡 / 閉店"
+    sub_en: "9.9-yuan shops · transfers / closures"
+    category: 消费
+    color: "#c9a227"
+    w: 0.03
+    intent: 创业叙事
+    intent_ja: "起業の物語"
+    intent_en: "side-business story"
+    keywords: ["咖啡", "瑞幸", "库迪", "幸运咖", "星巴克", "咖啡店", "咖啡加盟"]
+    tickers:
+      - {secid: "yf.LKNCY", name: "瑞幸咖啡", en: "Luckin Coffee", market: 美股}
+      - {secid: "105.THCH", name: "Tims 中国", en: "Tims China", market: 美股}
+
+  - id: baijiu
+    name: "白酒 / 酱酒"
+    name_ja: "白酒"
+    name_en: "Baijiu"
+    sub: "批价 · 收藏"
+    sub_ja: "卸値 · コレクション"
+    sub_en: "Wholesale price · collecting"
+    category: 消费
+    color: "#d9534f"
+    w: 0.09
+    intent: 财富叙事
+    intent_ja: "資産の物語"
+    intent_en: "wealth story"
+    keywords: ["白酒", "茅台", "酱酒", "五粮液", "批价", "飞天", "汾酒", "泸州老窖"]
+    tickers:
+      - {secid: "1.600519", name: "贵州茅台", en: "Kweichow Moutai", market: A股}
+      - {secid: "0.000858", name: "五粮液", en: "Wuliangye", market: A股}
+      - {secid: "0.161725", name: "招商中证白酒", en: "CMF CSI Baijiu Index Fund", market: ETF/基金}
+      - {secid: "1.512690", name: "酒ETF", en: "Liquor ETF", market: ETF/基金}
+
+  - id: biotech
+    name: "创新药 / 减肥药"
+    name_ja: "新薬 / 減量薬"
+    name_en: "Innovative drugs / weight loss"
+    sub: "GLP-1 · 减重"
+    sub_ja: "GLP-1 · 減量"
+    sub_en: "GLP-1 · weight loss"
+    category: 科技
+    color: "#5ec8d8"
+    w: 0.03
+    intent: 功效叙事
+    intent_ja: "効能の物語"
+    intent_en: "efficacy story"
+    keywords: ["创新药", "减肥药", "司美格鲁肽", "替尔泊肽", "glp-1", "glp1", "减重", "信达生物", "恒瑞"]
+    tickers:
+      - {secid: "116.01801", name: "信达生物", en: "Innovent", market: 港股}
+      - {secid: "1.603259", name: "药明康德", en: "WuXi AppTec", market: A股}
+      - {secid: "0.300255", name: "常山药业", en: "Changshan Pharm", market: A股}
+      - {secid: "0.159992", name: "创新药ETF", en: "Innovative Drug ETF", market: ETF/基金}
+
+  - id: show
+    name: "演出 / 票务"
+    name_ja: "ライブ / チケット"
+    name_en: "Concerts / ticketing"
+    sub: "演唱会 · 溢价票"
+    sub_ja: "コンサート · 転売プレミアム"
+    sub_en: "Concerts · resale premiums"
+    category: 消费
+    color: "#7bd88f"
+    w: 0.01
+    intent: 体验叙事
+    intent_ja: "体験の物語"
+    intent_en: "experience story"
+    keywords: ["演唱会", "门票", "抢票", "黄牛", "巡演", "音乐节", "大麦", "票务"]
+    tickers:
+      - {secid: "116.01896", name: "猫眼娱乐", en: "Maoyan Entertainment", market: 港股}
+      - {secid: "116.01060", name: "阿里影业", en: "Alibaba Pictures", market: 港股}
+
+  - id: copper
+    name: "铜"
+    name_ja: "銅"
+    name_en: "Copper"
+    sub: "电线电缆 · 铜箔"
+    sub_ja: "電線ケーブル · 銅箔"
+    sub_en: "Wire & cable · copper foil"
+    category: 大宗
+    color: "#c07a4a"
+    w: 0.02
+    intent: 周期叙事
+    intent_ja: "景気循環の物語"
+    intent_en: "cycle story"
+    keywords: ["铜价", "沪铜", "伦铜", "电解铜", "铜箔", "铜矿"]
+    tickers:
+      - {secid: "yf.HG=F", name: "COMEX 铜期货", en: "COMEX copper futures", market: 期货}
+      - {secid: "1.601899", name: "紫金矿业", en: "Zijin Mining", market: A股}
+      - {secid: "1.600362", name: "江西铜业", en: "Jiangxi Copper", market: A股}
+
+  - id: ev
+    name: "新能源车"
+    name_ja: "新エネルギー車"
+    name_en: "New-energy vehicles"
+    sub: "提车日记 · 保值率"
+    sub_ja: "納車日記 · 残価率"
+    sub_en: "Delivery diaries · resale value"
+    category: 消费
+    color: "#4a9eff"
+    w: 0.05
+    intent: 消费叙事
+    intent_ja: "消費の物語"
+    intent_en: "consumption story"
+    keywords: ["新能源车", "新能源汽车", "电动车", "二手车", "残值", "保值率", "提车", "比亚迪", "蔚来", "理想汽车", "小鹏", "问界", "小米汽车", "小米su7", "小米yu7", "车企", "以旧换新", "汽车消费"]
+    exclude: [人形机器人, SpaceX, 马斯克]
+    tickers:
+      - {secid: "0.002594", name: "比亚迪", en: "BYD", market: A股}
+      - {secid: "105.LI", name: "理想汽车", en: "Li Auto", market: 美股}
+      - {secid: "106.XPEV", name: "小鹏汽车", en: "XPeng", market: 美股}
+      - {secid: "1.515030", name: "新能源车ETF", en: "NEV ETF", market: ETF/基金}
+
+  - id: minsu
+    name: "民宿投资"
+    name_ja: "民泊投資"
+    name_en: "Homestay investment"
+    sub: "短租 · 转让"
+    sub_ja: "短期賃貸 · 譲渡"
+    sub_en: "Short-term rental · transfers"
+    category: 消费
+    color: "#8a93a5"
+    w: 0.015
+    intent: 创业叙事
+    intent_ja: "起業の物語"
+    intent_en: "side-business story"
+    keywords: ["民宿", "短租", "客栈", "订房", "入住率", "airbnb"]
+    tickers:
+      - {secid: "116.01179", name: "华住集团", en: "H World", market: 港股}
+      - {secid: "105.ATAT", name: "亚朵集团", en: "Atour", market: 美股}
+      - {secid: "105.TCOM", name: "携程集团", en: "Trip.com", market: 美股}
+
+  - id: outdoor
+    name: "户外 / 露营"
+    name_ja: "アウトドア / キャンプ"
+    name_en: "Outdoor / camping"
+    sub: "露营装备 · 冲锋衣"
+    sub_ja: "キャンプ用品 · シェルジャケット"
+    sub_en: "Camping gear · shell jackets"
+    category: 消费
+    color: "#6f9e6a"
+    w: 0.01
+    intent: 体验叙事
+    intent_ja: "体験の物語"
+    intent_en: "experience story"
+    keywords: ["露营", "帐篷", "天幕", "营地", "野营", "冲锋衣", "户外", "始祖鸟", "萨洛蒙", "徒步", "骑行"]
+    tickers:
+      - {secid: "1.603908", name: "牧高笛", en: "Mobi Garden", market: A股}
+      - {secid: "0.300005", name: "探路者", en: "Toread", market: A股}
+      - {secid: "106.AS", name: "亚玛芬体育", en: "Amer Sports", market: 美股}
+
+  - id: oil
+    name: "原油"
+    name_ja: "原油"
+    name_en: "Crude oil"
+    sub: "成品油 · 化工"
+    sub_ja: "石油製品 · 化学"
+    sub_en: "Refined products · chemicals"
+    category: 大宗
+    color: "#8a7a5a"
+    w: 0.015
+    intent: 周期叙事
+    intent_ja: "景気循環の物語"
+    intent_en: "cycle story"
+    keywords: ["原油", "油价", "布伦特", "wti", "成品油", "汽油价", "柴油", "opec"]
+    tickers:
+      - {secid: "yf.CL=F", name: "WTI 原油期货", en: "WTI crude futures", market: 期货}
+      - {secid: "1.600938", name: "中国海油", en: "CNOOC", market: A股}
+      - {secid: "0.159518", name: "油气ETF", en: "Oil & Gas ETF", market: ETF/基金}
+
+  - id: lithium
+    name: "碳酸锂"
+    name_ja: "炭酸リチウム"
+    name_en: "Lithium carbonate"
+    sub: "锂矿 · 储能电芯"
+    sub_ja: "リチウム鉱山 · 蓄電セル"
+    sub_en: "Lithium mines · storage cells"
+    category: 大宗
+    color: "#7a8fa0"
+    w: 0.015
+    intent: 周期叙事
+    intent_ja: "景気循環の物語"
+    intent_en: "cycle story"
+    keywords: ["碳酸锂", "锂矿", "锂价", "锂电", "储能电芯", "赣锋", "天齐"]
+    tickers:
+      - {secid: "0.002460", name: "赣锋锂业", en: "Ganfeng Lithium", market: A股}
+      - {secid: "0.002466", name: "天齐锂业", en: "Tianqi Lithium", market: A股}
+
+  - id: food
+    name: "预制菜"
+    name_ja: "調理済み食品"
+    name_en: "Prepared meals"
+    sub: "预制菜 · 速冻 · 料理包"
+    sub_ja: "調理済み食品 · 冷凍 · レトルト"
+    sub_en: "Prepared dishes · frozen · meal kits"
+    category: 消费
+    color: "#9bb07a"
+    w: 0.02
+    intent: 消费叙事
+    intent_ja: "消費の物語"
+    intent_en: "consumption story"
+    keywords: ["预制菜", "速冻", "料理包", "中央厨房", "团餐", "安井"]
+    tickers:
+      - {secid: "1.603345", name: "安井食品", en: "Anjoy Foods", market: A股}
+      - {secid: "0.001215", name: "千味央厨", en: "Qianwei Yangchu", market: A股}
+      - {secid: "1.605089", name: "味知香", en: "Weizhixiang", market: A股}
+
+
+# ---------- 主题自动上线 / 下线 ----------
+# 上面的 themes 和下面的 extra_groups 都是“主题词库”：每次运行都给所有词库打分，
+# 近 7 天热度靠前、且有映射标的的自动成为监测主题，冷下去的自动下线（历史保留）。
+discovery:
+  max_auto: 18        # 同时监测的主题上限
+  min_days: 2         # 近 7 天至少出现几天（历史不足时自动放宽）
+  keep_days: 14       # 掉出前列后保留几天再下线
+  yahoo_lookups: 15   # 每次最多查几个新出现的英文词（如 LABUBU）的对应标的
+  pinned: []          # 永远监测的 id，例如 [gold, lux]
+  blacklist: []
+  stopwords: ["CEO", "AI", "APP", "NBA", "CBA", "VS", "MV", "TV", "iPhone"]
+sample_keywords: [金豆, 回收价, 隐藏款, 退货, 加盟, 演唱会, 暴跌]
+
+# 催化剂日历：每年固定日期（MM-DD）+ 一次性日期（YYYY-MM-DD）。页面显示未来 7 天内的条目。
+catalysts:
+  recurring:
+    - {md: "02-14", title: 情人节礼品消费, title_ja: "バレンタインのギフト消費", title_en: "Valentine's Day gifting", themes: [lux, gold]}
+    - {md: "05-20", title: 520 礼品消费, title_ja: "5月20日（520）のギフト消費", title_en: "520 (May 20) gifting", themes: [lux, gold]}
+    - {md: "06-18", title: 618 年中大促, title_ja: "618 年央セール", title_en: "618 mid-year sale", themes: [aihw, toy, pet, outdoor]}
+    - {md: "11-11", title: 双 11 大促, title_ja: "独身の日（11.11）セール", title_en: "Singles Day (11.11) sale", themes: [aihw, toy, pet, outdoor, lux]}
+    - {md: "12-12", title: 双 12 大促, title_ja: "12.12 セール", title_en: "Double 12 (12.12) sale", themes: [aihw, toy, pet, outdoor]}
+    - {md: "12-25", title: 圣诞节礼品消费, title_ja: "クリスマスのギフト消費", title_en: "Christmas gifting", themes: [toy, lux, gold]}
+  once:
+    - {date: "2027-02-06", title: 春节（除夕），消费高峰与假期出行, title_ja: "春節（大晦日）、消費と旅行のピーク", title_en: "Lunar New Year eve: spending and travel peak", themes: [gold, minsu, baijiu, food]}
+
+# 行动清单（显示在“未来 7/15/30 天”页，勾选状态保存在访客浏览器）
+checklist:
+  - {tag: "01 · 二奢", text: "对比平台更新后的回收价与专柜折扣差：差距 > 12% 视为抛售启动，< 8% 视为暂时稳住。", tag_ja: "01 · 中古ブランド", tag_en: "01 · Pre-owned luxury", text_ja: "プラットフォーム更新後の買取価格と直営店割引の差を比較：12% 超なら投げ売り開始、8% 未満なら一旦落ち着き。", text_en: "Compare updated platform buy-back prices with boutique discounts: a gap above 12% means a sell-off has started; below 8% means it has steadied for now."}
+  - {tag: "02 · AI 硬件", text: "向渠道商核实退货率：> 25% 则第二条危机成立。", tag_ja: "02 · AIハード", tag_en: "02 · AI hardware", text_ja: "販売代理店に返品率を確認：25% 超なら二つ目の危機が成立。", text_en: "Check return rates with distributors: above 25% confirms the second crisis."}
+  - {tag: "03 · 潮玩", text: "观察隐藏款挂单 / 成交比：连续 3 天 < 0.6 视为流动性枯竭。", tag_ja: "03 · デザイナートイ", tag_en: "03 · Designer toys", text_ja: "シークレット版の出品／成約比を観察：3 日連続で 0.6 未満なら流動性が枯渇。", text_en: "Watch the listing-to-sale ratio of secret editions: below 0.6 for three days in a row means liquidity has dried up."}
+
+extra_groups:
+  - {id: xiaomi, name: "小米", category: "科技", aliases: ["小米", "雷军", "小米汽车", "小米SU7", "小米YU7"],
+     tickers: [{secid: "yf.1810.HK", name: "小米集团", market: 港股}]}
+  - {id: tencent, name: "腾讯", category: "科技", aliases: ["腾讯", "微信", "王者荣耀"],
+     tickers: [{secid: "yf.0700.HK", name: "腾讯控股", market: 港股}]}
+  - {id: alibaba, name: "阿里巴巴", category: "科技", aliases: ["阿里巴巴", "阿里", "淘宝", "天猫", "通义"],
+     tickers: [{secid: "yf.9988.HK", name: "阿里巴巴", market: 港股}]}
+  - {id: meituan, name: "美团", category: "消费", aliases: ["美团", "外卖大战"],
+     tickers: [{secid: "yf.3690.HK", name: "美团", market: 港股}]}
+  - {id: jd, name: "京东", category: "消费", aliases: ["京东"],
+     tickers: [{secid: "yf.9618.HK", name: "京东集团", market: 港股}]}
+  - {id: pdd, name: "拼多多", category: "消费", aliases: ["拼多多", "Temu"],
+     tickers: [{secid: "yf.PDD", name: "拼多多", market: 美股}]}
+  - {id: netease, name: "网易", category: "科技", aliases: ["网易"],
+     tickers: [{secid: "yf.9999.HK", name: "网易", market: 港股}]}
+  - {id: kuaishou, name: "快手", category: "科技", aliases: ["快手"],
+     tickers: [{secid: "yf.1024.HK", name: "快手", market: 港股}]}
+  - {id: chips, name: "芯片 / 半导体", category: "科技", aliases: ["芯片", "半导体", "中芯国际", "光刻机"],
+     tickers: [{secid: "yf.0981.HK", name: "中芯国际", market: 港股}, {secid: "yf.688256.SS", name: "寒武纪", market: A股}]}
+  - {id: llm, name: "大模型", category: "科技", aliases: ["DeepSeek", "大模型", "人工智能", "智能体"],
+     tickers: [{secid: "yf.9988.HK", name: "阿里巴巴", market: 港股}, {secid: "yf.0700.HK", name: "腾讯控股", market: 港股}]}
+  - {id: catl, name: "宁德时代 / 电池", category: "科技", aliases: ["宁德时代", "动力电池", "固态电池"],
+     tickers: [{secid: "yf.300750.SZ", name: "宁德时代", market: A股}]}
+  - {id: film, name: "电影票房", category: "消费", aliases: ["票房", "春节档", "贺岁档", "国庆档"],
+     tickers: [{secid: "yf.300251.SZ", name: "光线传媒", market: A股}, {secid: "yf.1896.HK", name: "猫眼娱乐", market: 港股}]}
+  - {id: ashare, name: "A股大盘", category: "大宗", aliases: ["A股", "沪指", "上证指数", "创业板指"],
+     tickers: [{secid: "yf.510300.SS", name: "沪深300ETF", market: ETF/基金}]}
+  - {id: property, name: "楼市", category: "消费", aliases: ["楼市", "房价", "房地产", "二手房"],
+     tickers: [{secid: "yf.2202.HK", name: "万科企业", market: 港股}, {secid: "yf.0688.HK", name: "中国海外发展", market: 港股}]}
+  - {id: carmarket, name: "车市", category: "消费", aliases: ["车市", "汽车销量", "汽车价格战"],
+     tickers: [{secid: "yf.0175.HK", name: "吉利汽车", market: 港股}, {secid: "yf.2015.HK", name: "理想汽车", market: 港股}]}
+  - {id: trip, name: "文旅出游", category: "消费", aliases: ["出游", "文旅", "景区", "机票"],
+     tickers: [{secid: "yf.TCOM", name: "携程", market: 美股}, {secid: "yf.601888.SS", name: "中国中免", market: A股}]}
+  - {id: yuan, name: "人民币汇率", category: "大宗", aliases: ["人民币汇率", "离岸人民币", "人民币"],
+     tickers: [{secid: "yf.CNY=X", name: "美元兑人民币", market: 外汇}]}
