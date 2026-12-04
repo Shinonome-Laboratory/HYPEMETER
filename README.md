@@ -1,21 +1,18 @@
 <div align="center">
 
-# HYPEMETER · 舆情热度仪
+<h1>📈 HYPEMETER <code>舆情热度仪</code></h1>
 
-**把每天的公开热榜和新闻，变成可回测的主题热度指数**<br>
-世論ヒートメーター · Sentiment Heat Meter
+<p><b>Daily sentiment-heat index for market themes</b> — turns public trending lists and news into a backtestable 0–100 index for China, Japan and the US</p>
 
-[![update-index](https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml/badge.svg)](https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml)
-&nbsp;
-[**在线页面 · ライブページ · Live page →**](https://shinonome-laboratory.github.io/HYPEMETER/)
+<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-16%20unittest-e05d9f" alt="test 16 unittest"></p>
 
-[中文](#中文) · [日本語](#日本語) · [English](#english)
+<p><a href="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml"><img src="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml/badge.svg" alt="update-index"></a>
+<a href="https://shinonome-laboratory.github.io/HYPEMETER/"><img src="https://img.shields.io/badge/live-shinonome--laboratory.github.io%2FHYPEMETER-ff4d6d" alt="live page"></a></p>
 
 </div>
 
----
-
-## 中文
+<details>
+<summary><h3>🇨🇳 中文</h3></summary>
 
 ### 简介
 
@@ -171,9 +168,169 @@ tests/                  离线测试与样本
 - 数据源均为网页端公开接口，格式可能变化；部分站点会对云服务器限流。各源的运行状态显示在 06 页。
 - 命中率需要数月的信号积累才有意义。输出是统计关联而非因果，不构成投资建议。
 
----
+</details>
 
-## 日本語
+<details>
+<summary><h3>🇬🇧 English</h3></summary>
+
+### Overview
+
+HYPEMETER collects public trending lists and news on a fixed schedule, measures how much each theme is being talked about, and scores every theme from 0 to 100. It then checks each peak in heat against what the related stocks, funds and futures did next, to test whether "everyone is talking about it → it tops out" really holds.
+
+- **Three regions**: mainland China, Japan and the US, each with local sources. Switching the language at the top right switches the region.
+- **Themes chosen automatically**: each region keeps a theme dictionary; every run scores all of it and recent heat decides what gets monitored.
+- **Fully automatic updates**: GitHub Actions runs four times a day to collect, score, fetch prices and publish.
+- **Real data only**: metrics that need more history show "collecting"; nothing is back-filled or simulated.
+- **Dark / light themes**; interface in 中文, 日本語 and English.
+
+> A research tool. The index measures public discussion, its outputs are statistical associations rather than causation, and nothing here is investment advice.
+
+### Three regions
+
+| Interface | Region | Sources | Dictionary | Monitored at once |
+|---|---|---|---|---|
+| 中文 | Mainland China | Baidu trending, Toutiao hot list, bilibili trending searches and popular videos, Eastmoney 7×24 newsflash | 38 themes | up to 18 |
+| 日本語 | Japan | Google Trends JP, Hatena Bookmark, Google News, Yahoo! News (top and business), NHK (top and business) | 42 themes | up to 15 |
+| English | United States | Google Trends, Reddit, Google News, CNBC, Yahoo Finance, MarketWatch, NYT Business | 42 themes | up to 15 |
+
+The Japan and US editions also run one Google News search per theme per day, to catch coverage the trending lists miss.
+
+### How themes are chosen
+
+1. **Score everything**: every run computes today's mentions and index for every theme in the dictionary.
+2. **Rank by recent heat**: mentions over the last 7 days, with recent days weighted more (each earlier day × 0.85).
+3. **Go live**: top-ranked themes that appeared on at least 2 recent days and map to tradable tickers are monitored.
+4. **Grace period**: a theme that drops out keeps being monitored for 14 days as long as it stays within twice the cut-off rank. History is always kept.
+5. **Discover new terms**: new terms on trending lists (katakana in Japanese, English proper nouns, English brand names inside Chinese text) are looked up on Yahoo Finance. When a company name matches the term exactly, the term joins the dictionary and its last 7 days are back-scored from stored raw samples.
+6. **Manual control**: `pinned` themes are always monitored; `blacklist` themes never are.
+
+The "Auto theme discovery" panel on the methodology page lists every candidate with its rank and status.
+
+### How the index is computed
+
+Each theme's index is a weighted blend of five components:
+
+| Component | Weight | Meaning |
+|---|---|---|
+| Mention volume | 30% | Weighted mentions today, on a saturation curve `100 × (1 − e^(−M/k))` |
+| Cross-platform spread | 20% | How many sources carry the theme |
+| Expert involvement | 20% | Share from financial media or with professional vocabulary |
+| Emotional intensity | 20% | Density of strong and mild emotion words |
+| Commercial links | 10% | Share mentioning prices, store openings, franchising, resale and the like |
+
+- **Absolute scale**: nothing is normalised against the day's ranking, so days are directly comparable. `k` is 6 for China and 8 for Japan and the US.
+- **Per-source weights**: trending-list items count 1–2 by rank; news and finance items in Japan and the US count 0.5; Google News search results count 0.2. Eastmoney newsflashes are numerous and finance-heavy, so each counts only 0.15 to keep consumer themes from being crowded out.
+- **No data**: a theme with no matches that day shows "no data" and is left out of the composite and the statistics.
+- **Composite**: a weighted average of the themes with data. China uses the per-theme weight `w` set in its dictionary; Japan and the US weight themes equally.
+
+### Alert zones
+
+| Index | Zone |
+|---|---|
+| 0 – 50 | Cold |
+| 50 – 70 | Normal |
+| 70 – 85 | Watch |
+| 85 – 95 | High risk |
+| 95 – 100 | Extreme |
+
+- **Signal**: logged when a theme index crosses above 85; the same theme is not logged again for 30 days.
+- **Check**: if the mapped tickers fall 10% within 30 trading days of a signal it counts as a hit; otherwise it matures as diverged. The page reports the hit rate and average lag.
+- **Outlook**: the last 14 days' trend is extrapolated to estimate the odds of reaching the extreme zone within 7, 15 and 30 days.
+
+### Page modules
+
+| Module | What it shows |
+|---|---|
+| 01 Index board · Event check | Index, 7/30-day change, historical percentile and five components per theme; today's matched headlines; hit / divergence record of signals |
+| 02 Stocks / funds / futures | Tickers mapped to each theme with last close, 20-day move and max drawdown since the last signal |
+| 03 Thresholds · Burst outlook | Drawdown odds by zone over 7/30 days, a critical-mention converter, six burst triggers |
+| 04 Next 7/15/30 days | Odds of reaching the extreme zone, catalyst calendar, action checklist |
+| 05 Crisis radar | Themes that are high and accelerating, sector resonance, shared exposure |
+| 06 Data · Methodology | Auto theme discovery, run schedule, per-source status, weights, manual samples |
+
+### Automatic update pipeline
+
+GitHub Actions runs daily at 00:05 / 06:05 / 13:05 / 15:05 UTC (08:05 / 14:05 / 21:05 / 23:05 Beijing, 09:05 / 15:05 / 22:05 / 00:05 Tokyo) and processes the three regions in turn:
+
+1. **Collect**: fetch every source and merge with today's earlier samples, removing duplicates. One failing source does not stop the others.
+2. **Discover**: extract new terms, look up tickers and update the dictionary.
+3. **Score**: compute today's index for every theme and write it to the history table.
+4. **Select**: decide which themes go live or drop out based on 7-day heat.
+5. **Prices**: daily bars from Yahoo Finance, with Eastmoney as backup; tickers refreshed within 6 hours use the cache.
+6. **Publish**: build the page data, commit it with the history back to the repository and deploy to GitHub Pages.
+
+Pushing a change to the configuration or code re-scores the full history from stored raw samples and redeploys.
+
+### Metrics unlock as history builds
+
+| Days running | Unlocked |
+|---|---|
+| Day 1 | Index, components, matched headlines, prices |
+| Day 7 | 7-day change, probability outlook, auto theme selection fully active |
+| Day 30 | 30-day change, historical percentile |
+| About 7 weeks | Threshold statistics and hit rate (months before they mean much) |
+
+### Getting started
+
+**Deploy your own copy**
+
+1. Fork this repository (free GitHub Pages needs a public repository).
+2. **Settings → Pages → Source**: choose **GitHub Actions**.
+3. **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions**.
+4. **Actions → update-index → Run workflow** to run it the first time.
+
+**Run locally** (Python 3.12)
+
+```bash
+pip install -r requirements.txt
+python -m xhs_index.run --region us        # cn / jp / us, output in site/data/
+python -m xhs_index.run --region jp --no-market   # skip prices
+python -m xhs_index.run --region us --rebuild     # re-score history from stored raw samples
+python -m unittest discover -s tests -t .  # offline tests
+python -m xhs_index.calibrate              # inspect component distributions to tune parameters
+```
+
+### Configuration
+
+| File | Contents |
+|---|---|
+| `config/themes.yaml` | China: theme dictionary, mapped tickers, component weights, scaling, thresholds, per-source weights, discovery settings, catalysts, checklist |
+| `config/regions/jp.yaml` | Japan: sources, emotion / expert / commerce vocabularies, theme dictionary, discovery settings |
+| `config/regions/us.yaml` | United States: same as above |
+| `data/manual/*.txt` | Manual samples for China, one headline or link per line |
+
+Tickers use the Eastmoney format (`1.` Shanghai, `0.` Shenzhen, `116.` Hong Kong, `105.` NASDAQ, `106.` NYSE) and are converted to Yahoo symbols automatically; Yahoo-only symbols are written `yf.SYMBOL`, for example `yf.MC.PA` or `yf.GC=F`.
+
+### Project layout
+
+```
+config/                 theme dictionaries and parameters (China, plus Japan and the US under regions/)
+xhs_index/
+  sources.py            China sources
+  feeds.py              Japan / US RSS feeds, Google News search, Yahoo symbol search
+  discover.py           new-term discovery, ticker mapping, automatic theme selection
+  scoring.py            the five components and the index
+  market.py             prices (Yahoo Finance / Eastmoney)
+  analytics.py          zones, signal checks, outlook, radar
+  store.py              raw samples and the history table
+  run.py                the full pipeline for one region
+data/                   China raw samples, history table and price cache
+regions/{jp,us}/data/   Japan and US data
+site/                   single-page front end; site/data/latest*.json is the page data
+tests/                  offline tests and fixtures
+```
+
+### Limitations and disclaimer
+
+- Trending lists favour conflict and extreme events, so themes that rise quietly are under-weighted; the index says little about assets driven by policy or liquidity.
+- Niche consumer themes rarely reach trending lists and often show "no data".
+- All sources are public web endpoints whose formats can change, and some sites rate-limit cloud servers. Per-source status is shown on page 06.
+- The hit rate needs months of signals before it means anything. Outputs are statistical associations, not causation, and not investment advice.
+
+</details>
+
+<details>
+<summary><h3>🇯🇵 日本語</h3></summary>
 
 ### 概要
 
@@ -329,160 +486,4 @@ tests/                  オフラインテストとサンプル
 - 情報源はすべて Web 版の公開インターフェースで、仕様が変わる可能性があります。一部のサイトはクラウドサーバーからのアクセスを制限します。稼働状況は 06 ページに表示されます。
 - 的中率が意味を持つには数か月分のシグナルが必要です。出力は統計的な関連であり因果ではなく、投資助言ではありません。
 
----
-
-## English
-
-### Overview
-
-HYPEMETER collects public trending lists and news on a fixed schedule, measures how much each theme is being talked about, and scores every theme from 0 to 100. It then checks each peak in heat against what the related stocks, funds and futures did next, to test whether "everyone is talking about it → it tops out" really holds.
-
-- **Three regions**: mainland China, Japan and the US, each with local sources. Switching the language at the top right switches the region.
-- **Themes chosen automatically**: each region keeps a theme dictionary; every run scores all of it and recent heat decides what gets monitored.
-- **Fully automatic updates**: GitHub Actions runs four times a day to collect, score, fetch prices and publish.
-- **Real data only**: metrics that need more history show "collecting"; nothing is back-filled or simulated.
-- **Dark / light themes**; interface in 中文, 日本語 and English.
-
-> A research tool. The index measures public discussion, its outputs are statistical associations rather than causation, and nothing here is investment advice.
-
-### Three regions
-
-| Interface | Region | Sources | Dictionary | Monitored at once |
-|---|---|---|---|---|
-| 中文 | Mainland China | Baidu trending, Toutiao hot list, bilibili trending searches and popular videos, Eastmoney 7×24 newsflash | 38 themes | up to 18 |
-| 日本語 | Japan | Google Trends JP, Hatena Bookmark, Google News, Yahoo! News (top and business), NHK (top and business) | 42 themes | up to 15 |
-| English | United States | Google Trends, Reddit, Google News, CNBC, Yahoo Finance, MarketWatch, NYT Business | 42 themes | up to 15 |
-
-The Japan and US editions also run one Google News search per theme per day, to catch coverage the trending lists miss.
-
-### How themes are chosen
-
-1. **Score everything**: every run computes today's mentions and index for every theme in the dictionary.
-2. **Rank by recent heat**: mentions over the last 7 days, with recent days weighted more (each earlier day × 0.85).
-3. **Go live**: top-ranked themes that appeared on at least 2 recent days and map to tradable tickers are monitored.
-4. **Grace period**: a theme that drops out keeps being monitored for 14 days as long as it stays within twice the cut-off rank. History is always kept.
-5. **Discover new terms**: new terms on trending lists (katakana in Japanese, English proper nouns, English brand names inside Chinese text) are looked up on Yahoo Finance. When a company name matches the term exactly, the term joins the dictionary and its last 7 days are back-scored from stored raw samples.
-6. **Manual control**: `pinned` themes are always monitored; `blacklist` themes never are.
-
-The "Auto theme discovery" panel on the methodology page lists every candidate with its rank and status.
-
-### How the index is computed
-
-Each theme's index is a weighted blend of five components:
-
-| Component | Weight | Meaning |
-|---|---|---|
-| Mention volume | 30% | Weighted mentions today, on a saturation curve `100 × (1 − e^(−M/k))` |
-| Cross-platform spread | 20% | How many sources carry the theme |
-| Expert involvement | 20% | Share from financial media or with professional vocabulary |
-| Emotional intensity | 20% | Density of strong and mild emotion words |
-| Commercial links | 10% | Share mentioning prices, store openings, franchising, resale and the like |
-
-- **Absolute scale**: nothing is normalised against the day's ranking, so days are directly comparable. `k` is 6 for China and 8 for Japan and the US.
-- **Per-source weights**: trending-list items count 1–2 by rank; news and finance items in Japan and the US count 0.5; Google News search results count 0.2. Eastmoney newsflashes are numerous and finance-heavy, so each counts only 0.15 to keep consumer themes from being crowded out.
-- **No data**: a theme with no matches that day shows "no data" and is left out of the composite and the statistics.
-- **Composite**: a weighted average of the themes with data. China uses the per-theme weight `w` set in its dictionary; Japan and the US weight themes equally.
-
-### Alert zones
-
-| Index | Zone |
-|---|---|
-| 0 – 50 | Cold |
-| 50 – 70 | Normal |
-| 70 – 85 | Watch |
-| 85 – 95 | High risk |
-| 95 – 100 | Extreme |
-
-- **Signal**: logged when a theme index crosses above 85; the same theme is not logged again for 30 days.
-- **Check**: if the mapped tickers fall 10% within 30 trading days of a signal it counts as a hit; otherwise it matures as diverged. The page reports the hit rate and average lag.
-- **Outlook**: the last 14 days' trend is extrapolated to estimate the odds of reaching the extreme zone within 7, 15 and 30 days.
-
-### Page modules
-
-| Module | What it shows |
-|---|---|
-| 01 Index board · Event check | Index, 7/30-day change, historical percentile and five components per theme; today's matched headlines; hit / divergence record of signals |
-| 02 Stocks / funds / futures | Tickers mapped to each theme with last close, 20-day move and max drawdown since the last signal |
-| 03 Thresholds · Burst outlook | Drawdown odds by zone over 7/30 days, a critical-mention converter, six burst triggers |
-| 04 Next 7/15/30 days | Odds of reaching the extreme zone, catalyst calendar, action checklist |
-| 05 Crisis radar | Themes that are high and accelerating, sector resonance, shared exposure |
-| 06 Data · Methodology | Auto theme discovery, run schedule, per-source status, weights, manual samples |
-
-### Automatic update pipeline
-
-GitHub Actions runs daily at 00:05 / 06:05 / 13:05 / 15:05 UTC (08:05 / 14:05 / 21:05 / 23:05 Beijing, 09:05 / 15:05 / 22:05 / 00:05 Tokyo) and processes the three regions in turn:
-
-1. **Collect**: fetch every source and merge with today's earlier samples, removing duplicates. One failing source does not stop the others.
-2. **Discover**: extract new terms, look up tickers and update the dictionary.
-3. **Score**: compute today's index for every theme and write it to the history table.
-4. **Select**: decide which themes go live or drop out based on 7-day heat.
-5. **Prices**: daily bars from Yahoo Finance, with Eastmoney as backup; tickers refreshed within 6 hours use the cache.
-6. **Publish**: build the page data, commit it with the history back to the repository and deploy to GitHub Pages.
-
-Pushing a change to the configuration or code re-scores the full history from stored raw samples and redeploys.
-
-### Metrics unlock as history builds
-
-| Days running | Unlocked |
-|---|---|
-| Day 1 | Index, components, matched headlines, prices |
-| Day 7 | 7-day change, probability outlook, auto theme selection fully active |
-| Day 30 | 30-day change, historical percentile |
-| About 7 weeks | Threshold statistics and hit rate (months before they mean much) |
-
-### Getting started
-
-**Deploy your own copy**
-
-1. Fork this repository (free GitHub Pages needs a public repository).
-2. **Settings → Pages → Source**: choose **GitHub Actions**.
-3. **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions**.
-4. **Actions → update-index → Run workflow** to run it the first time.
-
-**Run locally** (Python 3.12)
-
-```bash
-pip install -r requirements.txt
-python -m xhs_index.run --region us        # cn / jp / us, output in site/data/
-python -m xhs_index.run --region jp --no-market   # skip prices
-python -m xhs_index.run --region us --rebuild     # re-score history from stored raw samples
-python -m unittest discover -s tests -t .  # offline tests
-python -m xhs_index.calibrate              # inspect component distributions to tune parameters
-```
-
-### Configuration
-
-| File | Contents |
-|---|---|
-| `config/themes.yaml` | China: theme dictionary, mapped tickers, component weights, scaling, thresholds, per-source weights, discovery settings, catalysts, checklist |
-| `config/regions/jp.yaml` | Japan: sources, emotion / expert / commerce vocabularies, theme dictionary, discovery settings |
-| `config/regions/us.yaml` | United States: same as above |
-| `data/manual/*.txt` | Manual samples for China, one headline or link per line |
-
-Tickers use the Eastmoney format (`1.` Shanghai, `0.` Shenzhen, `116.` Hong Kong, `105.` NASDAQ, `106.` NYSE) and are converted to Yahoo symbols automatically; Yahoo-only symbols are written `yf.SYMBOL`, for example `yf.MC.PA` or `yf.GC=F`.
-
-### Project layout
-
-```
-config/                 theme dictionaries and parameters (China, plus Japan and the US under regions/)
-xhs_index/
-  sources.py            China sources
-  feeds.py              Japan / US RSS feeds, Google News search, Yahoo symbol search
-  discover.py           new-term discovery, ticker mapping, automatic theme selection
-  scoring.py            the five components and the index
-  market.py             prices (Yahoo Finance / Eastmoney)
-  analytics.py          zones, signal checks, outlook, radar
-  store.py              raw samples and the history table
-  run.py                the full pipeline for one region
-data/                   China raw samples, history table and price cache
-regions/{jp,us}/data/   Japan and US data
-site/                   single-page front end; site/data/latest*.json is the page data
-tests/                  offline tests and fixtures
-```
-
-### Limitations and disclaimer
-
-- Trending lists favour conflict and extreme events, so themes that rise quietly are under-weighted; the index says little about assets driven by policy or liquidity.
-- Niche consumer themes rarely reach trending lists and often show "no data".
-- All sources are public web endpoints whose formats can change, and some sites rate-limit cloud servers. Per-source status is shown on page 06.
-- The hit rate needs months of signals before it means anything. Outputs are statistical associations, not causation, and not investment advice.
+</details>
