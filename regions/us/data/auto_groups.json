@@ -1,1 +1,22 @@
-{}
+{
+ "x_230c5c9d": {
+  "id": "x_230c5c9d",
+  "name": "NASA",
+  "keywords": [
+   "NASA"
+  ],
+  "aliases": [
+   "NASA"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.NASA",
+    "name": "Tema Space Innovators ETF",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-04"
+ }
+}
