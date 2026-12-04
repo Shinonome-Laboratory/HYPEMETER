@@ -65,12 +65,9 @@ date,term,disp,c,n,nsrc
 2026-12-04,maas,MaaS,0.5,1,1
 2026-12-04,major,Major,2.0,4,1
 2026-12-04,maos,MAOS,0.5,1,1
-2026-12-04,mate,Mate,2.5,5,3
-2026-12-04,matex8,MateX8,0.5,1,1
 2026-12-04,medgemma,MedGemma,0.5,1,1
 2026-12-04,meta,Meta,1.5,3,1
 2026-12-04,micro,Micro,0.5,1,1
-2026-12-04,minimax,MiniMax,4.0,8,2
 2026-12-04,mmlc,MMLC,0.5,1,1
 2026-12-04,momenta,Momenta,0.5,1,1
 2026-12-04,msci,MSCI,1.0,2,1
@@ -91,6 +88,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,pdrn,PDRN,0.5,1,1
 2026-12-04,pixelwerks,Pixelwerks,0.5,1,1
 2026-12-04,platforms,Platforms,0.5,1,1
+2026-12-04,pos,POS,0.5,1,1
 2026-12-04,ppo,PPO,0.5,1,1
 2026-12-04,pre,Pre,1.0,2,1
 2026-12-04,pro,Pro,0.5,1,1

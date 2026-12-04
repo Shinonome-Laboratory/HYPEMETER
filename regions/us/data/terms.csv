@@ -6,6 +6,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,afloat,Afloat,0.5,1,1
 2026-12-04,agents,Agents,0.5,1,1
 2026-12-04,ai revenue concerns,AI Revenue Concerns,0.5,1,1
+2026-12-04,ai selloff,AI Selloff,0.5,1,1
 2026-12-04,alice huang,Alice Huang,0.5,1,1
 2026-12-04,already collecting,Already Collecting,0.5,1,1
 2026-12-04,anthropic,Anthropic,1.5,3,2
@@ -27,6 +28,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,bill gates,Bill Gates,1.0,2,1
 2026-12-04,billionaire investor,Billionaire Investor,0.5,1,1
 2026-12-04,black,Black,0.5,1,1
+2026-12-04,bloomies,Bloomies,0.5,1,1
 2026-12-04,blue origin,Blue Origin,0.5,1,1
 2026-12-04,bonds rise,Bonds Rise,0.5,1,1
 2026-12-04,brown,Brown,0.5,1,1
@@ -47,7 +49,9 @@ date,term,disp,c,n,nsrc
 2026-12-04,central oregon,Central Oregon,0.5,1,1
 2026-12-04,chairman called him,Chairman Called Him,0.5,1,1
 2026-12-04,charged twice,Charged Twice,0.5,1,1
-2026-12-04,chiefs,Chiefs,0.5,1,1
+2026-12-04,chicago bears,Chicago Bears,0.5,1,1
+2026-12-04,chicago sun-times,Chicago Sun-Times,0.5,1,1
+2026-12-04,chiefs,Chiefs,1.0,2,1
 2026-12-04,chiefs date night,Chiefs Date Night,0.5,1,1
 2026-12-04,children unclaimed,Children Unclaimed,0.5,1,1
 2026-12-04,china benefiting,China Benefiting,0.5,1,1
@@ -58,7 +62,8 @@ date,term,disp,c,n,nsrc
 2026-12-04,comparison,Comparison,0.5,1,1
 2026-12-04,contentious hearing,Contentious Hearing,0.5,1,1
 2026-12-04,contradiction,Contradiction,0.5,1,1
-2026-12-04,covid-19,COVID-19,0.5,1,1
+2026-12-04,count out,Count Out,0.5,1,1
+2026-12-04,covid-19,COVID-19,1.0,2,1
 2026-12-04,crowdstrike,CrowdStrike,0.5,1,1
 2026-12-04,cyber,Cyber,0.5,1,1
 2026-12-04,cybercab,Cybercab,0.5,1,1
@@ -73,6 +78,8 @@ date,term,disp,c,n,nsrc
 2026-12-04,did,Did,0.5,1,1
 2026-12-04,died,Died,0.5,1,1
 2026-12-04,dies,Dies,0.5,1,1
+2026-12-04,don,Don,0.5,1,1
+2026-12-04,dream,Dream,0.5,1,1
 2026-12-04,duracell,Duracell,0.5,1,1
 2026-12-04,earth,Earth,0.5,1,1
 2026-12-04,eight-film tribute,Eight-Film Tribute,0.5,1,1
@@ -83,6 +90,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,empire into,Empire Into,0.5,1,1
 2026-12-04,encryption,Encryption,0.5,1,1
 2026-12-04,end,End,0.5,1,1
+2026-12-04,escaping,Escaping,0.5,1,1
 2026-12-04,europa clipper,Europa Clipper,0.5,1,1
 2026-12-04,exit,Exit,0.5,1,1
 2026-12-04,exit espn,Exit ESPN,0.5,1,1
@@ -106,15 +114,21 @@ date,term,disp,c,n,nsrc
 2026-12-04,french,French,0.5,1,1
 2026-12-04,fresh hell newsletter,Fresh Hell Newsletter,0.5,1,1
 2026-12-04,front row seat,Front Row Seat,0.5,1,1
+2026-12-04,fuels global,Fuels Global,0.5,1,1
 2026-12-04,funds,Funds,0.5,1,1
 2026-12-04,gaia,Gaia,0.5,1,1
 2026-12-04,galaxy s27 ultra,Galaxy S27 Ultra,0.5,1,1
 2026-12-04,game of thrones,game of thrones,1.96,1,1
 2026-12-04,game recap,Game Recap,0.5,1,1
 2026-12-04,game trailer,Game Trailer,0.5,1,1
+2026-12-04,gear,Gear,0.5,1,1
+2026-12-04,get ski,Get Ski,0.5,1,1
+2026-12-04,governor jb pritzker,Governor JB Pritzker,0.5,1,1
+2026-12-04,gta 6 news,gta 6 news,1.96,1,1
 2026-12-04,hackers,Hackers,0.5,1,1
 2026-12-04,hallmark turning,Hallmark Turning,0.5,1,1
 2026-12-04,hardly anyone,Hardly Anyone,0.5,1,1
+2026-12-04,have landed,Have Landed,0.5,1,1
 2026-12-04,hearing,Hearing,0.5,1,1
 2026-12-04,heinz,Heinz,0.5,1,1
 2026-12-04,here's,Here's,0.5,1,1
@@ -123,10 +137,12 @@ date,term,disp,c,n,nsrc
 2026-12-04,home,Home,0.5,1,1
 2026-12-04,honor michael caine,Honor Michael Caine,0.5,1,1
 2026-12-04,hormuz open,Hormuz Open,0.5,1,1
+2026-12-04,horoscope,Horoscope,0.5,1,1
 2026-12-04,houthis hit oil,Houthis Hit Oil,0.5,1,1
 2026-12-04,huang,Huang,1.0,2,1
 2026-12-04,hyundai begin driverless,Hyundai Begin Driverless,0.5,1,1
 2026-12-04,ice,ICE,1.5,3,1
+2026-12-04,illinois,Illinois,0.5,1,1
 2026-12-04,including personal photo,Including Personal Photo,0.5,1,1
 2026-12-04,index funds,Index Funds,0.5,1,1
 2026-12-04,india,India,0.5,1,1
@@ -166,6 +182,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,learned,Learned,0.5,1,1
 2026-12-04,lengthy outages hit,Lengthy Outages Hit,0.5,1,1
 2026-12-04,lessons about index,Lessons About Index,0.5,1,1
+2026-12-04,lion,lion,1.84,1,1
 2026-12-04,losers,Losers,0.5,1,1
 2026-12-04,lsu,LSU,0.5,1,1
 2026-12-04,lunch warren,Lunch Warren,0.5,1,1
@@ -205,6 +222,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,most glaring,Most Glaring,0.5,1,1
 2026-12-04,most people investing,Most People Investing,0.5,1,1
 2026-12-04,most powerful deal,Most Powerful Deal,0.5,1,1
+2026-12-04,mountain,Mountain,0.5,1,1
 2026-12-04,musk,Musk,0.5,1,1
 2026-12-04,musk calls huang,Musk Calls Huang,0.5,1,1
 2026-12-04,nasa,NASA,1.5,3,1
@@ -212,8 +230,10 @@ date,term,disp,c,n,nsrc
 2026-12-04,nasdaq-100 index,Nasdaq-100 Index,0.5,1,1
 2026-12-04,need name,Need Name,0.5,1,1
 2026-12-04,neocloud,Neocloud,0.5,1,1
+2026-12-04,nepal,Nepal,0.5,1,1
 2026-12-04,nick reiner,Nick Reiner,0.5,1,1
 2026-12-04,nidal hasan's,Nidal Hasan's,0.5,1,1
+2026-12-04,night football,Night Football,0.5,1,1
 2026-12-04,nobel peace prize,Nobel Peace Prize,0.5,1,1
 2026-12-04,north carolina,North Carolina,0.5,1,1
 2026-12-04,norway's,Norway's,0.5,1,1
@@ -247,7 +267,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,racism case,Racism Case,0.5,1,1
 2026-12-04,rain,rain,1.88,1,1
 2026-12-04,raising questions about,Raising Questions About,0.5,1,1
-2026-12-04,rams,Rams,0.5,1,1
+2026-12-04,rams,Rams,1.0,2,1
 2026-12-04,rayman legends,Rayman Legends,0.5,1,1
 2026-12-04,reduced immigration,Reduced Immigration,0.5,1,1
 2026-12-04,regulator,Regulator,0.5,1,1
@@ -294,7 +314,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,star,star,1.82,1,1
 2026-12-04,state,State,0.5,1,1
 2026-12-04,staunch ally,Staunch Ally,0.5,1,1
-2026-12-04,stocks,Stocks,0.5,1,1
+2026-12-04,stocks,Stocks,1.5,3,2
 2026-12-04,stocks slump,Stocks Slump,0.5,1,1
 2026-12-04,story ahead,Story Ahead,0.5,1,1
 2026-12-04,strait,Strait,0.5,1,1
@@ -314,6 +334,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,testimony,Testimony,0.5,1,1
 2026-12-04,teter gave contradicting,Teter Gave Contradicting,0.5,1,1
 2026-12-04,then iran,Then Iran,0.5,1,1
+2026-12-04,thousands,Thousands,0.5,1,1
 2026-12-04,threatening,Threatening,0.5,1,1
 2026-12-04,tim cook,Tim Cook,0.5,1,1
 2026-12-04,tim scott,Tim Scott,0.5,1,1
@@ -321,6 +342,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,timeline,Timeline,0.5,1,1
 2026-12-04,to pay off,To Pay Off,0.5,1,1
 2026-12-04,today,Today,0.5,1,1
+2026-12-04,tokenized,Tokenized,0.5,1,1
 2026-12-04,tony stark,Tony Stark,0.5,1,1
 2026-12-04,top chinese,Top Chinese,0.5,1,1
 2026-12-04,traders,Traders,0.5,1,1
@@ -340,6 +362,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,victorian,Victorian,0.5,1,1
 2026-12-04,wa,wa,1.98,1,1
 2026-12-04,wade,Wade,0.5,1,1
+2026-12-04,wall st,Wall St,0.5,1,1
 2026-12-04,wallet,wallet,1.94,1,1
 2026-12-04,warren,Warren,0.5,1,1
 2026-12-04,warren buffett,Warren Buffett,2.5,5,3
@@ -352,6 +375,7 @@ date,term,disp,c,n,nsrc
 2026-12-04,washington,Washington,1.5,3,3
 2026-12-04,weather san diego,weather san diego,1.98,1,1
 2026-12-04,winners,Winners,0.5,1,1
+2026-12-04,winter,winter,1.82,1,1
 2026-12-04,wisconsin,Wisconsin,0.5,1,1
 2026-12-04,woman,Woman,0.5,1,1
 2026-12-04,woodstock,Woodstock,0.5,1,1
