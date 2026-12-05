@@ -48,5 +48,55 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-05"
+ },
+ "x_2f530865": {
+  "id": "x_2f530865",
+  "name": "riot",
+  "keywords": [
+   "riot"
+  ],
+  "aliases": [
+   "riot"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.RIOT",
+    "name": "Riot Platforms, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_77727fa0": {
+  "id": "x_77727fa0",
+  "name": "Berkshire Hathaway",
+  "keywords": [
+   "Berkshire Hathaway"
+  ],
+  "aliases": [
+   "Berkshire Hathaway"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.BRK-B",
+    "name": "Berkshire Hathaway Inc. New",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.BRK-A",
+    "name": "Berkshire Hathaway Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.BRKB.VI",
+    "name": "BERKSHIRE HATHAWAY INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
  }
 }

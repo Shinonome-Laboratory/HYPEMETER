@@ -148,5 +148,85 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-05"
+ },
+ "x_32c968bb": {
+  "id": "x_32c968bb",
+  "name": "IMAX",
+  "keywords": [
+   "IMAX"
+  ],
+  "aliases": [
+   "IMAX"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.IMAX",
+    "name": "Imax Corporation",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_062da4c1": {
+  "id": "x_062da4c1",
+  "name": "MaaS",
+  "keywords": [
+   "MaaS"
+  ],
+  "aliases": [
+   "MaaS"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MAAS",
+    "name": "Maase Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MGH.AX",
+    "name": "MAAS GROUP FPO [MGH]",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MGH.XA",
+    "name": "MAAS GROUP FPO [MGH]",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
+ },
+ "x_62cd1036": {
+  "id": "x_62cd1036",
+  "name": "Metaplanet",
+  "keywords": [
+   "Metaplanet"
+  ],
+  "aliases": [
+   "Metaplanet"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MTPLF",
+    "name": "Metaplanet Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MPJPY",
+    "name": "Metaplanet Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.3350.T",
+    "name": "METAPLANET INC",
+    "market": "日股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-05"
  }
 }

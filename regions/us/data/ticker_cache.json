@@ -148,5 +148,99 @@
  "california judge likely": {
   "t": 1796423297.1768076,
   "tickers": []
+ },
+ "riot": {
+  "t": 1796455711.376558,
+  "tickers": [
+   {
+    "secid": "yf.RIOT",
+    "name": "Riot Platforms, Inc.",
+    "market": "美股"
+   }
+  ]
+ },
+ "china": {
+  "t": 1796455711.8685284,
+  "tickers": []
+ },
+ "everything": {
+  "t": 1796455712.3571281,
+  "tickers": []
+ },
+ "fort hood": {
+  "t": 1796455712.8433187,
+  "tickers": []
+ },
+ "france": {
+  "t": 1796455713.3337317,
+  "tickers": []
+ },
+ "trump's": {
+  "t": 1796455713.8196669,
+  "tickers": []
+ },
+ "berkshire hathaway": {
+  "t": 1796455714.3120172,
+  "tickers": [
+   {
+    "secid": "yf.BRK-B",
+    "name": "Berkshire Hathaway Inc. New",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.BRK-A",
+    "name": "Berkshire Hathaway Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.BRKB.VI",
+    "name": "BERKSHIRE HATHAWAY INC",
+    "market": "美股"
+   }
+  ]
+ },
+ "california not": {
+  "t": 1796455714.7978477,
+  "tickers": []
+ },
+ "center": {
+  "t": 1796455715.2862036,
+  "tickers": []
+ },
+ "chairman called him": {
+  "t": 1796455715.771033,
+  "tickers": []
+ },
+ "changemakers": {
+  "t": 1796455716.2566357,
+  "tickers": []
+ },
+ "charged twice": {
+  "t": 1796455716.7432797,
+  "tickers": []
+ },
+ "clean energy boom": {
+  "t": 1796455717.230897,
+  "tickers": []
+ },
+ "contentious hearing": {
+  "t": 1796455717.716837,
+  "tickers": []
+ },
+ "contradiction": {
+  "t": 1796455718.206943,
+  "tickers": []
+ },
+ "count out": {
+  "t": 1796455718.693282,
+  "tickers": []
+ },
+ "dakota johnson": {
+  "t": 1796455719.1796288,
+  "tickers": []
+ },
+ "deadline": {
+  "t": 1796455719.6643903,
+  "tickers": []
  }
 }
