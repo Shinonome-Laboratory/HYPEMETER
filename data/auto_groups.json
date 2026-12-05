@@ -228,5 +228,95 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-05"
+ },
+ "x_de2d6d38": {
+  "id": "x_de2d6d38",
+  "name": "FOFO",
+  "keywords": [
+   "FOFO"
+  ],
+  "aliases": [
+   "FOFO"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.FOFO",
+    "name": "Hang Feng Technology Innovation",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
+ },
+ "x_9c2f924f": {
+  "id": "x_9c2f924f",
+  "name": "meme",
+  "keywords": [
+   "meme"
+  ],
+  "aliases": [
+   "meme"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MEME",
+    "name": "Roundhill Meme Stock ETF",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
+ },
+ "x_63d02c36": {
+  "id": "x_63d02c36",
+  "name": "Radware",
+  "keywords": [
+   "Radware"
+  ],
+  "aliases": [
+   "Radware"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.RDWR",
+    "name": "Radware Ltd.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RWA.HA",
+    "name": "RADWARE LTD.                  R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RWA.F",
+    "name": "RADWARE LTD.                  R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
+ },
+ "x_90f6fffa": {
+  "id": "x_90f6fffa",
+  "name": "SpiceJet",
+  "keywords": [
+   "SpiceJet"
+  ],
+  "aliases": [
+   "SpiceJet"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.SPICEJET.BO",
+    "name": "SPICEJET LTD.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
  }
 }

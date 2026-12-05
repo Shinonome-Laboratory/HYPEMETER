@@ -376,5 +376,68 @@
     "secs": 0.1
    }
   ]
+ },
+ {
+  "at": "2026-12-06T05:16:03+08:00",
+  "ok": true,
+  "items": 2582,
+  "sources": [
+   {
+    "id": "trends",
+    "name": "Google Trends",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.4
+   },
+   {
+    "id": "reddit",
+    "name": "Reddit Popular",
+    "count": 0,
+    "ok": false,
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.reddit.com/r/popular/.rss",
+    "secs": 4.7
+   },
+   {
+    "id": "gnews_top",
+    "name": "Google News",
+    "count": 38,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "cnbc",
+    "name": "CNBC",
+    "count": 30,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "yf_news",
+    "name": "Yahoo Finance",
+    "count": 0,
+    "ok": false,
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://finance.yahoo.com/news/rssindex",
+    "secs": 4.7
+   },
+   {
+    "id": "marketwatch",
+    "name": "MarketWatch",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.3
+   },
+   {
+    "id": "nyt_biz",
+    "name": "NYT Business",
+    "count": 50,
+    "ok": true,
+    "error": null,
+    "secs": 0.2
+   }
+  ]
  }
 ]

@@ -98,5 +98,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-05"
+ },
+ "x_8812662d": {
+  "id": "x_8812662d",
+  "name": "Dream",
+  "keywords": [
+   "Dream"
+  ],
+  "aliases": [
+   "Dream"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.1126.HK",
+    "name": "DREAM INT'L",
+    "market": "港股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
  }
 }

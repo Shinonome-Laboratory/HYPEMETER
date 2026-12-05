@@ -88,5 +88,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-05"
+ },
+ "x_588ce82e": {
+  "id": "x_588ce82e",
+  "name": "Speee",
+  "keywords": [
+   "Speee"
+  ],
+  "aliases": [
+   "Speee"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.4499.T",
+    "name": "SPEEE INC",
+    "market": "日股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
  }
 }

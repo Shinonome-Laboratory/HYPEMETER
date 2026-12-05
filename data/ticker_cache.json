@@ -234,5 +234,99 @@
  "yardeni": {
   "t": 1796455658.9973462,
   "tickers": []
+ },
+ "cftc": {
+  "t": 1796505287.412081,
+  "tickers": []
+ },
+ "modexus": {
+  "t": 1796505287.9248273,
+  "tickers": []
+ },
+ "vogue": {
+  "t": 1796505288.43929,
+  "tickers": []
+ },
+ "cbot5": {
+  "t": 1796505288.949153,
+  "tickers": []
+ },
+ "cheniere": {
+  "t": 1796505289.461417,
+  "tickers": []
+ },
+ "energy": {
+  "t": 1796505289.981038,
+  "tickers": []
+ },
+ "fofo": {
+  "t": 1796505290.49746,
+  "tickers": [
+   {
+    "secid": "yf.FOFO",
+    "name": "Hang Feng Technology Innovation",
+    "market": "美股"
+   }
+  ]
+ },
+ "haidar": {
+  "t": 1796505291.0026195,
+  "tickers": []
+ },
+ "meme": {
+  "t": 1796505291.5292277,
+  "tickers": [
+   {
+    "secid": "yf.MEME",
+    "name": "Roundhill Meme Stock ETF",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "radware": {
+  "t": 1796505292.0380528,
+  "tickers": [
+   {
+    "secid": "yf.RDWR",
+    "name": "Radware Ltd.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RWA.HA",
+    "name": "RADWARE LTD.                  R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RWA.F",
+    "name": "RADWARE LTD.                  R",
+    "market": "美股"
+   }
+  ]
+ },
+ "roivant": {
+  "t": 1796505292.5438106,
+  "tickers": []
+ },
+ "sciences": {
+  "t": 1796505293.0548885,
+  "tickers": []
+ },
+ "solutions": {
+  "t": 1796505293.5712235,
+  "tickers": []
+ },
+ "spicejet": {
+  "t": 1796505294.0822256,
+  "tickers": [
+   {
+    "secid": "yf.SPICEJET.BO",
+    "name": "SPICEJET LTD.",
+    "market": "美股"
+   }
+  ]
+ },
+ "uphone18": {
+  "t": 1796505294.5934038,
+  "tickers": []
  }
 }
