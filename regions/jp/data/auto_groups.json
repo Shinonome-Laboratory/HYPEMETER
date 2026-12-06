@@ -108,5 +108,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
+ },
+ "x_ff4e2dc4": {
+  "id": "x_ff4e2dc4",
+  "name": "NEWS",
+  "keywords": [
+   "NEWS"
+  ],
+  "aliases": [
+   "NEWS"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.NWSA",
+    "name": "News Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NWS",
+    "name": "News Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NWS.AX",
+    "name": "NEWS CORP B VOTING [NWS]",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
  }
 }

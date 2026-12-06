@@ -118,5 +118,25 @@
  "GitHub": {
   "t": 1796541298.8020573,
   "tickers": []
+ },
+ "NEWS": {
+  "t": 1796556195.7358057,
+  "tickers": [
+   {
+    "secid": "yf.NWSA",
+    "name": "News Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NWS",
+    "name": "News Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NWS.AX",
+    "name": "NEWS CORP B VOTING [NWS]",
+    "market": "美股"
+   }
+  ]
  }
 }

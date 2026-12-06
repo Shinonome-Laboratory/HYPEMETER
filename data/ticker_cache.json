@@ -332,5 +332,19 @@
  "youtube": {
   "t": 1796541262.1904526,
   "tickers": []
+ },
+ "wolves": {
+  "t": 1796556191.6697013,
+  "tickers": []
+ },
+ "navi": {
+  "t": 1796556192.2519562,
+  "tickers": [
+   {
+    "secid": "yf.NAVI",
+    "name": "Navient Holdings, Inc.",
+    "market": "美股"
+   }
+  ]
  }
 }

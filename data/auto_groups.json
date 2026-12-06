@@ -318,5 +318,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
+ },
+ "x_e4279b36": {
+  "id": "x_e4279b36",
+  "name": "NAVI",
+  "keywords": [
+   "NAVI"
+  ],
+  "aliases": [
+   "NAVI"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.NAVI",
+    "name": "Navient Holdings, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
  }
 }
