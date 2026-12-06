@@ -338,5 +338,75 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
+ },
+ "x_fe4c0f30": {
+  "id": "x_fe4c0f30",
+  "name": "Seed",
+  "keywords": [
+   "Seed"
+  ],
+  "aliases": [
+   "Seed"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.SEED",
+    "name": "Origin Agritech Limited",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-07"
+ },
+ "x_c51db16c": {
+  "id": "x_c51db16c",
+  "name": "Authentic",
+  "keywords": [
+   "Authentic"
+  ],
+  "aliases": [
+   "Authentic"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.AHRO",
+    "name": "Authentic Holdings Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-07"
+ },
+ "x_ffabb877": {
+  "id": "x_ffabb877",
+  "name": "Quantinuum",
+  "keywords": [
+   "Quantinuum"
+  ],
+  "aliases": [
+   "Quantinuum"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.QNT",
+    "name": "Quantinuum Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.R5P.HM",
+    "name": "Quantinuum Inc.               R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.R5P.F",
+    "name": "Quantinuum Inc.               R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-07"
  }
 }

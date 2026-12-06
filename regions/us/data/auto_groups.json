@@ -138,5 +138,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
+ },
+ "x_79181e62": {
+  "id": "x_79181e62",
+  "name": "Advent",
+  "keywords": [
+   "Advent"
+  ],
+  "aliases": [
+   "Advent"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.ADNH",
+    "name": "Advent Technologies Holdings, I",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-07"
  }
 }
