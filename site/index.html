@@ -54,7 +54,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand small{display:block;font-size:10px;color:var(--dim2);letter-spacing:.1em;font-weight:500}
 .kpis{display:flex;align-items:center;flex:1;min-width:0;overflow-x:auto;padding:6px 0}
 .kpi{padding:0 16px;border-left:1px solid var(--line);flex:none}
-@media(max-width:720px){.topbar{gap:8px}.kpis{order:3;flex-basis:100%}.topright{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;gap:6px}.badge{display:none}}
+@media(max-width:720px){.topbar{gap:8px}.kpis{order:3;flex-basis:100%}.topright{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;gap:6px}.badge{display:none}.lsrc{display:none}.topright .srcpop{position:fixed;left:12px;right:12px;width:auto}}
+@media(max-width:380px){.topbar .topright{gap:4px}.topright .lang button{padding:4px 6px}}
 .kpi:first-child{border-left:none;padding-left:2px}
 .kpi .l{display:block;font-size:10px;color:var(--dim2);letter-spacing:.08em;white-space:nowrap}
 .kpi .v{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
@@ -69,6 +70,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 .iconbtn:hover{color:var(--txt);border-color:var(--line3)}
 .iconbtn.spin{animation:sp .6s linear}@keyframes sp{to{transform:rotate(360deg)}}
 .badge{font-size:10px;letter-spacing:.06em;color:var(--teal);border:1px solid rgba(46,211,171,.35);background:rgba(46,211,171,.08);padding:3px 7px;border-radius:4px;white-space:nowrap}
+.topright{position:relative}
+.srctrig{cursor:pointer;outline:none;border-radius:4px}.srctrig:focus-visible{box-shadow:0 0 0 2px rgba(91,124,255,.55)}
+.srcpop{position:absolute;top:calc(100% + 2px);right:0;z-index:30;width:min(380px,calc(100vw - 24px));background:linear-gradient(180deg,var(--panel-a),var(--panel-b));border:1px solid var(--line2);border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.45);overflow:hidden;animation:fade .14s ease}
+:root[data-theme=light] .srcpop{box-shadow:0 12px 28px rgba(20,24,33,.16)}
+.srcpop::before{content:'';position:absolute;top:-8px;left:0;right:0;height:8px}
+.srcpop .sph{display:flex;align-items:baseline;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--dim)}
+.srcpop .sph span{margin-left:auto;font-weight:400;letter-spacing:0;color:var(--dim2);font-size:10.5px;font-family:var(--mono)}
+.srcpop ul{list-style:none;margin:0;padding:4px 0;max-height:min(60vh,420px);overflow:auto}
+.srcpop li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 9px;align-items:center;padding:6px 12px;font-size:11.5px}
+.srcpop li+li{border-top:1px solid var(--line)}
+.srcpop .d{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 6px var(--teal)}
+.srcpop li.bad .d{background:var(--orange);box-shadow:0 0 6px var(--orange)}
+.srcpop .n{color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcpop .c{font-family:var(--mono);font-size:11px;color:var(--txt2);text-align:right;white-space:nowrap}
+.srcpop .e{grid-column:2/-1;font-size:10.5px;color:var(--orange);line-height:1.45;word-break:break-word}
+.srcpop .r{grid-column:2/-1;font-size:10px;color:var(--dim2);font-family:var(--mono)}
+.srcpop .spf{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim2)}
+.srcpop .spf a{color:var(--accent-txt);text-decoration:none}.srcpop .spf a:hover{text-decoration:underline}
 .badge.bad{color:var(--orange);border-color:rgba(255,138,61,.4);background:rgba(255,138,61,.08)}
 .lang{display:flex;border:1px solid var(--line2);border-radius:5px;overflow:hidden}
 .lang button{appearance:none;border:0;border-left:1px solid var(--line2);background:none;color:var(--dim);font-size:11px;padding:4px 8px;cursor:pointer}
@@ -126,11 +145,12 @@ button,input,select,textarea{font:inherit;color:inherit}
  <div class="brand"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="7" fill="var(--panel-a)" stroke="var(--line2)"/><g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M6 19A8 8 0 0 1 9.07 12.7" stroke="var(--teal)"/><path d="M10.24 11.94A8 8 0 0 1 17.76 11.94" stroke="var(--amber)"/><path d="M18.93 12.7A8 8 0 0 1 22 19" stroke="var(--red)"/></g><path d="M14 19L17.4 13.4" stroke="var(--txt)" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="19" r="2.1" fill="var(--txt)"/></svg><div><h1>HYPEMETER</h1><small data-i="brandSub"></small></div></div>
  <div class="kpis" id="kpis"></div>
  <div class="topright">
-  <div class="live" id="live"><i></i><span id="liveText"></span></div>
+  <div class="live srctrig" id="live" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="srcPop"><i></i><span id="liveText"></span></div>
   <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="zh" lang="zh-CN">中文</button><button data-l="ja" lang="ja">日本語</button><button data-l="en" lang="en">EN</button></div>
   <button class="iconbtn" id="themeBtn"></button>
   <button class="iconbtn" id="refresh">↻</button>
-  <div class="badge" id="badge"></div>
+  <div class="badge srctrig" id="badge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="srcPop"></div>
+  <div class="srcpop" id="srcPop" role="dialog" hidden></div>
  </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -496,6 +516,18 @@ xFields:[{date:'日期（北京时间）',theme_id:'主题 ID',theme:'主题名'
  {date:'日付（北京時間）',theme_id:'テーマ ID',theme:'テーマ名',category:'セクター',active:'現在監視中か（1 / 0）',idx:'指数 0〜100（サンプルなしは空欄）',zone:'ゾーン：cold / normal / watch / high / extreme',c_mention:'言及量',c_spread:'クロスプラットフォーム拡散',c_expert:'専門家の関与',c_emotion:'感情強度',c_commerce:'商業導線',mentions:'加重言及量',matched:'ヒット件数',sources:'ヒットした情報源',secid:'銘柄コード（東方財富形式）',yahoo:'Yahoo Finance コード',name:'銘柄名',market:'市場',themes:'この銘柄に対応するテーマ ID',close:'終値（調整後）'},
  {date:'Date (Beijing time)',theme_id:'Theme ID',theme:'Theme name',category:'Sector',active:'Live now (1 / 0)',idx:'Index 0–100 (blank when no data)',zone:'Zone: cold / normal / watch / high / extreme',c_mention:'Mention volume',c_spread:'Cross-platform spread',c_expert:'Expert involvement',c_emotion:'Emotional intensity',c_commerce:'Commercial links',mentions:'Weighted mentions',matched:'Matched items',sources:'Sources with matches',secid:'Ticker code (Eastmoney format)',yahoo:'Yahoo Finance symbol',name:'Ticker name',market:'Market',themes:'Theme IDs mapped to this ticker',close:'Close (adjusted)'}],
 xNone:['导出文件还没有生成，下一次自动运行后出现。','エクスポートファイルはまだありません。次回の自動実行後に表示されます。','Export files are not there yet; they appear after the next scheduled run.'],
+spH:['数据源状态','情報源の状態','Source status'],
+spRun:[t=>`最近一次运行 ${t}`,t=>`直近の実行 ${t}`,t=>`last run ${t}`],
+spItems:[n=>`${n} 条`,n=>`${n} 件`,n=>`${n} items`],
+spOk:['正常','正常','OK'],
+spRate:[(a,b)=>`近 ${b} 次运行成功 ${a} 次`,(a,b)=>`直近 ${b} 回中 ${a} 回成功`,(a,b)=>`${a} of last ${b} runs OK`],
+spSum:[(a,b)=>`${a} / ${b} 个源正常`,(a,b)=>`${b} 件中 ${a} 件が正常`,(a,b)=>`${a} of ${b} sources OK`],
+spMore:['详情 → 06','詳細 → 06','Details → 06'],
+spE429:['被限流（HTTP 429），对方暂时拒绝云服务器访问','アクセス制限（HTTP 429）。クラウドからの取得を一時的に拒否されています','Rate-limited (HTTP 429): the site is refusing cloud servers for now'],
+spE404:['地址失效（HTTP 404），该源可能已下线或改版','URL が無効（HTTP 404）。配信終了または仕様変更の可能性','Not found (HTTP 404): the feed may have moved or been retired'],
+spE403:['拒绝访问（HTTP 403）','アクセス拒否（HTTP 403）','Forbidden (HTTP 403)'],
+spETime:['请求超时','タイムアウト','Timed out'],
+spEConn:['连接失败','接続に失敗','Connection failed'],
 title:['HYPEMETER · 舆情热度仪','HYPEMETER · 世論ヒートメーター','HYPEMETER · Sentiment Heat Meter'],
 themeToLight:['切换到浅色主题','ライトテーマに切替','Switch to light theme'],themeToDark:['切换到深色主题','ダークテーマに切替','Switch to dark theme'],
 brandSub:['舆情热度仪 · 见顶预警终端','世論ヒートメーター · ピーク警報','Sentiment heat meter · peak early warning'],
@@ -652,11 +684,27 @@ function statics(){document.documentElement.lang=HL[L];document.title=tr('title'
  $('lim').innerHTML=tr('lim').map(x=>`<li>${esc(x)}</li>`).join('');
  if(!D)$('badge').textContent=tr('loading')}
 
+/* ---------- 右上角：数据源状态下拉 ---------- */
+function srcErr(e){if(!e)return tr('fail');const m=String(e);
+ if(/\b429\b/.test(m))return tr('spE429');if(/\b404\b/.test(m))return tr('spE404');if(/\b403\b/.test(m))return tr('spE403');
+ if(/timeout|timed out/i.test(m))return tr('spETime');if(/Connection|RemoteDisconnected|Max retries/i.test(m))return tr('spEConn');
+ return m.replace(/ for url: .*/,'').slice(0,140)}
+function srcPop(){if(!D){$('srcPop').innerHTML='';return}
+ const SF=srcNames('full')||{},runs=(D.runs||[]).slice(-10),last=runs[runs.length-1],src=D.sources.filter(x=>x.id!=='manual'),okN=src.filter(x=>x.ok).length;
+ const at=last?md(last.at)+' '+last.at.slice(11,16):md(D.generated_at)+' '+D.generated_at.slice(11,16);
+ $('srcPop').innerHTML=`<div class="sph">${esc(tr('spH'))}<span>${esc(tr('spRun',at))}</span></div><ul>`+src.map(x=>{
+   const n=runs.filter(r=>r.sources&&x.id in r.sources).length,a=runs.filter(r=>r.sources&&(r.sources[x.id]||0)>0).length;
+   return`<li class="${x.ok?'':'bad'}"><i class="d"></i><span class="n">${esc(SF[x.id]||x.name)}</span><span class="c">${x.ok?esc(tr('spItems',x.count)):'—'}${x.secs!=null?` · ${x.secs}s`:''}</span>`+
+    (x.ok?'':`<span class="e">${esc(srcErr(x.error))}</span>`)+(n?`<span class="r">${esc(tr('spRate',a,n))}</span>`:'')+`</li>`}).join('')+
+  `</ul><div class="spf"><span>${esc(tr('spSum',okN,src.length))}</span><a href="#method">${esc(tr('spMore'))}</a></div>`}
+let spT=null,spAt=0;
+function spShow(e){clearTimeout(spT);if(!D)return;if($('srcPop').hidden)spAt=Date.now();srcPop();const P=$('srcPop');if(innerWidth<=720){const tg=(e&&e.currentTarget&&e.currentTarget.getBoundingClientRect)?e.currentTarget:$('live');P.style.top=Math.round(tg.getBoundingClientRect().bottom+6)+'px'}else P.style.top='';$('srcPop').hidden=false;document.querySelectorAll('.srctrig').forEach(t=>t.setAttribute('aria-expanded','true'))}
+function spHide(now){clearTimeout(spT);const f=()=>{$('srcPop').hidden=true;document.querySelectorAll('.srctrig').forEach(t=>t.setAttribute('aria-expanded','false'))};if(now)f();else spT=setTimeout(f,180)}
 function kpis(){const k=D.kpi,h=(Date.now()-new Date(D.generated_at))/36e5,t=md(D.generated_at)+' '+D.generated_at.slice(11,16);
  const it=[[tr('kC'),k.composite==null?'—':f1(k.composite),'',tr('kCtip',k.with_data??0,k.themes)],[tr('kX'),k.extreme,`/${k.themes}`],[tr('kH7'),k.high7??'—',k.high7==null?tr('na7'):''],[tr('kHR'),k.hit_rate??'—',k.hit_rate==null?tr('naHit'):'%'],[tr('kLag'),k.avg_lag??'—',k.avg_lag==null?'':tr('dayU')],[tr('kData'),k.with_data??'—',`/${k.themes}`],[tr('kHist'),D.history_days,tr('dayU')]];
  $('kpis').innerHTML=it.map(([l,v,s,tip])=>`<div class="kpi"${tip?` title="${esc(tip)}"`:''}><span class="l">${esc(l)}</span><span class="v">${esc(v)}${s?`<small>${esc(s)}</small>`:''}</span></div>`).join('');
- const rn=W.regionName[D.region||'cn'][li()];$('live').classList.toggle('stale',h>24);$('liveText').textContent=h>24?rn+' · '+tr('stale',Math.floor(h)):tr('liveText',rn,t);$('live').title=(D.region||'cn')==='cn'?tr('liveTip',t):D.sources.map(s=>s.name).join(' / ');
- const bad=D.sources.filter(s=>!s.ok);$('badge').textContent=bad.length?tr('srcBad',bad.length):tr('badgeOk');$('badge').classList.toggle('bad',bad.length>0);
+ const rn=W.regionName[D.region||'cn'][li()];$('live').classList.toggle('stale',h>24);$('liveText').innerHTML=h>24?esc(rn+' · '+tr('stale',Math.floor(h))):`${esc(rn)}<span class="lsrc"> · ${esc(tr('badgeOk'))}</span> · ${esc(t)}`;$('live').removeAttribute('title');
+ const bad=D.sources.filter(s=>!s.ok);$('badge').textContent=bad.length?tr('srcBad',bad.length):tr('badgeOk');$('badge').classList.toggle('bad',bad.length>0);if(!$('srcPop').hidden)srcPop();
  $('tabFc').classList.toggle('alert',D.themes.some(x=>x.forecast&&x.forecast.p[0]>=.5))}
 
 function alist(){$('acount').textContent=`${D.kpi.with_data??0}/${D.themes.length}`;
@@ -901,6 +949,12 @@ $('kws').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b
 [['xhFmt','h'],['xpFmt','p']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FMT[k]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 $('xhDl').addEventListener('click',()=>xDl('h'));$('xpDl').addEventListener('click',async()=>{await xDl('p');xCount()});
 $('xRaw').addEventListener('click',e=>{const b=e.target.closest('button[data-raw]');if(b)xRaw(b)});
+document.querySelectorAll('.srctrig').forEach(t=>{t.addEventListener('mouseenter',spShow);t.addEventListener('mouseleave',()=>spHide());t.addEventListener('focus',spShow);t.addEventListener('blur',()=>spHide());
+ t.addEventListener('click',e=>{e.stopPropagation();if($('srcPop').hidden)spShow(e);else if(Date.now()-spAt>450)spHide(1)});t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('srcPop').hidden?spShow():spHide(1)}})});
+$('srcPop').addEventListener('mouseenter',()=>clearTimeout(spT));$('srcPop').addEventListener('mouseleave',()=>spHide());
+$('srcPop').addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('a'))spHide(1)});
+document.addEventListener('click',()=>{if(!$('srcPop').hidden)spHide(1)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('srcPop').hidden)spHide(1)});
 statics();load();
 }
 </script>
