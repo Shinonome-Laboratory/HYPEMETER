@@ -4,7 +4,7 @@
 
 <p><b>Daily sentiment-heat index for market themes</b> — turns public trending lists and news into a backtestable 0–100 index for China, Japan and the US</p>
 
-<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-17%20unittest-e05d9f" alt="test 17 unittest"></p>
+<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-18%20unittest-e05d9f" alt="test 18 unittest"></p>
 
 <p><a href="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml"><img src="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml/badge.svg" alt="update-index"></a>
 <a href="https://shinonome-laboratory.github.io/HYPEMETER/"><img src="https://img.shields.io/badge/live-shinonome--laboratory.github.io%2FHYPEMETER-ff4d6d" alt="live page"></a></p>
@@ -32,7 +32,7 @@ HYPEMETER 每天定时抓取公开热榜和新闻，按主题统计讨论热度�
 |---|---|---|---|---|
 | 中文 | 中国大陆 | 百度热搜、今日头条热榜、B 站热搜与热门视频、东方财富 7×24 快讯 | 38 组 | 最多 18 个 |
 | 日本語 | 日本 | Google 急上昇、はてなブックマーク、Google ニュース、Yahoo!ニュース（総合・経済）、NHK（主要・経済） | 42 组 | 最多 15 个 |
-| English | 美国 | Google Trends、Reddit、Google News、CNBC、Yahoo Finance、MarketWatch、NYT Business | 42 组 | 最多 15 个 |
+| English | 美国 | Google Trends、Bluesky 热门话题、Google News、CNBC、Yahoo Finance、MarketWatch、NYT Business | 42 组 | 最多 15 个 |
 
 日本和美国版还会对每个主题每天检索一次 Google 新闻，补充热榜覆盖不到的报道。
 
@@ -211,7 +211,7 @@ HYPEMETER collects public trending lists and news on a fixed schedule, measures 
 |---|---|---|---|---|
 | 中文 | Mainland China | Baidu trending, Toutiao hot list, bilibili trending searches and popular videos, Eastmoney 7×24 newsflash | 38 themes | up to 18 |
 | 日本語 | Japan | Google Trends JP, Hatena Bookmark, Google News, Yahoo! News (top and business), NHK (top and business) | 42 themes | up to 15 |
-| English | United States | Google Trends, Reddit, Google News, CNBC, Yahoo Finance, MarketWatch, NYT Business | 42 themes | up to 15 |
+| English | United States | Google Trends, Bluesky trending topics, Google News, CNBC, Yahoo Finance, MarketWatch, NYT Business | 42 themes | up to 15 |
 
 The Japan and US editions also run one Google News search per theme per day, to catch coverage the trending lists miss.
 
@@ -390,7 +390,7 @@ HYPEMETER は公開されている急上昇ランキングやニュースを毎�
 |---|---|---|---|---|
 | 中文 | 中国本土 | Baidu 急上昇、Toutiao 急上昇、bilibili 急上昇ワードと人気動画、東方財富 7×24 速報 | 38 件 | 最大 18 |
 | 日本語 | 日本 | Google 急上昇、はてなブックマーク、Google ニュース、Yahoo!ニュース（総合・経済）、NHK（主要・経済） | 42 件 | 最大 15 |
-| English | 米国 | Google Trends、Reddit、Google News、CNBC、Yahoo Finance、MarketWatch、NYT Business | 42 件 | 最大 15 |
+| English | 米国 | Google Trends、Bluesky トレンド、Google News、CNBC、Yahoo Finance、MarketWatch、NYT Business | 42 件 | 最大 15 |
 
 日本版と米国版は、ランキングで拾えない報道を補うため、テーマごとに 1 日 1 回 Google ニュースも検索します。
 

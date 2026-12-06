@@ -528,6 +528,7 @@ spE404:['地址失效（HTTP 404），该源可能已下线或改版','URL が�
 spE403:['拒绝访问（HTTP 403）','アクセス拒否（HTTP 403）','Forbidden (HTTP 403)'],
 spETime:['请求超时','タイムアウト','Timed out'],
 spEConn:['连接失败','接続に失敗','Connection failed'],
+spE0:['返回 0 条','0 件を返しました','Returned 0 items'],
 title:['HYPEMETER · 舆情热度仪','HYPEMETER · 世論ヒートメーター','HYPEMETER · Sentiment Heat Meter'],
 themeToLight:['切换到浅色主题','ライトテーマに切替','Switch to light theme'],themeToDark:['切换到深色主题','ダークテーマに切替','Switch to dark theme'],
 brandSub:['舆情热度仪 · 见顶预警终端','世論ヒートメーター · ピーク警報','Sentiment heat meter · peak early warning'],
@@ -687,7 +688,7 @@ function statics(){document.documentElement.lang=HL[L];document.title=tr('title'
 /* ---------- 右上角：数据源状态下拉 ---------- */
 function srcErr(e){if(!e)return tr('fail');const m=String(e);
  if(/\b429\b/.test(m))return tr('spE429');if(/\b404\b/.test(m))return tr('spE404');if(/\b403\b/.test(m))return tr('spE403');
- if(/timeout|timed out/i.test(m))return tr('spETime');if(/Connection|RemoteDisconnected|Max retries/i.test(m))return tr('spEConn');
+ if(/返回 0 条|returned 0/i.test(m))return tr('spE0');if(/timeout|timed out/i.test(m))return tr('spETime');if(/Connection|RemoteDisconnected|Max retries/i.test(m))return tr('spEConn');
  return m.replace(/ for url: .*/,'').slice(0,140)}
 function srcPop(){if(!D){$('srcPop').innerHTML='';return}
  const SF=srcNames('full')||{},runs=(D.runs||[]).slice(-10),last=runs[runs.length-1],src=D.sources.filter(x=>x.id!=='manual'),okN=src.filter(x=>x.ok).length;

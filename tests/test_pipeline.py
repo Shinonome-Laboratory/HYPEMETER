@@ -219,6 +219,15 @@ class Regions(unittest.TestCase):
         self.assertIn("labubu", ids)
         self.assertTrue(any(t["auto"] and "Crumbl" in t["name"] for t in L["themes"]))
         self.assertNotIn("chiefs vs ravens", [r["name"].lower() for r in L["discovery"]["table"]])
+        src = {x["id"]: x for x in L["sources"]}
+        self.assertTrue(src["bsky"]["ok"])           # Bluesky 热门话题（JSON）按 social 计入
+        self.assertEqual(src["bsky"]["count"], 3)
+
+    def test_bsky_parser(self):
+        from xhs_index.feeds import parse_bsky_trends
+        rows = parse_bsky_trends('{"topics":[{"topic":"t","displayName":"Labubu crash","description":"d","link":"/profile/a/feed/b"},{"topic":""}]}')
+        self.assertEqual(rows, [{"title": "Labubu crash", "desc": "d", "url": "https://bsky.app/profile/a/feed/b"}])
+        self.assertEqual(parse_bsky_trends(""), [])
 
     def test_pick_quotes(self):
         from xhs_index.discover import pick_quotes

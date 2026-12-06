@@ -76,6 +76,24 @@ def _get(url, timeout=(5, 15)):
     raise last
 
 
+def parse_bsky_trends(text):
+    """Bluesky 公开接口 app.bsky.unspecced.getTrendingTopics：按热度排序的话题，每个带一句说明。"""
+    data = json.loads(text) if text else {}
+    out = []
+    for t in data.get("topics") or []:
+        title = (t.get("displayName") or t.get("topic") or "").strip()
+        if not title:
+            continue
+        link = t.get("link") or ""
+        out.append({"title": title, "desc": (t.get("description") or "").strip(),
+                    "url": ("https://bsky.app" + link) if link.startswith("/") else link})
+    return out
+
+
+# sources 里 format 字段指定的非 RSS 解析器；不写 format 即按 RSS / Atom 解析
+FORMATS = {"bsky_trends": parse_bsky_trends}
+
+
 def _fixture(cfg, name):
     fx = os.environ.get("XHS_FIXTURES")
     if not fx:
@@ -90,10 +108,11 @@ def fetch_region(cfg):
     for s in cfg["sources"]:
         t0 = time.time()
         try:
-            text = _fixture(cfg, f"{s['id']}.xml")
+            fmt = s.get("format")
+            text = _fixture(cfg, f"{s['id']}.{'json' if fmt else 'xml'}")
             if text is None:
                 text = _get(s["url"])
-            rows = parse_feed(text) if text else []
+            rows = (FORMATS[fmt](text) if fmt else parse_feed(text)) if text else []
             got, seen = [], set()
             for r in rows:
                 t = _strip_source(r["title"]) if "news.google" in s.get("url", "") else r["title"]

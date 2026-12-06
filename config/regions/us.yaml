@@ -8,10 +8,12 @@ scaling: {mention_k: 8.0, pseudo_count: 2, expert_full: 0.4, emotion_full: 0.3, 
 
 sources:
   - {id: trends, name: Google Trends, role: trend, url: "https://trends.google.com/trending/rss?geo=US"}
-  - {id: reddit, name: Reddit Popular, role: social, url: "https://www.reddit.com/r/popular/.rss"}
+  # Reddit 对云服务器限流（429），改用 Bluesky 的公开热门话题接口
+  - {id: bsky, name: Bluesky Trending, role: social, format: bsky_trends, url: "https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrendingTopics?limit=25"}
   - {id: gnews_top, name: Google News, role: news, url: "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"}
   - {id: cnbc, name: CNBC, role: finance, url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"}
-  - {id: yf_news, name: Yahoo Finance, role: finance, url: "https://finance.yahoo.com/news/rssindex"}
+  # 原 rssindex 地址已失效（404），改用按指数代码的新闻源：标普 500、道指、纳指
+  - {id: yf_news, name: Yahoo Finance, role: finance, url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC&region=US&lang=en-US"}
   - {id: marketwatch, name: MarketWatch, role: finance, url: "https://feeds.marketwatch.com/marketwatch/topstories/"}
   - {id: nyt_biz, name: NYT Business, role: finance, url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"}
 gnews_search: {enabled: true, weight: 0.2, max_items: 60}
