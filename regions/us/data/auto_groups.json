@@ -118,5 +118,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
+ },
+ "x_fa44835d": {
+  "id": "x_fa44835d",
+  "name": "Gaia",
+  "keywords": [
+   "Gaia"
+  ],
+  "aliases": [
+   "Gaia"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.GAIA",
+    "name": "Gaia, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-06"
  }
 }

@@ -859,52 +859,76 @@ date,term,disp,c,n,nsrc
 2026-12-05,york,York,1.0,2,2
 2026-12-05,york state,York State,0.5,1,1
 2026-12-05,youtube,YouTube,0.5,1,1
+2026-12-06,4029 weather,4029 weather,1.94,1,1
 2026-12-06,a.i,A.I,1.5,3,1
 2026-12-06,about,About,0.5,1,1
 2026-12-06,about affair,About Affair,0.5,1,1
+2026-12-06,action,Action,0.5,1,1
 2026-12-06,administration urges,Administration Urges,0.5,1,1
 2026-12-06,afloat,Afloat,0.5,1,1
+2026-12-06,ai card,AI Card,0.5,1,1
 2026-12-06,alice huang,Alice Huang,1.5,3,1
+2026-12-06,amanda seyfried says,Amanda Seyfried Says,0.5,1,1
 2026-12-06,ambassador mike waltz,Ambassador Mike Waltz,0.5,1,1
+2026-12-06,angelman syndrome,Angelman Syndrome,0.5,1,1
 2026-12-06,another painful lockout,Another Painful Lockout,0.5,1,1
 2026-12-06,anthropic confirm internet,Anthropic Confirm Internet,0.5,1,1
 2026-12-06,arizona,Arizona,0.5,1,1
+2026-12-06,armageddon,Armageddon,0.5,1,1
 2026-12-06,army firing squad,Army Firing Squad,0.5,1,1
-2026-12-06,athletic,Athletic,0.5,1,1
+2026-12-06,as f-16,As F-16,0.5,1,1
+2026-12-06,athletic,Athletic,1.0,2,1
+2026-12-06,atlanta screening,Atlanta Screening,0.5,1,1
 2026-12-06,attack,Attack,0.5,1,1
 2026-12-06,attacks,Attacks,0.5,1,1
+2026-12-06,austin abrams,austin abrams,1.9,1,1
 2026-12-06,ban quartz countertops,Ban Quartz Countertops,0.5,1,1
 2026-12-06,barca game,barca game,1.8,1,1
+2026-12-06,because television,Because Television,0.5,1,1
 2026-12-06,big,Big,0.5,1,1
+2026-12-06,big ten,Big Ten,0.5,1,1
+2026-12-06,biggest fears,Biggest Fears,0.5,1,1
+2026-12-06,bit,Bit,0.5,1,1
+2026-12-06,bit faster,Bit Faster,0.5,1,1
 2026-12-06,black,Black,1.0,2,2
 2026-12-06,bloomie,Bloomie,0.5,1,1
 2026-12-06,box office,Box Office,0.5,1,1
 2026-12-06,brand day,Brand Day,0.5,1,1
 2026-12-06,british,British,0.5,1,1
+2026-12-06,brooklyn bridge,Brooklyn Bridge,0.5,1,1
+2026-12-06,bruce lee,bruce lee,1.88,1,1
+2026-12-06,bucks vs jazz,bucks vs jazz,1.86,1,1
 2026-12-06,buffett,Buffett,0.5,1,1
 2026-12-06,building,Building,0.5,1,1
 2026-12-06,business,Business,0.5,1,1
 2026-12-06,but,But,0.5,1,1
 2026-12-06,buy,Buy,1.0,2,2
+2026-12-06,california,California,0.5,1,1
 2026-12-06,california not,California Not,0.5,1,1
 2026-12-06,caps,Caps,0.5,1,1
 2026-12-06,carlos prates,carlos prates,1.86,1,1
 2026-12-06,carson beck,carson beck,1.96,1,1
 2026-12-06,catching,Catching,0.5,1,1
-2026-12-06,cdc,CDC,0.5,1,1
+2026-12-06,cdc,CDC,1.0,2,1
+2026-12-06,cdc says measles,CDC Says Measles,0.5,1,1
 2026-12-06,center,Center,0.5,1,1
+2026-12-06,cfp,CFP,0.5,1,1
 2026-12-06,chairman called him,Chairman Called Him,0.5,1,1
 2026-12-06,changemakers,Changemakers,0.5,1,1
 2026-12-06,charged twice,Charged Twice,0.5,1,1
+2026-12-06,chicago med,Chicago Med,0.5,1,1
+2026-12-06,chicken,Chicken,0.5,1,1
 2026-12-06,child,Child,0.5,1,1
 2026-12-06,china,China,0.5,1,1
 2026-12-06,china huang,China Huang,0.5,1,1
-2026-12-06,chinese,Chinese,1.0,2,2
+2026-12-06,chinese,Chinese,1.5,3,2
 2026-12-06,christine lagarde lands,Christine Lagarde Lands,0.5,1,1
 2026-12-06,closed-door congressional testimony,Closed-Door Congressional Testimony,0.5,1,1
+2026-12-06,closure,Closure,0.5,1,1
 2026-12-06,co-c.e.o,Co-C.E.O,0.5,1,1
 2026-12-06,colin simmons,colin simmons,1.92,1,1
 2026-12-06,college,College,0.5,1,1
+2026-12-06,college football playoff,College Football Playoff,0.5,1,1
 2026-12-06,college football playoffs,college football playoffs,1.98,1,1
 2026-12-06,contentious hearing,Contentious Hearing,0.5,1,1
 2026-12-06,contradiction,Contradiction,0.5,1,1
@@ -921,17 +945,19 @@ date,term,disp,c,n,nsrc
 2026-12-06,despite lackluster job,Despite Lackluster Job,0.5,1,1
 2026-12-06,devon dampier,Devon Dampier,0.5,1,1
 2026-12-06,died,Died,0.5,1,1
+2026-12-06,dies,Dies,0.5,1,1
 2026-12-06,directstorage,DirectStorage,0.5,1,1
 2026-12-06,discuss shocking,Discuss Shocking,0.5,1,1
 2026-12-06,doctors,Doctors,0.5,1,1
 2026-12-06,don,Don,0.5,1,1
 2026-12-06,done jensen,Done Jensen,0.5,1,1
-2026-12-06,dream,Dream,0.5,1,1
 2026-12-06,drop,Drop,0.5,1,1
 2026-12-06,drops,Drops,0.5,1,1
 2026-12-06,duo,Duo,0.5,1,1
 2026-12-06,duracell,Duracell,0.5,1,1
 2026-12-06,during ai model,During AI Model,0.5,1,1
+2026-12-06,earth,Earth,0.5,1,1
+2026-12-06,elimination,Elimination,0.5,1,1
 2026-12-06,empire into,Empire Into,0.5,1,1
 2026-12-06,encryption,Encryption,0.5,1,1
 2026-12-06,executed,Executed,0.5,1,1
@@ -949,21 +975,26 @@ date,term,disp,c,n,nsrc
 2026-12-06,finds,Finds,0.5,1,1
 2026-12-06,five takeaways,Five Takeaways,0.5,1,1
 2026-12-06,florida's space coast,Florida's Space Coast,0.5,1,1
+2026-12-06,flu,Flu,0.5,1,1
 2026-12-06,follow texas,Follow Texas,0.5,1,1
 2026-12-06,forest,Forest,0.5,1,1
 2026-12-06,former army maj,Former Army Maj,0.5,1,1
-2026-12-06,fort hood,Fort Hood,0.5,1,1
+2026-12-06,fort hood,Fort Hood,1.0,2,2
 2026-12-06,fort hood shooter,Fort Hood Shooter,0.5,1,1
 2026-12-06,foundations,Foundations,0.5,1,1
-2026-12-06,gaia,Gaia,0.5,1,1
+2026-12-06,gaia,Gaia,1.0,2,1
 2026-12-06,gains,Gains,0.5,1,1
-2026-12-06,gambia,Gambia,0.5,1,1
+2026-12-06,gambia,Gambia,1.0,2,1
+2026-12-06,game,Game,0.5,1,1
+2026-12-06,game awards 2026,game awards 2026,1.98,1,1
 2026-12-06,gavi,gavi,1.82,1,1
 2026-12-06,gear,Gear,0.5,1,1
-2026-12-06,georgia,Georgia,0.5,1,1
+2026-12-06,geminids,Geminids,0.5,1,1
+2026-12-06,georgia,Georgia,1.0,2,1
 2026-12-06,get ski,Get Ski,0.5,1,1
+2026-12-06,gets,Gets,0.5,1,1
 2026-12-06,giving up,Giving Up,0.5,1,1
-2026-12-06,glenn close,Glenn Close,0.5,1,1
+2026-12-06,glenn close,Glenn Close,1.0,2,1
 2026-12-06,grand theft auto,Grand Theft Auto,0.5,1,1
 2026-12-06,granny,Granny,0.5,1,1
 2026-12-06,grilling,Grilling,0.5,1,1
@@ -971,41 +1002,54 @@ date,term,disp,c,n,nsrc
 2026-12-06,gunner stockton,gunner stockton,1.84,1,1
 2026-12-06,hallmark turning,Hallmark Turning,0.5,1,1
 2026-12-06,have landed,Have Landed,0.5,1,1
+2026-12-06,head,Head,0.5,1,1
+2026-12-06,head start,Head Start,0.5,1,1
 2026-12-06,heinz,Heinz,0.5,1,1
+2026-12-06,hezbollah,Hezbollah,0.5,1,1
 2026-12-06,hiring,Hiring,0.5,1,1
+2026-12-06,hispanic,Hispanic,0.5,1,1
 2026-12-06,history,History,0.5,1,1
-2026-12-06,hormuz,Hormuz,0.5,1,1
+2026-12-06,holiday parade,Holiday Parade,0.5,1,1
+2026-12-06,hoosiers,Hoosiers,0.5,1,1
+2026-12-06,hormuz,Hormuz,1.5,3,2
 2026-12-06,hostages,Hostages,0.5,1,1
+2026-12-06,hosting,Hosting,0.5,1,1
 2026-12-06,houthis hit oil,Houthis Hit Oil,0.5,1,1
 2026-12-06,huang,Huang,2.0,4,2
 2026-12-06,hunger games,Hunger Games,0.5,1,1
-2026-12-06,ice,ICE,0.5,1,1
+2026-12-06,ice,ICE,1.0,2,1
 2026-12-06,incumbent barrow,Incumbent Barrow,0.5,1,1
-2026-12-06,indiana,Indiana,0.5,1,1
+2026-12-06,indiana,Indiana,1.0,2,1
 2026-12-06,indignation,Indignation,0.5,1,1
 2026-12-06,inflation,Inflation,0.5,1,1
 2026-12-06,instagram,Instagram,0.5,1,1
 2026-12-06,insurgents kill,Insurgents Kill,0.5,1,1
+2026-12-06,intel launches arc,Intel Launches Arc,0.5,1,1
 2026-12-06,intelligence,Intelligence,0.5,1,1
 2026-12-06,interview,Interview,0.5,1,1
-2026-12-06,iran,Iran,0.5,1,1
+2026-12-06,iran,Iran,1.0,2,1
+2026-12-06,iran's revolutionary guards,Iran's Revolutionary Guards,0.5,1,1
 2026-12-06,isn,Isn,0.5,1,1
-2026-12-06,israel adesanya,Israel Adesanya,0.5,1,1
+2026-12-06,israel adesanya,Israel Adesanya,1.0,2,1
 2026-12-06,its christmas show,Its Christmas Show,0.5,1,1
 2026-12-06,its economy,Its Economy,0.5,1,1
+2026-12-06,ivf,IVF,0.5,1,1
 2026-12-06,japan,Japan,0.5,1,1
 2026-12-06,jensen huang,Jensen Huang,7.5,15,4
 2026-12-06,jensen huang grilled,Jensen Huang Grilled,0.5,1,1
+2026-12-06,jensen huang's,Jensen Huang's,0.5,1,1
 2026-12-06,job market treads,Job Market Treads,0.5,1,1
 2026-12-06,job running,Job Running,0.5,1,1
 2026-12-06,john bolton,John Bolton,1.0,2,2
 2026-12-06,john malkovich reunite,John Malkovich Reunite,0.5,1,1
-2026-12-06,john wayne,John Wayne,0.5,1,1
+2026-12-06,john wayne,John Wayne,1.0,2,1
+2026-12-06,jupiter,Jupiter,0.5,1,1
 2026-12-06,jupiters,Jupiters,0.5,1,1
 2026-12-06,kennedy have overruled,Kennedy Have Overruled,0.5,1,1
 2026-12-06,laud strong economy,Laud Strong Economy,0.5,1,1
 2026-12-06,lawsuits,Lawsuits,0.5,1,1
 2026-12-06,learned,Learned,0.5,1,1
+2026-12-06,loki,loki,1.8,1,1
 2026-12-06,love being vile,Love Being Vile,0.5,1,1
 2026-12-06,luigi mangione,Luigi Mangione,0.5,1,1
 2026-12-06,m.l.b,M.L.B,0.5,1,1
@@ -1013,9 +1057,13 @@ date,term,disp,c,n,nsrc
 2026-12-06,made music,Made Music,0.5,1,1
 2026-12-06,make last,Make Last,0.5,1,1
 2026-12-06,maker,Maker,0.5,1,1
-2026-12-06,man,Man,0.5,1,1
+2026-12-06,man,Man,1.0,2,1
 2026-12-06,man married,Man Married,0.5,1,1
+2026-12-06,manning family children's,Manning Family Children's,0.5,1,1
+2026-12-06,margot robbie,margot robbie,1.82,1,1
 2026-12-06,marketwatch,MarketWatch,0.5,1,1
+2026-12-06,marlyne barrett,Marlyne Barrett,0.5,1,1
+2026-12-06,mass shooter brings,Mass Shooter Brings,0.5,1,1
 2026-12-06,media turns,Media Turns,0.5,1,1
 2026-12-06,meeks,Meeks,0.5,1,1
 2026-12-06,meets lower hiring,Meets Lower Hiring,0.5,1,1
@@ -1023,6 +1071,7 @@ date,term,disp,c,n,nsrc
 2026-12-06,meta ordered,Meta Ordered,0.5,1,1
 2026-12-06,michael waltz,Michael Waltz,0.5,1,1
 2026-12-06,microsoft,Microsoft,0.5,1,1
+2026-12-06,military execution,Military Execution,0.5,1,1
 2026-12-06,milky way,Milky Way,0.5,1,1
 2026-12-06,mining project,Mining Project,0.5,1,1
 2026-12-06,mix-up,Mix-Up,0.5,1,1
@@ -1035,33 +1084,46 @@ date,term,disp,c,n,nsrc
 2026-12-06,mountain,Mountain,0.5,1,1
 2026-12-06,nastiest,Nastiest,0.5,1,1
 2026-12-06,need name,Need Name,0.5,1,1
+2026-12-06,netanyahu,netanyahu,1.84,1,1
 2026-12-06,nidal hasan,Nidal Hasan,0.5,1,1
 2026-12-06,nominate,Nominate,0.5,1,1
+2026-12-06,north texas,North Texas,0.5,1,1
 2026-12-06,now,Now,1.0,2,2
+2026-12-06,nro,NRO,0.5,1,1
 2026-12-06,nyc,NYC,0.5,1,1
 2026-12-06,odds,Odds,0.5,1,1
 2026-12-06,ohio state-alabama,Ohio State-Alabama,0.5,1,1
 2026-12-06,older,Older,0.5,1,1
+2026-12-06,olympics,Olympics,0.5,1,1
+2026-12-06,one,One,0.5,1,1
 2026-12-06,one boxed set,One Boxed Set,0.5,1,1
 2026-12-06,one couple,One Couple,0.5,1,1
 2026-12-06,operates,Operates,0.5,1,1
+2026-12-06,opposition,Opposition,0.5,1,1
 2026-12-06,oprah winfrey,Oprah Winfrey,0.5,1,1
 2026-12-06,other stocks offer,Other Stocks Offer,0.5,1,1
 2026-12-06,pakistan,Pakistan,1.0,2,2
 2026-12-06,paris fc,paris fc,1.9,1,1
+2026-12-06,path,Path,0.5,1,1
 2026-12-06,pitt basketball,pitt basketball,1.88,1,1
 2026-12-06,plans shut out,Plans Shut Out,0.5,1,1
 2026-12-06,player,Player,0.5,1,1
 2026-12-06,polarized politics,Polarized Politics,0.5,1,1
+2026-12-06,polls,Polls,0.5,1,1
 2026-12-06,population,Population,0.5,1,1
 2026-12-06,possible shortage,Possible Shortage,0.5,1,1
+2026-12-06,pre-orders,Pre-orders,0.5,1,1
 2026-12-06,president,President,0.5,1,1
+2026-12-06,president barrow,President Barrow,0.5,1,1
 2026-12-06,prince harry king charles secret meeting,prince harry king charles secret meeting,1.94,1,1
 2026-12-06,prison,Prison,0.5,1,1
+2026-12-06,pro b65 super,Pro B65 Super,0.5,1,1
 2026-12-06,product safety,Product Safety,0.5,1,1
+2026-12-06,projecting,Projecting,0.5,1,1
 2026-12-06,protect users,Protect Users,0.5,1,1
 2026-12-06,public interrogation,Public Interrogation,0.5,1,1
 2026-12-06,qatar,Qatar,0.5,1,1
+2026-12-06,quite,Quite,0.5,1,1
 2026-12-06,raising questions about,Raising Questions About,0.5,1,1
 2026-12-06,record low,Record Low,0.5,1,1
 2026-12-06,reduced immigration,Reduced Immigration,0.5,1,1
@@ -1073,18 +1135,21 @@ date,term,disp,c,n,nsrc
 2026-12-06,rift,Rift,0.5,1,1
 2026-12-06,rock history,Rock History,0.5,1,1
 2026-12-06,roger waters,Roger Waters,0.5,1,1
-2026-12-06,roman kopylov,Roman Kopylov,0.5,1,1
+2026-12-06,roman kopylov,Roman Kopylov,1.0,2,1
+2026-12-06,roscoe,Roscoe,0.5,1,1
 2026-12-06,round,Round,0.5,1,1
-2026-12-06,russia,Russia,0.5,1,1
+2026-12-06,russia,Russia,1.0,2,1
 2026-12-06,said fed,Said Fed,0.5,1,1
 2026-12-06,salesforce,Salesforce,0.5,1,1
-2026-12-06,san antonio,San Antonio,0.5,1,1
+2026-12-06,san antonio,San Antonio,1.0,2,1
 2026-12-06,san bernardino national,San Bernardino National,0.5,1,1
 2026-12-06,saudi arabia,Saudi Arabia,0.5,1,1
 2026-12-06,saudi arabia battles,Saudi Arabia Battles,0.5,1,1
 2026-12-06,scams,Scams,1.0,2,1
 2026-12-06,scientists,Scientists,0.5,1,1
 2026-12-06,sec,SEC,0.5,1,1
+2026-12-06,sec championship,SEC Championship,0.5,1,1
+2026-12-06,see,See,0.5,1,1
 2026-12-06,seneca county,Seneca County,0.5,1,1
 2026-12-06,set stories,Set Stories,0.5,1,1
 2026-12-06,shrink,Shrink,0.5,1,1
@@ -1092,39 +1157,54 @@ date,term,disp,c,n,nsrc
 2026-12-06,silicon valley,Silicon Valley,1.0,2,1
 2026-12-06,skydance has,Skydance Has,0.5,1,1
 2026-12-06,sleepy weekend,Sleepy Weekend,0.5,1,1
+2026-12-06,snl,SNL,0.5,1,1
 2026-12-06,social security,Social Security,0.5,1,1
 2026-12-06,sold out everywhere,Sold Out Everywhere,0.5,1,1
 2026-12-06,some call him,Some Call Him,0.5,1,1
 2026-12-06,some private medicare,Some Private Medicare,0.5,1,1
+2026-12-06,southern california,Southern California,0.5,1,1
 2026-12-06,space,Space,0.5,1,1
+2026-12-06,spacex,SpaceX,0.5,1,1
 2026-12-06,spacex falcon,SpaceX Falcon,0.5,1,1
 2026-12-06,spider-man,Spider-Man,0.5,1,1
 2026-12-06,squares,Squares,0.5,1,1
+2026-12-06,stacey abrams urges,Stacey Abrams Urges,0.5,1,1
 2026-12-06,stage musical,Stage Musical,0.5,1,1
+2026-12-06,starred,Starred,0.5,1,1
 2026-12-06,state department's,State Department's,0.5,1,1
 2026-12-06,staunch ally,Staunch Ally,0.5,1,1
 2026-12-06,stock market today,Stock Market Today,0.5,1,1
 2026-12-06,stocks,Stocks,0.5,1,1
 2026-12-06,stocks drop,Stocks Drop,0.5,1,1
+2026-12-06,strait,Strait,0.5,1,1
 2026-12-06,street,Street,0.5,1,1
 2026-12-06,sympathy,Sympathy,0.5,1,1
+2026-12-06,take years,Take Years,0.5,1,1
 2026-12-06,takeaways,Takeaways,0.5,1,1
 2026-12-06,tech sector worries,Tech Sector Worries,0.5,1,1
 2026-12-06,terminator,Terminator,0.5,1,1
 2026-12-06,testimony,Testimony,0.5,1,1
 2026-12-06,testing,Testing,0.5,1,1
+2026-12-06,texas,Texas,0.5,1,1
 2026-12-06,texas democrat,Texas Democrat,0.5,1,1
 2026-12-06,texas tech,Texas Tech,0.5,1,1
 2026-12-06,time,Time,0.5,1,1
 2026-12-06,time wall,Time Wall,0.5,1,1
 2026-12-06,timeline,Timeline,0.5,1,1
+2026-12-06,times,Times,0.5,1,1
 2026-12-06,tired,Tired,0.5,1,1
 2026-12-06,to pay off,To Pay Off,0.5,1,1
 2026-12-06,tokenized,Tokenized,0.5,1,1
+2026-12-06,tornado,Tornado,0.5,1,1
 2026-12-06,treasury,Treasury,0.5,1,1
+2026-12-06,turned down,Turned Down,0.5,1,1
 2026-12-06,u.n,U.N,0.5,1,1
-2026-12-06,u.s,U.S,1.0,2,1
+2026-12-06,u.s,U.S,2.0,4,2
+2026-12-06,ucla,UCLA,0.5,1,1
 2026-12-06,ufc fight night,UFC Fight Night,0.5,1,1
+2026-12-06,ufc saudi arabia,UFC Saudi Arabia,0.5,1,1
+2026-12-06,uk mi6,UK MI6,0.5,1,1
+2026-12-06,ultra,ultra,1.96,1,1
 2026-12-06,uncrustables announced,Uncrustables Announced,0.5,1,1
 2026-12-06,unleash,Unleash,0.5,1,1
 2026-12-06,unusual orders help,Unusual Orders Help,0.5,1,1
@@ -1133,12 +1213,16 @@ date,term,disp,c,n,nsrc
 2026-12-06,vi has made,VI Has Made,0.5,1,1
 2026-12-06,violent night,Violent Night,0.5,1,1
 2026-12-06,visualization,Visualization,0.5,1,1
+2026-12-06,waffles,Waffles,0.5,1,1
 2026-12-06,wall st,Wall St,0.5,1,1
+2026-12-06,wall street,Wall Street,0.5,1,1
 2026-12-06,warren,Warren,0.5,1,1
 2026-12-06,warren buffett,Warren Buffett,1.0,2,2
 2026-12-06,warren buffett didn,Warren Buffett Didn,0.5,1,1
 2026-12-06,washington,Washington,1.0,2,2
 2026-12-06,water,Water,0.5,1,1
-2026-12-06,white,White,1.0,2,2
+2026-12-06,white,White,1.5,3,2
 2026-12-06,woman,Woman,0.5,1,1
+2026-12-06,wordle,Wordle,0.5,1,1
 2026-12-06,yellowstone,Yellowstone,0.5,1,1
+2026-12-06,yorkers,Yorkers,0.5,1,1
