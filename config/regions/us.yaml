@@ -14,7 +14,8 @@ sources:
   - {id: cnbc, name: CNBC, role: finance, url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"}
   # 原 rssindex 地址已失效（404），改用按指数代码的新闻源：标普 500、道指、纳指
   - {id: yf_news, name: Yahoo Finance, role: finance, url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC&region=US&lang=en-US"}
-  - {id: marketwatch, name: MarketWatch, role: finance, url: "https://feeds.marketwatch.com/marketwatch/topstories/"}
+  # 旧地址 feeds.marketwatch.com 跳转到道琼斯新域名，且开始对云服务器返回 400，直接用新地址
+  - {id: marketwatch, name: MarketWatch, role: finance, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"}
   - {id: nyt_biz, name: NYT Business, role: finance, url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"}
 gnews_search: {enabled: true, weight: 0.2, max_items: 60}
 
