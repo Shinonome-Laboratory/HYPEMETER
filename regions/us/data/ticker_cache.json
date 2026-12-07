@@ -448,5 +448,49 @@
  "fed remains focused": {
   "t": 1796591705.1359684,
   "tickers": []
+ },
+ "bird": {
+  "t": 1796629844.4057853,
+  "tickers": [
+   {
+    "secid": "yf.BIRD",
+    "name": "Smartbird, Inc.",
+    "market": "美股"
+   }
+  ]
+ },
+ "week": {
+  "t": 1796629844.9616888,
+  "tickers": [
+   {
+    "secid": "yf.WEEK",
+    "name": "Roundhill Weekly T-Bill ETF",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "canadian": {
+  "t": 1796629845.4680865,
+  "tickers": []
+ },
+ "return": {
+  "t": 1796629845.9665573,
+  "tickers": []
+ },
+ "moscow": {
+  "t": 1796629846.4595156,
+  "tickers": []
+ },
+ "college football playoff": {
+  "t": 1796629846.9548736,
+  "tickers": []
+ },
+ "nidal hasan": {
+  "t": 1796629847.4587436,
+  "tickers": []
+ },
+ "here's": {
+  "t": 1796629847.9575675,
+  "tickers": []
  }
 }

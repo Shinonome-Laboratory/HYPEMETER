@@ -162,5 +162,35 @@
  "JAPAN": {
   "t": 1796591657.4108086,
   "tickers": []
+ },
+ "Windows": {
+  "t": 1796629822.105915,
+  "tickers": []
+ },
+ "Linux": {
+  "t": 1796629822.575448,
+  "tickers": []
+ },
+ "Active": {
+  "t": 1796629823.0526972,
+  "tickers": []
+ },
+ "Directory": {
+  "t": 1796629823.5229218,
+  "tickers": []
+ },
+ "Tech": {
+  "t": 1796629824.0052958,
+  "tickers": [
+   {
+    "secid": "yf.TECH",
+    "name": "Bio-Techne Corp",
+    "market": "美股"
+   }
+  ]
+ },
+ "Code": {
+  "t": 1796629824.4835696,
+  "tickers": []
  }
 }

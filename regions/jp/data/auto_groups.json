@@ -138,5 +138,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
+ },
+ "x_575e0dc3": {
+  "id": "x_575e0dc3",
+  "name": "Tech",
+  "keywords": [
+   "Tech"
+  ],
+  "aliases": [
+   "Tech"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.TECH",
+    "name": "Bio-Techne Corp",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-07"
  }
 }

@@ -408,5 +408,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-07"
+ },
+ "x_73448a19": {
+  "id": "x_73448a19",
+  "name": "MSCI",
+  "keywords": [
+   "MSCI"
+  ],
+  "aliases": [
+   "MSCI"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MSCI",
+    "name": "MSCI Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-07"
  }
 }
