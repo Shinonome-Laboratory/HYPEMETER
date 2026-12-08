@@ -483,6 +483,7 @@ date,term,disp,c,n,nsrc
 2026-12-08,argus,Argus,0.5,1,1
 2026-12-08,arista,Arista,0.5,1,1
 2026-12-08,array,Array,0.5,1,1
+2026-12-08,asic,ASIC,0.5,1,1
 2026-12-08,asx,ASX,0.5,1,1
 2026-12-08,bcd,BCD,0.5,1,1
 2026-12-08,bechtolsheim,Bechtolsheim,0.5,1,1
@@ -503,6 +504,7 @@ date,term,disp,c,n,nsrc
 2026-12-08,claude,Claude,0.5,1,1
 2026-12-08,clearing,CLEARING,0.5,1,1
 2026-12-08,cme,CME,0.5,1,1
+2026-12-08,coinbase,Coinbase,0.5,1,1
 2026-12-08,comex,COMEX,0.5,1,1
 2026-12-08,cos,cos,0.5,1,1
 2026-12-08,cowen,Cowen,0.5,1,1
@@ -512,6 +514,7 @@ date,term,disp,c,n,nsrc
 2026-12-08,d7b755,D7B755,0.5,1,1
 2026-12-08,david,David,0.5,1,1
 2026-12-08,dax30,DAX30,0.5,1,1
+2026-12-08,dram,DRAM,1.5,3,1
 2026-12-08,ebury,Ebury,0.5,1,1
 2026-12-08,eda,EDA,0.5,1,1
 2026-12-08,edgx,EDGX,0.5,1,1
@@ -526,6 +529,7 @@ date,term,disp,c,n,nsrc
 2026-12-08,gcp,GCP,0.5,1,1
 2026-12-08,gdp,GDP,0.5,1,1
 2026-12-08,gds,GDS,0.5,1,1
+2026-12-08,global,Global,0.5,1,1
 2026-12-08,goeckeler,Goeckeler,0.5,1,1
 2026-12-08,gpu,GPU,4.0,8,1
 2026-12-08,grok,Grok,1.0,2,1
@@ -560,6 +564,7 @@ date,term,disp,c,n,nsrc
 2026-12-08,marc,Marc,1.0,2,1
 2026-12-08,mcn,MCN,1.0,2,2
 2026-12-08,mflashkv,MFlashKV,0.5,1,1
+2026-12-08,muse,Muse,0.5,1,1
 2026-12-08,mysql,MySQL,0.5,1,1
 2026-12-08,nab,NAB,0.5,1,1
 2026-12-08,nakilat,Nakilat,0.5,1,1
@@ -586,14 +591,16 @@ date,term,disp,c,n,nsrc
 2026-12-08,rohm,ROHM,0.5,1,1
 2026-12-08,rokid,Rokid,0.5,1,1
 2026-12-08,rrp,RRP,0.5,1,1
+2026-12-08,rsa,RSA,0.5,1,1
 2026-12-08,ryan,Ryan,0.5,1,1
 2026-12-08,s12,S12,0.5,1,1
 2026-12-08,saf,SAF,0.5,1,1
 2026-12-08,securities,SECURITIES,0.5,1,1
+2026-12-08,seedance,Seedance,0.5,1,1
 2026-12-08,skyproduction,SkyProduction,0.5,1,1
 2026-12-08,slal,Slal,0.5,1,1
 2026-12-08,sox,SOX,0.5,1,1
-2026-12-08,spacex,SpaceX,2.5,5,1
+2026-12-08,spacex,SpaceX,3.0,6,1
 2026-12-08,spacexsi,SpaceXSI,0.5,1,1
 2026-12-08,speed,Speed,0.5,1,1
 2026-12-08,spirit,Spirit,0.5,1,1

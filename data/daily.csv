@@ -221,9 +221,9 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-08,netease,13.4,21.6,25.0,0.0,9.5,0.0,1.46,1,bilibili
 2026-12-08,oil,32.0,13.9,25.0,100.0,14.3,0.0,0.9,6,eastmoney
 2026-12-08,outdoor,13.1,27.1,25.0,0.0,0.0,0.0,1.9,1,bilibili
-2026-12-08,pdd,0.0,0.0,0.0,0.0,0.0,0.0,0,0,
+2026-12-08,pdd,22.4,2.5,25.0,83.3,0.0,0.0,0.15,1,eastmoney
 2026-12-08,pet,0.0,0.0,0.0,0.0,0.0,0.0,0,0,
-2026-12-08,property,56.1,70.3,75.0,100.0,0.0,0.0,7.28,8,baidu|eastmoney|toutiao
+2026-12-08,property,56.3,71.0,75.0,100.0,0.0,0.0,7.42,8,baidu|eastmoney|toutiao
 2026-12-08,robot,65.5,83.6,100.0,100.0,1.9,0.0,10.85,28,baidu|bilibili|eastmoney|toutiao
 2026-12-08,show,0.0,0.0,0.0,0.0,0.0,0.0,0,0,
 2026-12-08,silver,35.1,11.8,25.0,100.0,32.7,0.0,0.75,5,eastmoney
@@ -242,5 +242,5 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-08,x_e1b0dd23,27.2,7.2,25.0,100.0,0.0,0.0,0.45,3,eastmoney
 2026-12-08,x_e9a23cbc,26.5,4.9,25.0,100.0,0.0,0.0,0.3,2,eastmoney
 2026-12-08,x_ffabb877,0.0,0.0,0.0,0.0,0.0,0.0,0,0,
-2026-12-08,xiaomi,36.2,4.9,25.0,100.0,7.1,83.3,0.3,2,eastmoney
+2026-12-08,xiaomi,44.3,21.6,50.0,100.0,5.7,66.7,1.46,3,baidu|eastmoney
 2026-12-08,yuan,43.1,35.9,50.0,100.0,11.4,0.0,2.67,8,bilibili|eastmoney
