@@ -428,5 +428,90 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-07"
+ },
+ "x_e9a23cbc": {
+  "id": "x_e9a23cbc",
+  "name": "Meta",
+  "keywords": [
+   "Meta"
+  ],
+  "aliases": [
+   "Meta"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.META",
+    "name": "Meta Platforms, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-08"
+ },
+ "x_fb591462": {
+  "id": "x_fb591462",
+  "name": "DRAM",
+  "keywords": [
+   "DRAM"
+  ],
+  "aliases": [
+   "DRAM"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.DRAM",
+    "name": "Roundhill Memory ETF",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-08"
+ },
+ "x_98a99cb9": {
+  "id": "x_98a99cb9",
+  "name": "Muse",
+  "keywords": [
+   "Muse"
+  ],
+  "aliases": [
+   "Muse"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MUSE",
+    "name": "TCW Multisector Credit Income E",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-08"
+ },
+ "x_ccb60ce4": {
+  "id": "x_ccb60ce4",
+  "name": "ASML",
+  "keywords": [
+   "ASML"
+  ],
+  "aliases": [
+   "ASML"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.ASML",
+    "name": "ASML Holding N.V. - New York Re",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ASML.AS",
+    "name": "ASML HOLDING",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-08"
  }
 }

@@ -472,5 +472,62 @@
  "nifty": {
   "t": 1796629779.0070944,
   "tickers": []
+ },
+ "meta": {
+  "t": 1796698472.0070372,
+  "tickers": [
+   {
+    "secid": "yf.META",
+    "name": "Meta Platforms, Inc.",
+    "market": "美股"
+   }
+  ]
+ },
+ "dram": {
+  "t": 1796698472.5141053,
+  "tickers": [
+   {
+    "secid": "yf.DRAM",
+    "name": "Roundhill Memory ETF",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "muse": {
+  "t": 1796698473.0038266,
+  "tickers": [
+   {
+    "secid": "yf.MUSE",
+    "name": "TCW Multisector Credit Income E",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "aigc": {
+  "t": 1796698473.5103579,
+  "tickers": []
+ },
+ "spirit": {
+  "t": 1796698473.9999433,
+  "tickers": []
+ },
+ "reaction": {
+  "t": 1796698474.498355,
+  "tickers": []
+ },
+ "asml": {
+  "t": 1796698474.9930058,
+  "tickers": [
+   {
+    "secid": "yf.ASML",
+    "name": "ASML Holding N.V. - New York Re",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ASML.AS",
+    "name": "ASML HOLDING",
+    "market": "美股"
+   }
+  ]
  }
 }

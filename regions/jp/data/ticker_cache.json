@@ -192,5 +192,32 @@
  "Code": {
   "t": 1796629824.4835696,
   "tickers": []
+ },
+ "Watch": {
+  "t": 1796698516.2430005,
+  "tickers": []
+ },
+ "Perplexity": {
+  "t": 1796698516.7337675,
+  "tickers": []
+ },
+ "Sansan": {
+  "t": 1796698517.2279778,
+  "tickers": [
+   {
+    "secid": "yf.4443.T",
+    "name": "SANSAN INC",
+    "market": "日股"
+   },
+   {
+    "secid": "yf.SNSNF",
+    "name": "SANSAN INC.",
+    "market": "美股"
+   }
+  ]
+ },
+ "Google": {
+  "t": 1796698517.784347,
+  "tickers": []
  }
 }

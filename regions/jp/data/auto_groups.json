@@ -158,5 +158,30 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-07"
+ },
+ "x_2b94b91e": {
+  "id": "x_2b94b91e",
+  "name": "Sansan",
+  "keywords": [
+   "Sansan"
+  ],
+  "aliases": [
+   "Sansan"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.4443.T",
+    "name": "SANSAN INC",
+    "market": "日股"
+   },
+   {
+    "secid": "yf.SNSNF",
+    "name": "SANSAN INC.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-08"
  }
 }
