@@ -184,5 +184,65 @@
  "Google": {
   "t": 1796698517.784347,
   "tickers": []
+ },
+ "KADOKAWA": {
+  "t": 1796753471.5645084,
+  "tickers": [
+   {
+    "secid": "yf.9468.T",
+    "name": "KADOKAWA CORPORATION",
+    "market": "日股"
+   },
+   {
+    "secid": "yf.KDOKY",
+    "name": "KADOKAWA CORP.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.KDKWF",
+    "name": "KADOKAWA CORP.",
+    "market": "美股"
+   }
+  ]
+ },
+ "RIKU": {
+  "t": 1796753472.03131,
+  "tickers": []
+ },
+ "CLANNAD": {
+  "t": 1796753472.522042,
+  "tickers": []
+ },
+ "Netflix": {
+  "t": 1796753474.1218872,
+  "tickers": [
+   {
+    "secid": "yf.NFLX",
+    "name": "Netflix, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NFC.DE",
+    "name": "Netflix Inc.                  R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NFLX.TO",
+    "name": "NETFLIX CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "Honda": {
+  "t": 1796753474.94626,
+  "tickers": []
+ },
+ "eVTOL": {
+  "t": 1796753475.4111629,
+  "tickers": []
+ },
+ "Fantasy": {
+  "t": 1796753477.3514092,
+  "tickers": []
  }
 }

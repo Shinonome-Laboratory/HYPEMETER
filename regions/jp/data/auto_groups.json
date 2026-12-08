@@ -73,5 +73,65 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-08"
+ },
+ "x_66a5d5c7": {
+  "id": "x_66a5d5c7",
+  "name": "KADOKAWA",
+  "keywords": [
+   "KADOKAWA"
+  ],
+  "aliases": [
+   "KADOKAWA"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.9468.T",
+    "name": "KADOKAWA CORPORATION",
+    "market": "日股"
+   },
+   {
+    "secid": "yf.KDOKY",
+    "name": "KADOKAWA CORP.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.KDKWF",
+    "name": "KADOKAWA CORP.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-09"
+ },
+ "x_170b1d36": {
+  "id": "x_170b1d36",
+  "name": "Netflix",
+  "keywords": [
+   "Netflix"
+  ],
+  "aliases": [
+   "Netflix"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.NFLX",
+    "name": "Netflix, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NFC.DE",
+    "name": "Netflix Inc.                  R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NFLX.TO",
+    "name": "NETFLIX CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-09"
  }
 }

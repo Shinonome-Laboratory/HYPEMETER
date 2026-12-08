@@ -283,5 +283,65 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-08"
+ },
+ "x_cafc7170": {
+  "id": "x_cafc7170",
+  "name": "Alphabet",
+  "keywords": [
+   "Alphabet"
+  ],
+  "aliases": [
+   "Alphabet"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.GOOG",
+    "name": "Alphabet Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.GOOGL",
+    "name": "Alphabet Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.GOOGN",
+    "name": "Alphabet Inc. - Depositary Shar",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-09"
+ },
+ "x_f89affb3": {
+  "id": "x_f89affb3",
+  "name": "Intuit",
+  "keywords": [
+   "Intuit"
+  ],
+  "aliases": [
+   "Intuit"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.INTU",
+    "name": "Intuit Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ITU0.F",
+    "name": "Intuit Inc.                   R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.INTU.TO",
+    "name": "INTUIT CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-09"
  }
 }

@@ -476,5 +476,97 @@
  "claude": {
   "t": 1796736400.4327905,
   "tickers": []
+ },
+ "stifel": {
+  "t": 1796753188.587127,
+  "tickers": []
+ },
+ "evtol": {
+  "t": 1796753191.5640144,
+  "tickers": []
+ },
+ "adas": {
+  "t": 1796753194.2366152,
+  "tickers": []
+ },
+ "alphabet": {
+  "t": 1796753195.0424063,
+  "tickers": [
+   {
+    "secid": "yf.GOOG",
+    "name": "Alphabet Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.GOOGL",
+    "name": "Alphabet Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.GOOGN",
+    "name": "Alphabet Inc. - Depositary Shar",
+    "market": "美股"
+   }
+  ]
+ },
+ "argus": {
+  "t": 1796753195.8703914,
+  "tickers": []
+ },
+ "boundless": {
+  "t": 1796753196.7052414,
+  "tickers": []
+ },
+ "cowen": {
+  "t": 1796753197.5140574,
+  "tickers": []
+ },
+ "iata": {
+  "t": 1796753198.3317747,
+  "tickers": []
+ },
+ "igbt": {
+  "t": 1796753198.801593,
+  "tickers": []
+ },
+ "intuit": {
+  "t": 1796753199.6090448,
+  "tickers": [
+   {
+    "secid": "yf.INTU",
+    "name": "Intuit Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ITU0.F",
+    "name": "Intuit Inc.                   R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.INTU.TO",
+    "name": "INTUIT CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   }
+  ]
+ },
+ "kalshi": {
+  "t": 1796753200.4283092,
+  "tickers": []
+ },
+ "lane": {
+  "t": 1796753201.2500758,
+  "tickers": []
+ },
+ "mysql": {
+  "t": 1796753201.7488542,
+  "tickers": []
+ },
+ "nakilat": {
+  "t": 1796753202.5465162,
+  "tickers": []
+ },
+ "nfib": {
+  "t": 1796753203.0496588,
+  "tickers": []
  }
 }

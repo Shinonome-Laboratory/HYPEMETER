@@ -78,5 +78,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
+ },
+ "x_5f532a3f": {
+  "id": "x_5f532a3f",
+  "name": "Microsoft",
+  "keywords": [
+   "Microsoft"
+  ],
+  "aliases": [
+   "Microsoft"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MSFT",
+    "name": "Microsoft Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MSFT.TO",
+    "name": "MICROSOFT CDR (CAD HEDGED)",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MSF.DE",
+    "name": "MICROSOFT CORP.               R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-09"
  }
 }
