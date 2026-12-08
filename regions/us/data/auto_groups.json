@@ -198,5 +198,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-07"
+ },
+ "x_6e9d2536": {
+  "id": "x_6e9d2536",
+  "name": "Drop",
+  "keywords": [
+   "Drop"
+  ],
+  "aliases": [
+   "Drop"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.DROP",
+    "name": "Fuse Science, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-08"
  }
 }
