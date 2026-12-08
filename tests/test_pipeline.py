@@ -245,6 +245,18 @@ class Regions(unittest.TestCase):
         crumbl = [{"symbol": "CRMB", "shortname": "Crumbl Cookies Inc", "quoteType": "EQUITY"}]
         self.assertEqual(pick_quotes("Crumbl Cookies", crumbl, "US")[0]["secid"], "yf.CRMB")
         self.assertEqual(pick_quotes("Labubu", [{"symbol": "9992.HK", "shortname": "POP MART", "quoteType": "EQUITY"}], "JP"), [])
+        week = [{"symbol": "WEEK", "shortname": "Roundhill Weekly T-Bill ETF", "quoteType": "ETF"}]
+        self.assertEqual(pick_quotes("Week", week, "US"), [])               # 代码巧合不算
+        meta = [{"symbol": "META", "shortname": "Meta Platforms, Inc.", "quoteType": "EQUITY"}]
+        self.assertEqual(pick_quotes("Meta", meta, "US")[0]["secid"], "yf.META")  # 代码相同且公司名以它开头
+
+    def test_common_word(self):
+        from xhs_index.discover import common_word
+        texts = ["Dream big", "a dream come true", "living the dream", "Nintendo Switch sales", "Bullish run", "analysts turn bullish"]
+        self.assertTrue(common_word("Dream", texts))
+        self.assertTrue(common_word("riot", texts))           # 全小写不是专有名词
+        self.assertFalse(common_word("Nintendo", texts))
+        self.assertFalse(common_word("IMAX", texts))
 
     def test_extract(self):
         from xhs_index.discover import extract_terms

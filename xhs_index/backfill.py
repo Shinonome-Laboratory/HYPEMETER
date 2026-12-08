@@ -151,6 +151,9 @@ def run(cfg, groups, rroot, today: date, budget_s=None):
     state = load_state(rroot)
     byid = {g["id"]: g for g in groups}
     reset = set()
+    for gid in [k for k in state["groups"] if k not in byid]:  # 已删除的词库：进度和条目一并清掉
+        state["groups"].pop(gid)
+        reset.add(gid)
     for g in groups:  # 查询词变了：作废重查
         st = state["groups"].setdefault(g["id"], {"hash": qhash(g), "weeks": {}, "days": {}})
         if st.get("hash") != qhash(g):

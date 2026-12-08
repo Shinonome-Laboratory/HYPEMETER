@@ -59,6 +59,13 @@ def main(argv=None):
     today = now.date()
     status, scores, active = [], {}, []
     ranked, cache = None, None
+    # 按现行规则复查自动词库（删掉代码巧合、普通词），连同它们的历史
+    texts = discover.recent_texts(rroot, today) + discover.english_reference(root)
+    removed = discover.validate_auto(cfg, rroot, texts)
+    if removed:
+        daily0 = store.load_daily(rroot)
+        store.write_daily(rroot, {k: v for k, v in daily0.items() if k not in removed})
+        log.info("removed auto groups: %s", ", ".join(removed))
 
     if args.rebuild:
         groups = cfg["groups"] + discover.auto_groups(rroot)
@@ -90,7 +97,7 @@ def main(argv=None):
             rows = discover.store_terms(rroot, today, acc)
             ranked = discover.rank_terms(rows, today)
             before = {g["id"] for g in discover.auto_groups(rroot)}
-            auto, cache = discover.map_new_terms(cfg, rroot, ranked, today, len({r["date"] for r in rows}))
+            auto, cache = discover.map_new_terms(cfg, rroot, ranked, today, len({r["date"] for r in rows}), texts)
             groups = cfg["groups"] + auto
             new = [g for g in auto if g["id"] not in before]
             if new:  # 新词库：用保留的原始样本补算前 7 天，立刻有历史可比

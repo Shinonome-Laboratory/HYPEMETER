@@ -24,7 +24,7 @@ PALETTE = ["#ff4d6d", "#ffb020", "#a06bff", "#5b7cff", "#25d0b0", "#f4a261", "#6
 SKIP_SRC = {"gnews", "manual"}
 # 媒体名、网站常用词：出现在标题里但不是话题本身
 MEDIA = ["NHK", "CNBC", "Reuters", "Bloomberg", "Yahoo", "Google", "BBC", "CNN", "AFP", "NYT", "WSJ", "Fox News", "MarketWatch",
-         "Nikkei", "BLOG", "Tips", "Code", "Developer", "News", "More", "Update", "Podcast", "Newsletter", "Opinion",
+         "Nikkei", "BLOG", "Tips", "Code", "Developer", "News", "NEWS", "More", "Update", "Podcast", "Newsletter", "Opinion",
          "Washington", "California", "Texas", "Florida", "New York", "Chinese", "Japanese", "Korean", "European"]
 
 
@@ -148,7 +148,8 @@ def name_core(name: str) -> str:
 
 
 def pick_quotes(term, quotes, region):
-    """只接受“公司名去掉 Inc / Holdings 等后缀后与该词完全一致”或代码一致的标的，避免同名误配。"""
+    """只接受“公司名去掉 Inc / Holdings 等后缀后与该词完全一致”的标的。
+    不再接受“代码与该词相同”：WEEK、TECH、DROP 这类代码会把普通英文词误配成标的。"""
     tc = name_core(term)
     local = (lambda s: s.endswith(".T")) if region == "JP" else (lambda s: "." not in s) if region == "US" else \
         (lambda s: s.endswith((".SS", ".SZ", ".HK")))
@@ -158,14 +159,95 @@ def pick_quotes(term, quotes, region):
         if qt not in ("EQUITY", "ETF", "CRYPTOCURRENCY") or "=" in sym:
             continue
         names = {name_core(q.get("shortname") or ""), name_core(q.get("longname") or "")} - {""}
-        if tc and (tc in names or sym.upper() == term.upper()):
+        # 名称完全一致；或代码与该词相同且公司名以该词开头（Meta → META “Meta Platforms”）
+        if tc and (tc in names or (sym.split(".")[0].upper() == term.upper().replace(" ", "")
+                                   and any(n.startswith(tc + " ") for n in names))):
             out.append(_quote_obj(q))
         if len(out) >= 3:
             break
     return out
 
 
-def map_new_terms(cfg, root: Path, ranked, today: date, hist_days: int):
+WORDISH = re.compile(r"^[A-Za-z][a-z]+$")   # 只有首字母可能大写的单个拉丁词，如 Dream、Bullish
+
+
+def common_word(term: str, texts) -> bool:
+    """普通词判定：全小写的词不是专有名词；首字母大写的单词如果在原文里也常以小写出现
+    （≥2 次且占其出现次数 ≥15%），就是普通词（dream、bullish），不是品牌（Nintendo、Radware 几乎不会小写）。"""
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9&+\-]*", term or ""):
+        return False
+    if term.islower():
+        return True
+    if not WORDISH.match(term):
+        return False  # 全大写缩写、驼峰（IMAX、CoreWeave）不按此判断
+    rc = re.compile(r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])")
+    rl = re.compile(r"(?<![A-Za-z])" + re.escape(term.lower()) + r"(?![A-Za-z])")
+    cap = sum(len(rc.findall(t)) for t in texts)
+    low = sum(len(rl.findall(t)) for t in texts)
+    return low >= 2 and low >= 0.15 * (cap + low)
+
+
+def recent_texts(root: Path, today: date, days: int = 7):
+    """最近几天原始样本的标题 + 摘要，用于普通词判定。"""
+    from . import store
+    out = []
+    for i in range(days):
+        for it in store.load_day_items(root, today - timedelta(days=i)):
+            out.append(f'{it.get("title", "")} {it.get("desc", "")}')
+    return out
+
+
+def english_reference(main_root: Path, days: int = 45):
+    """普通词判定用的英文参照语料：美国版新闻回溯的标题（量大、多为句首大写的写法）。"""
+    import gzip
+    import json
+    d = Path(main_root) / "regions" / "us" / "data" / "backfill" / "items"
+    out = []
+    for p in sorted(d.glob("*.jsonl.gz"))[-days:]:
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            out += [json.loads(x)["t"] for x in f if x.strip()]
+    return out
+
+
+def _sym_core(secid: str) -> str:
+    return secid.split(".", 1)[1] if secid.startswith("yf.") else secid
+
+
+def validate_auto(cfg, root: Path, texts):
+    """按现行规则复查已有的自动词库，删掉“只因代码相同才对上”的和普通词。返回被删的 id。"""
+    auto_p, cache_p = _data(root) / "auto_groups.json", _data(root) / "ticker_cache.json"
+    auto, cache = read_json(auto_p, {}), read_json(cache_p, {})
+    lang = cfg.get("lang", "zh")
+    bad = []
+    for gid, g in list(auto.items()):
+        term = g["name"]
+        tc = name_core(term)
+        by_name = [t for t in g.get("tickers", []) if name_core(t.get("name", "")) == tc
+                   or (_sym_core(t["secid"]).upper().split(".")[0] == term.upper()
+                       and name_core(t.get("name", "")).startswith(tc + " "))]
+        sym_only = not by_name and any(_sym_core(t["secid"]).upper().split(".")[0] == term.upper()
+                                       for t in g.get("tickers", []))
+        if sym_only or common_word(term, texts) or term in MEDIA:
+            bad.append(gid)
+            auto.pop(gid)
+            k = term_key(term, lang)
+            cache[k] = {"t": time.time(), "tickers": [], "rejected": "symbol" if sym_only else "common"}
+    if bad:
+        write_json(auto_p, auto)
+        write_json(cache_p, cache)
+        st_p = _data(root) / "active.json"
+        st = read_json(st_p, {})
+        if isinstance(st, dict):
+            for gid in bad:
+                st.pop(gid, None)
+                for v in st.values():
+                    if isinstance(v, dict):
+                        v.pop(gid, None)
+            write_json(st_p, st)
+    return bad
+
+
+def map_new_terms(cfg, root: Path, ranked, today: date, hist_days: int, texts=()):
     """对排名靠前、还没查过的新词查 Yahoo，能对上的变成自动词库。"""
     d = cfg["discovery"]
     cache_p = _data(root) / "ticker_cache.json"
@@ -182,6 +264,8 @@ def map_new_terms(cfg, root: Path, ranked, today: date, hist_days: int):
         latin = re.sub(r"[^A-Za-z]", "", k)
         if len(latin) < 4 or k in black or k in media:
             continue  # Yahoo 只认得拉丁字母的名称；太短的缩写误配太多
+        if common_word(a["disp"], texts):
+            continue  # 普通词（dream、bullish）不是品牌
         if len(a["days"]) < max(need_days, 1) or (len(a["days"]) < 2 and a.get("nsrc_max", 1) < 2):
             continue  # 至少 2 个来源或 2 天出现过
         c = cache.get(k)
