@@ -41,6 +41,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-04,tesla,52.2,85.6,60.0,34.7,14.8,46.3,15.5,70,cnbc|marketwatch|nyt_biz
 2026-12-04,travel,38.4,83.5,40.0,10.6,4.7,23.5,14.4,69,cnbc|marketwatch
 2026-12-04,walmart,26.3,79.3,0.0,3.8,1.0,15.4,12.6,63,
+2026-12-04,x_07cc694b,49.2,72.8,80.0,27.0,25.2,9.0,10.42,35,gnews_top|marketwatch|nyt_biz|trends
 2026-12-04,x_172a8327,55.0,78.2,60.0,42.6,37.6,35.5,12.18,45,gnews_top|nyt_biz|trends
 2026-12-04,x_230c5c9d,31.6,78.6,40.0,0.0,0.0,0.0,12.34,49,gnews_top|trends
 2026-12-04,x_2f530865,29.0,70.3,20.0,6.0,9.5,7.9,9.72,40,trends
@@ -93,6 +94,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-05,tesla,41.6,79.8,40.0,31.7,8.5,15.9,12.8,61,cnbc|nyt_biz
 2026-12-05,travel,38.8,89.1,40.0,6.9,11.1,4.6,17.72,70,cnbc|trends
 2026-12-05,walmart,27.2,76.5,0.0,12.5,0.6,16.7,11.6,58,
+2026-12-05,x_07cc694b,59.1,80.0,80.0,40.7,51.2,7.8,12.86,41,cnbc|gnews_top|nyt_biz|trends
 2026-12-05,x_172a8327,46.0,77.4,60.0,37.0,4.3,24.7,11.9,52,cnbc|gnews_top|nyt_biz
 2026-12-05,x_230c5c9d,27.3,70.3,20.0,0.0,0.7,20.4,9.7,47,gnews_top
 2026-12-05,x_2f530865,27.8,63.8,20.0,14.7,8.8,0.0,8.12,32,trends
@@ -145,6 +147,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-06,tesla,37.7,82.6,28.6,7.9,22.8,10.6,14.0,61,bsky|yf_news
 2026-12-06,travel,30.9,80.1,14.3,15.4,2.1,5.1,12.9,63,cnbc
 2026-12-06,walmart,25.0,75.9,0.0,0.0,0.0,22.6,11.4,57,
+2026-12-06,x_07cc694b,55.7,90.0,85.7,40.8,13.6,6.8,18.44,47,bsky|cnbc|gnews_top|nyt_biz|trends|yf_news
 2026-12-06,x_172a8327,50.6,86.5,57.1,29.9,13.9,44.8,16.0,65,cnbc|gnews_top|nyt_biz|yf_news
 2026-12-06,x_230c5c9d,29.9,74.7,14.3,4.9,8.5,19.6,11.0,49,gnews_top
 2026-12-06,x_2f530865,20.6,60.3,0.0,6.4,1.7,8.5,7.4,37,
@@ -197,6 +200,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-07,tesla,47.5,87.1,57.1,15.4,26.7,15.4,16.38,63,bsky|cnbc|trends|yf_news
 2026-12-07,travel,32.8,79.3,28.6,12.1,4.3,0.0,12.6,60,cnbc|marketwatch
 2026-12-07,walmart,27.9,75.3,0.0,8.6,12.1,11.5,11.2,56,
+2026-12-07,x_07cc694b,52.3,92.1,71.4,44.1,7.8,0.0,20.32,49,bsky|cnbc|nyt_biz|trends|yf_news
 2026-12-07,x_172a8327,58.3,99.7,85.7,34.4,17.9,8.3,46.74,158,bsky|cnbc|gnews_top|nyt_biz|trends|yf_news
 2026-12-07,x_230c5c9d,31.8,82.5,28.6,4.2,2.3,0.0,13.96,57,gnews_top|trends
 2026-12-07,x_2f530865,17.4,47.8,0.0,0.0,9.5,11.9,5.2,26,
@@ -207,9 +211,9 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-07,x_a189c633,45.6,72.1,42.9,35.7,41.3,0.0,10.22,40,bsky|gnews_top|marketwatch
 2026-12-07,x_abaecf8c,27.8,66.4,14.3,13.5,11.7,0.0,8.72,35,bsky
 2026-12-07,x_fa44835d,18.1,51.0,14.3,0.0,0.0,0.0,5.7,27,gnews_top
-2026-12-08,ai,63.9,99.7,100.0,42.2,23.3,9.7,45.4,170,bsky|cnbc|gnews_top|marketwatch|nyt_biz|trends|yf_news
+2026-12-08,ai,64.2,99.8,100.0,43.8,22.6,9.4,49.04,175,bsky|cnbc|gnews_top|marketwatch|nyt_biz|trends|yf_news
 2026-12-08,airbnb,24.2,55.1,0.0,29.4,3.9,9.8,6.4,32,
-2026-12-08,amazon,45.0,83.3,57.1,15.2,20.2,15.2,14.3,64,cnbc|gnews_top|marketwatch|nyt_biz
+2026-12-08,amazon,45.0,83.7,57.1,14.9,19.9,14.9,14.5,65,cnbc|gnews_top|marketwatch|nyt_biz
 2026-12-08,apple,41.7,87.8,42.9,17.9,4.3,23.8,16.82,68,gnews_top|marketwatch|trends
 2026-12-08,beauty,25.4,51.6,0.0,32.3,1.1,32.3,5.8,29,
 2026-12-08,betting,33.9,78.0,14.3,30.2,2.3,11.5,12.1,56,cnbc
@@ -225,9 +229,9 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-08,eth,38.7,78.2,28.6,12.5,32.2,5.6,12.2,58,gnews_top|yf_news
 2026-12-08,ev,31.0,74.4,14.3,9.1,4.8,30.3,10.9,53,nyt_biz
 2026-12-08,fastfood,24.9,60.3,0.0,12.8,17.1,8.5,7.4,37,
-2026-12-08,fed,49.9,88.3,57.1,49.2,10.6,0.0,17.16,64,bsky|cnbc|nyt_biz|yf_news
+2026-12-08,fed,51.1,89.0,57.1,52.2,12.4,0.0,17.66,65,bsky|cnbc|nyt_biz|yf_news
 2026-12-08,gaming,36.7,81.7,28.6,7.5,2.5,44.8,13.6,65,gnews_top|nyt_biz
-2026-12-08,glp1,32.9,77.1,28.6,12.9,4.6,5.7,11.8,56,cnbc|marketwatch
+2026-12-08,glp1,36.1,78.5,42.9,12.7,4.5,5.6,12.3,57,cnbc|gnews_top|marketwatch
 2026-12-08,gold,39.7,86.3,14.3,34.4,20.4,0.0,15.9,78,nyt_biz
 2026-12-08,holiday,30.3,77.1,0.0,4.1,9.8,43.7,11.8,59,
 2026-12-08,housing,37.6,76.2,28.6,18.2,20.6,12.1,11.5,53,marketwatch|nyt_biz
@@ -236,7 +240,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-08,luxury,30.1,71.7,14.3,9.8,2.6,32.7,10.1,49,marketwatch
 2026-12-08,meme,32.7,68.3,0.0,52.1,5.6,6.9,9.2,46,
 2026-12-08,nuclear,25.8,74.4,14.3,0.0,0.0,6.1,10.9,53,gnews_top
-2026-12-08,nvidia,74.5,98.1,100.0,85.0,32.4,16.2,31.58,101,bsky|cnbc|gnews_top|marketwatch|nyt_biz|trends|yf_news
+2026-12-08,nvidia,75.0,98.3,100.0,88.1,31.7,15.9,32.58,103,bsky|cnbc|gnews_top|marketwatch|nyt_biz|trends|yf_news
 2026-12-08,oil,42.2,79.0,14.3,7.9,70.4,0.0,12.5,61,yf_news
 2026-12-08,palantir,28.1,67.5,0.0,26.6,5.7,14.2,9.0,45,
 2026-12-08,pokemon,24.3,72.7,0.0,0.0,6.2,12.3,10.4,52,
@@ -244,15 +248,16 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-08,runshoes,17.9,37.8,0.0,11.9,12.7,15.9,3.8,19,
 2026-12-08,silver,43.3,81.5,14.3,51.5,23.5,9.8,13.5,66,marketwatch
 2026-12-08,sneakers,26.0,77.7,0.0,0.0,10.8,5.4,12.0,60,
-2026-12-08,streaming,27.6,76.9,14.3,0.0,5.1,6.4,11.72,50,trends
+2026-12-08,streaming,27.7,77.5,14.3,0.0,5.0,6.3,11.92,51,trends
 2026-12-08,tariffs,27.1,70.6,0.0,9.8,3.3,32.7,9.8,49,
-2026-12-08,tesla,73.2,94.9,85.7,77.8,36.3,48.1,23.8,88,bsky|cnbc|gnews_top|marketwatch|nyt_biz|yf_news
+2026-12-08,tesla,73.9,95.2,85.7,79.7,37.4,47.6,24.3,89,bsky|cnbc|gnews_top|marketwatch|nyt_biz|yf_news
 2026-12-08,travel,39.1,84.0,42.9,11.7,12.5,5.2,14.68,62,bsky|cnbc|marketwatch
 2026-12-08,walmart,33.7,76.2,14.3,4.3,29.9,11.5,11.5,56,marketwatch
-2026-12-08,x_172a8327,56.5,96.8,100.0,19.9,14.5,5.9,27.64,111,bsky|cnbc|gnews_top|marketwatch|nyt_biz|trends|yf_news
+2026-12-08,x_07cc694b,52.1,95.3,85.7,20.6,4.1,13.7,24.44,95,bsky|cnbc|gnews_top|marketwatch|nyt_biz|yf_news
+2026-12-08,x_172a8327,57.1,97.6,100.0,21.7,14.2,5.8,30.0,113,bsky|cnbc|gnews_top|marketwatch|nyt_biz|trends|yf_news
 2026-12-08,x_230c5c9d,31.1,79.6,28.6,0.0,7.4,0.0,12.72,52,bsky|gnews_top
 2026-12-08,x_2f530865,25.0,51.6,0.0,8.1,34.4,10.8,5.8,29,
-2026-12-08,x_6e9d2536,57.5,87.0,28.6,22.2,100.0,12.7,16.3,77,nyt_biz|yf_news
+2026-12-08,x_6e9d2536,60.5,87.8,42.9,21.9,100.0,12.5,16.8,78,gnews_top|nyt_biz|yf_news
 2026-12-08,x_77727fa0,24.1,31.3,0.0,73.5,0.0,0.0,3.0,15,
 2026-12-08,x_79181e62,32.4,81.5,28.6,4.2,1.7,11.1,13.5,58,bsky|yf_news
 2026-12-08,x_8812662d,36.7,75.3,28.6,18.2,17.6,12.1,11.2,53,gnews_top|nyt_biz

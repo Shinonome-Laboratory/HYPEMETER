@@ -218,5 +218,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-08"
+ },
+ "x_07cc694b": {
+  "id": "x_07cc694b",
+  "name": "Time",
+  "keywords": [
+   "Time"
+  ],
+  "aliases": [
+   "Time"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.TIME",
+    "name": "Clockwise U.S. Core Equity ETF",
+    "market": "ETF/基金"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-08"
  }
 }
