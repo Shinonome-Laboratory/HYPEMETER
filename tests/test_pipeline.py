@@ -160,7 +160,10 @@ class EndToEnd(unittest.TestCase):
         names = tarfile.open(tar_p).getnames()
         self.assertIn("cn/raw/2026-12-04.jsonl.gz", names)
         self.assertIn("cn/daily.csv", names)
-        self.assertIsNone(export.archive_month("2026-11", tmp / "arch", tmp))
+        self.assertIn("cn/daily_bf.csv", tarfile.open(export.archive_month("2026-11", tmp / "arch", tmp)).getnames())
+        self.assertIsNone(export.archive_month("2024-01", tmp / "arch", tmp))
+        self.assertGreater(m["history_bf"]["days"], 300)
+        self.assertTrue((tmp / "out" / "cn" / "history_bf.csv").exists())
         self.assertEqual(export.months_to_archive(date(2026, 12, 2)), ["2026-12", "2026-11"])
         self.assertEqual(export.months_to_archive(date(2026, 12, 20)), ["2026-12"])
 
@@ -219,6 +222,12 @@ class Regions(unittest.TestCase):
         self.assertIn("labubu", ids)
         self.assertTrue(any(t["auto"] and "Crumbl" in t["name"] for t in L["themes"]))
         self.assertNotIn("chiefs vs ravens", [r["name"].lower() for r in L["discovery"]["table"]])
+        # 新闻回溯：测试样本下一次运行即可补满一年，上线主题带新闻口径序列
+        self.assertEqual(L["backfill"]["pct"], 100.0)
+        lab = next(t for t in L["themes"] if t["id"] == "labubu")
+        self.assertGreater(len(lab["series_bf"]), 300)
+        self.assertTrue(any(v > 0 for _, v in lab["series_bf"]))
+        self.assertTrue((tmp / "regions" / "us" / "data" / "daily_bf.csv").exists())
         src = {x["id"]: x for x in L["sources"]}
         self.assertTrue(src["bsky"]["ok"])           # Bluesky 热门话题（JSON）按 social 计入
         self.assertEqual(src["bsky"]["count"], 3)
@@ -261,3 +270,68 @@ class LeanRaw(unittest.TestCase):
         it = {i["src"]: i for i in store.load_day_items(tmp, d)}
         self.assertNotIn("url", it["gnews"])
         self.assertEqual(it["cnbc"]["url"], "https://cnbc.com/b")
+
+
+class Backfill(unittest.TestCase):
+    def setUp(self):
+        from xhs_index import backfill
+        self.bf = backfill
+        self.tmp = Path(tempfile.mkdtemp())
+        self.cfg = {"region": "us", "backfill": {"days": 21, "workers": 2}, "word_boundary": True,
+                    "weights": {"mention": .3, "spread": .2, "expert": .2, "emotion": .2, "commerce": .1},
+                    "scaling": {"mention_k": 8}, "lexicon": {"emotion_strong": ["crash"], "emotion_mild": [],
+                                                             "expert": ["shares"], "commerce": ["resale"]}}
+        self.groups = [{"id": "a", "keywords": ["Alpha"]}, {"id": "b", "keywords": ["Beta"]}]
+        self.calls = []
+        self._orig = backfill.fetch
+
+        def fake(cfg, q, s, e):
+            self.calls.append((q, s, (e - s).days))
+            n = 100 if (q == "Alpha" and (e - s).days == 7) else 3
+            return [{"d": (s + timedelta(days=i % (e - s).days)).isoformat(), "t": f"{q} news {s} {i}", "p": f"P{i % 5}"}
+                    for i in range(n)]
+        backfill.fetch = fake
+
+    def tearDown(self):
+        self.bf.fetch = self._orig
+
+    def test_split_and_resume(self):
+        from datetime import date as _d
+        today = _d(2026, 12, 9)
+        r = self.bf.run(self.cfg, self.groups, self.tmp, today, budget_s=0)   # 预算为 0：一批后即停
+        self.assertEqual(r["stopped"], "budget")
+        self.assertGreater(r["remaining"], 0)
+        r = self.bf.run(self.cfg, self.groups, self.tmp, today, budget_s=60)
+        self.assertEqual(r["remaining"], 0)
+        st = self.bf.load_state(self.tmp)
+        wa = st["groups"]["a"]["weeks"]
+        self.assertTrue(all(e["split"] for e in wa.values()))                  # 截断的周改为按天查
+        self.assertGreaterEqual(len(st["groups"]["a"]["days"]), 21)
+        self.assertFalse(any(e["split"] for e in st["groups"]["b"]["weeks"].values()))
+        daily = self.bf.rescore(self.cfg, self.groups, self.tmp, today)
+        self.assertTrue(all(r_["date"] < "2026-12-09" for r_ in daily["a"]))  # 不写今天及以后
+        self.assertGreater(daily["a"][-1]["idx"], 0)
+        # 当天已查过：再运行不重复查询
+        n = len(self.calls)
+        self.bf.run(self.cfg, self.groups, self.tmp, today, budget_s=60)
+        self.assertEqual(len(self.calls), n)
+        # 第二天：只重查还没过完的周 / 日
+        self.bf.run(self.cfg, self.groups, self.tmp, today + timedelta(days=1), budget_s=60)
+        self.assertLess(len(self.calls) - n, 12)
+
+    def test_reset_on_alias_change(self):
+        from datetime import date as _d
+        today = _d(2026, 12, 9)
+        self.bf.run(self.cfg, self.groups, self.tmp, today, budget_s=60)
+        self.assertTrue(any(i["g"] == "b" for v in self.bf.load_items(self.tmp).values() for i in v))
+        g2 = [self.groups[0], {"id": "b", "keywords": ["Gamma"]}]
+        self.bf.run(self.cfg, g2, self.tmp, today, budget_s=60)
+        titles = [i["t"] for v in self.bf.load_items(self.tmp).values() for i in v if i["g"] == "b"]
+        self.assertTrue(titles and all(t.startswith("Gamma") for t in titles))
+
+    def test_parse(self):
+        xml = (FX / "us" / "gnews_bf.xml").read_text()
+        rows = self.bf.parse(xml, -5)
+        self.assertEqual(rows[0]["p"], "Reuters")
+        self.assertEqual(rows[0]["d"], "2025-11-30")      # 12/01 03:00 UTC = 11/30 美东
+        self.assertFalse(rows[0]["t"].endswith("Reuters"))

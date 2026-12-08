@@ -4,6 +4,7 @@ python -m xhs_index.export --out site/data/export
     为每个地区生成页面“历史 · 下载”用的文件（部署时生成，不提交到仓库）：
       <out>/<region>/manifest.json   文件清单、日期范围、主题列表
       <out>/<region>/history.csv     全部主题的每日指数与构件（含已下线主题）
+      <out>/<region>/history_bf.csv  新闻口径指数（Google 新闻回溯，约一年），格式同上
       <out>/<region>/prices.csv      有过样本的主题所映射标的的日线收盘价
       <out>/<region>/raw/<日期>.jsonl.gz  近期原始样本（git 中保留的天数）
 
@@ -100,10 +101,29 @@ def export_region(region: str, out: Path, root: Path = ROOT, repo: str | None = 
             t["days"] += 1
             t["days_with_data"] += 0 if nos else 1
 
-    # 行情：曾有样本的主题所映射的标的（同一标的被多个主题映射时合并）
+    # 新闻口径指数：0 条新闻的日子是“热度为 0”，不是缺数据（只写已回溯的日子）
+    bf = store.load_daily(rroot, "daily_bf.csv")
+    bf_rows = sorted((r["date"], tid, r) for tid, rs in bf.items() for r in rs)
+    with open(dest / "history_bf.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(HIST_FIELDS)
+        for ds, tid, r in bf_rows:
+            g = groups.get(tid, {})
+            name = g.get("name", tid)
+            w.writerow([ds, tid, name, g.get("category", ""), int(tid in active), r["idx"], zone(r["idx"]),
+                        *r["comp"], r["mentions"], r["matched"], "|".join(r["sources"])])
+            t = themes.setdefault(tid, {"id": tid, "name": name, "name_ja": g.get("name_ja", name),
+                                        "name_en": g.get("name_en", name), "category": g.get("category", ""),
+                                        "active": tid in active, "auto": bool(g.get("auto")),
+                                        "first": None, "last": None, "days": 0, "days_with_data": 0})
+            t["bf_days"] = t.get("bf_days", 0) + 1
+            t["bf_first"] = t.get("bf_first") or ds
+    bf_dates = sorted({r[0] for r in bf_rows})
+
+    # 行情：曾有样本（实时或新闻口径）的主题所映射的标的（同一标的被多个主题映射时合并）
     tick = {}
     for tid, t in themes.items():
-        if not t["days_with_data"]:
+        if not t["days_with_data"] and not t.get("bf_days"):
             continue
         for tk in groups.get(tid, {}).get("tickers", []):
             e = tick.setdefault(tk["secid"], {"name": tk.get("name", ""), "market": tk.get("market", ""),
@@ -134,10 +154,14 @@ def export_region(region: str, out: Path, root: Path = ROOT, repo: str | None = 
         "history": {"file": "history.csv", "first": dates[0] if dates else None,
                     "last": dates[-1] if dates else None, "days": len(dates), "rows": len(rows),
                     "fields": HIST_FIELDS},
+        "history_bf": {"file": "history_bf.csv", "first": bf_dates[0] if bf_dates else None,
+                       "last": bf_dates[-1] if bf_dates else None, "days": len(bf_dates), "rows": len(bf_rows),
+                       "progress": {k: v for k, v in read_json(root / "site" / "data" / cfg["out"], {}).get("backfill", {}).items()
+                                    if k in ("pct", "target_days", "first", "updated")}},
         "prices": {"file": "prices.csv", "tickers": len(tick), "rows": n_price, "fields": PRICE_FIELDS,
                    "first": min(pdates) if pdates else None, "last": max(pdates) if pdates else None},
         "raw": raw, "raw_retention_days": int(cfg.get("retention_days", 120)),
-        "themes": sorted(themes.values(), key=lambda t: (not t["active"], -t["days_with_data"], t["id"])),
+        "themes": sorted(themes.values(), key=lambda t: (not t["active"], -t["days_with_data"], -t.get("bf_days", 0), t["id"])),
         "repo": repo,
         "archive_url": f"https://github.com/{repo}/releases/tag/{ARCHIVE_TAG}" if repo else None,
         "zip_url": f"https://github.com/{repo}/archive/refs/heads/main.zip" if repo else None,
@@ -165,13 +189,15 @@ def archive_month(month: str, out: Path, root: Path = ROOT) -> Path | None:
                 if p.name.startswith(month):
                     tar.add(p, arcname=f"{region}/raw/{p.name}")
                     n += 1
-            src = rroot / "data" / "daily.csv"
-            if src.exists():
+            for fn in ("daily.csv", "daily_bf.csv"):
+                src = rroot / "data" / fn
+                if not src.exists():
+                    continue
                 with open(src, encoding="utf-8") as f:
                     lines = f.read().splitlines()
                 keep = [lines[0]] + [ln for ln in lines[1:] if ln.startswith(month)]
                 if len(keep) > 1:
-                    _add_bytes(tar, f"{region}/daily.csv", ("\n".join(keep) + "\n").encode("utf-8"))
+                    _add_bytes(tar, f"{region}/{fn}", ("\n".join(keep) + "\n").encode("utf-8"))
                     n += 1
     if not n:
         path.unlink()

@@ -4,7 +4,7 @@
 
 <p><b>Daily sentiment-heat index for market themes</b> — turns public trending lists and news into a backtestable 0–100 index for China, Japan and the US</p>
 
-<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-18%20unittest-e05d9f" alt="test 18 unittest"></p>
+<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-21%20unittest-e05d9f" alt="test 21 unittest"></p>
 
 <p><a href="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml"><img src="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml/badge.svg" alt="update-index"></a>
 <a href="https://shinonome-laboratory.github.io/HYPEMETER/"><img src="https://img.shields.io/badge/live-shinonome--laboratory.github.io%2FHYPEMETER-ff4d6d" alt="live page"></a></p>
@@ -22,6 +22,7 @@ HYPEMETER 每天定时抓取公开热榜和新闻，按主题统计讨论热度�
 - **主题自动选出**：每个地区维护一份主题词库，系统每次全部打分，按近期热度自动决定监测哪些主题。
 - **全自动更新**：GitHub Actions 每天运行 4 次，抓取、打分、拉行情、发布一条龙。
 - **只用真实数据**：历史不够的指标显示“积累中”，不做填充或模拟。
+- **新闻回溯 + 回测**：用 Google 新闻补回每个主题过去一年的新闻，算一条“新闻口径”指数，可直接在页面上回测信号。
 - **深色 / 浅色主题**，界面支持中文、日本語、English。
 
 > 研究工具。指数衡量的是公开讨论热度，输出是统计关联而非因果，不构成投资建议。
@@ -89,6 +90,7 @@ HYPEMETER 每天定时抓取公开热榜和新闻，按主题统计讨论热度�
 | 05 危机雷达 | 高位且加速的主题、板块共振提示、共同暴露的标的 |
 | 06 数据接入 · 方法论 | 主题自动发现、抓取排程、数据源运行状态、权重、手动样本 |
 | 07 历史 · 下载 | 按日期和主题导出指数历史与行情（CSV / JSON）、按天下载原始样本、月度存档入口 |
+| 08 回测 | 选指数口径和阈值规则，看信号后的涨跌、命中率与基准对比、按档位的后续表现、信号后做空的累计收益 |
 
 ### 自动更新流程
 
@@ -96,7 +98,7 @@ GitHub Actions 每天北京时间 08:05 / 14:05 / 21:05 / 23:05 运行（东京�
 
 1. **抓取**：拉取各数据源，与当天已有样本合并去重。单个源失败不影响其他源。
 2. **发现**：提取新词，查找对应标的，更新词库。
-3. **打分**：所有主题计算当天指数，写入历史表。
+3. **打分**：所有主题计算当天指数，写入历史表；在时间预算内回溯一部分历史新闻，重算新闻口径指数。
 4. **选题**：按近 7 天热度决定上线 / 下线。
 5. **行情**：从 Yahoo Finance 拉取标的日线，东方财富作为备用；6 小时内更新过的直接用缓存。
 6. **发布**：生成页面数据，连同历史提交回仓库；生成下载用的导出文件，把当月原始样本存档到 GitHub Releases，然后部署到 GitHub Pages。
@@ -119,6 +121,7 @@ GitHub Actions 每天北京时间 08:05 / 14:05 / 21:05 / 23:05 运行（东京�
 | 指数历史（每天每个主题的指数、五项构件、提及量、来源） | 仓库 `daily.csv` | 永久，主题下线后仍保留 |
 | 标的日线行情 | 仓库 `data/prices/` | 永久 |
 | 原始样本（每天抓到的全部条目） | 仓库 `raw/` | 最近 120 天，用于修改配置后重算 |
+| 新闻回溯条目（日期、主题、标题、媒体）与新闻口径指数 | 仓库 `backfill/`、`daily_bf.csv` | 永久 |
 | 月度存档（当月全部地区的原始样本 + 指数历史） | [GitHub Releases · data-archive](https://github.com/Shinonome-Laboratory/HYPEMETER/releases/tag/data-archive) | 永久，每次运行覆盖当月文件 |
 
 页面的 **07 历史 · 下载** 按当前地区提供：
@@ -128,6 +131,26 @@ GitHub Actions 每天北京时间 08:05 / 14:05 / 21:05 / 23:05 运行（东京�
 - **存档入口**：月度存档、整个仓库 ZIP、GitHub 上的 `daily.csv`。
 
 导出的 CSV 带 BOM，可以直接用 Excel 打开。Google 新闻检索的条目只保存标题，不存跳转链接，以控制仓库体积。
+
+### 新闻回溯与回测
+
+热榜只能拿到当下的榜单，补不回过去；新闻可以。系统用 Google 新闻的按日期搜索，为三个地区每个主题补回过去一年每天的新闻，算一条**新闻口径指数**：
+
+- **查询方式**：每个主题按周查询；一周结果达到约 100 条上限（说明被截断）时改为按天查。
+- **进度**：每次定时运行每个地区最多花约 5 分钟，最新的先补，约一两周补满一年；之后每天继续更新。
+- **指数**：五项构件与实时指数相同，但“跨平台扩散”改为当天报道该主题的媒体家数，“专业视角”同时参考财经媒体名单。只为查过的日子写数据，没查过不等于热度为 0。
+- **与实时指数分开**：两者口径不同，不拼接。主图上实时指数为实线，新闻口径为蓝色虚线。
+
+**08 回测**页在浏览器里即时计算，参数可调：
+
+| 参数 | 说明 |
+|---|---|
+| 指数口径 | 新闻口径（约一年）或实时指数（从 2026-12-04 开始） |
+| 信号阈值 | “自身分位”：上穿该主题过去 N 天的某个分位，只用信号日之前的数据；或固定值 |
+| 冷却期、观察窗口、命中回撤线 | 同一主题冷却期内不重复；窗口内篮子回撤达到命中线记为命中 |
+| 策略持有 | 信号后做空对应标的篮子的持有天数 |
+
+输出包括：信号数和命中率（与“随便哪天”的基准对比）、信号后 5 / 10 / 20 日涨跌、窗口内最大回撤、命中前的平均领先天数、按档位的后续表现、信号后做空的累计收益曲线（未计交易成本）、信号明细（可导出 CSV）。入场价取信号日的下一个交易日收盘，避免用到当天还不知道的信息。
 
 ### 快速开始
 
@@ -173,6 +196,7 @@ xhs_index/
   market.py             行情（Yahoo Finance / 东方财富）
   analytics.py          分档、信号对账、预判、雷达
   store.py              原始样本与历史表
+  backfill.py           新闻回溯（Google 新闻按日期搜索）与新闻口径指数
   run.py                单个地区的完整流程
   export.py             下载用导出文件、月度存档
 data/                   中国版的原始样本、历史表、行情缓存
@@ -200,7 +224,8 @@ HYPEMETER collects public trending lists and news on a fixed schedule, measures 
 - **Three regions**: mainland China, Japan and the US, each with local sources. Switching the language at the top right switches the region.
 - **Themes chosen automatically**: each region keeps a theme dictionary; every run scores all of it and recent heat decides what gets monitored.
 - **Fully automatic updates**: GitHub Actions runs four times a day to collect, score, fetch prices and publish.
-- **Real data only**: metrics that need more history show "collecting"; nothing is back-filled or simulated.
+- **Real data only**: metrics that need more history show "collecting"; the live index is never back-filled or simulated.
+- **News backfill + backtest**: a year of Google News coverage per theme is rebuilt into a separate news index you can backtest signals on, right in the page.
 - **Dark / light themes**; interface in 中文, 日本語 and English.
 
 > A research tool. The index measures public discussion, its outputs are statistical associations rather than causation, and nothing here is investment advice.
@@ -268,6 +293,7 @@ Each theme's index is a weighted blend of five components:
 | 05 Crisis radar | Themes that are high and accelerating, sector resonance, shared exposure |
 | 06 Data · Methodology | Auto theme discovery, run schedule, per-source status, weights, manual samples |
 | 07 History · Download | Export index history and prices by date range and theme (CSV / JSON), raw samples by day, monthly archive |
+| 08 Backtest | Pick an index and threshold rule; see moves after signals, hit rate against a baseline, outcomes by zone, and a short-after-signal equity curve |
 
 ### Automatic update pipeline
 
@@ -275,7 +301,7 @@ GitHub Actions runs daily at 00:05 / 06:05 / 13:05 / 15:05 UTC (08:05 / 14:05 / 
 
 1. **Collect**: fetch every source and merge with today's earlier samples, removing duplicates. One failing source does not stop the others.
 2. **Discover**: extract new terms, look up tickers and update the dictionary.
-3. **Score**: compute today's index for every theme and write it to the history table.
+3. **Score**: compute today's index for every theme and write it to the history table; spend a time budget backfilling past news and re-score the news index.
 4. **Select**: decide which themes go live or drop out based on 7-day heat.
 5. **Prices**: daily bars from Yahoo Finance, with Eastmoney as backup; tickers refreshed within 6 hours use the cache.
 6. **Publish**: build the page data and commit it with the history; write the download files, archive the month's raw samples to GitHub Releases, then deploy to GitHub Pages.
@@ -298,6 +324,7 @@ Pushing a change to the configuration or code re-scores the full history from st
 | Index history (daily index, components, mentions and sources per theme) | `daily.csv` in the repository | Permanently, including themes no longer live |
 | Daily ticker prices | `data/prices/` in the repository | Permanently |
 | Raw samples (every item collected each day) | `raw/` in the repository | Last 120 days, used to re-score after a configuration change |
+| News backfill items (date, theme, title, outlet) and the news index | `backfill/` and `daily_bf.csv` in the repository | Permanently |
 | Monthly archive (raw samples + index history for all regions) | [GitHub Releases · data-archive](https://github.com/Shinonome-Laboratory/HYPEMETER/releases/tag/data-archive) | Permanently; the current month is overwritten on every run |
 
 Page **07 History · Download** offers, for the region on screen:
@@ -307,6 +334,26 @@ Page **07 History · Download** offers, for the region on screen:
 - **Archive links**: the monthly archive, the whole repository as ZIP, and `daily.csv` on GitHub.
 
 Exported CSV files include a BOM so they open directly in Excel. Google News search results are stored as titles only, without their redirect links, to keep the repository small.
+
+### News backfill and backtest
+
+Trending lists only show what is trending now, so they cannot be rebuilt; news can. Google News date-restricted search is used to rebuild a year of daily coverage for every theme in all three regions, producing a **news index**:
+
+- **Queries**: one query per theme per week; when a week hits the ~100-result cap (meaning it was truncated), that week is re-queried day by day.
+- **Progress**: each scheduled run spends up to about 5 minutes per region, newest weeks first, so a full year fills in within one to two weeks and then keeps updating daily.
+- **Index**: the same five components as the live index, except that spread counts the outlets covering the theme that day and expert involvement also uses a list of financial outlets. Only days that have been queried get a value; an unqueried day is not treated as zero heat.
+- **Kept separate from the live index**: the two are measured differently and are not spliced. On the main chart the live index is solid and the news index is a dashed blue line.
+
+The **08 Backtest** page computes everything in the browser with adjustable settings:
+
+| Setting | Meaning |
+|---|---|
+| Index | News index (about a year) or the live index (from 2026-12-04) |
+| Signal threshold | Own percentile: crossing the theme's N-day percentile, using only data before the signal day; or a fixed level |
+| Cooldown, window, hit drawdown | No repeat signals for a theme within the cooldown; a hit is the basket falling to the hit line within the window |
+| Strategy holding | Days to hold a short position in the mapped basket after each signal |
+
+Outputs: signal count and hit rate against an any-day baseline, moves 5 / 10 / 20 days after, max drawdown in the window, average lead before the hit, outcomes by zone, a short-after-signal equity curve (before costs), and a signal list you can export as CSV. Entry is the close on the next trading day, so nothing unknown on the signal day is used.
 
 ### Getting started
 
@@ -352,6 +399,7 @@ xhs_index/
   market.py             prices (Yahoo Finance / Eastmoney)
   analytics.py          zones, signal checks, outlook, radar
   store.py              raw samples and the history table
+  backfill.py           news backfill (Google News date search) and the news index
   run.py                the full pipeline for one region
   export.py             download files and monthly archive
 data/                   China raw samples, history table and price cache
@@ -380,6 +428,7 @@ HYPEMETER は公開されている急上昇ランキングやニュースを毎�
 - **テーマを自動選定**：地域ごとのテーマ辞書をすべて採点し、直近の熱度から監視対象を自動で決めます。
 - **全自動更新**：GitHub Actions が 1 日 4 回、取得・採点・株価取得・公開までを実行します。
 - **実データのみ**：履歴が足りない指標は「蓄積中」と表示し、補完やシミュレーションは行いません。
+- **ニュース遡及 + バックテスト**：Google ニュースから各テーマの過去 1 年分の報道を取得して別建ての「ニュース指数」を算出し、ページ上でシグナルをバックテストできます。
 - **ダーク / ライトテーマ**、表示言語は中文・日本語・English。
 
 > 研究用ツールです。指数が測るのは公開された話題の熱度で、出力は統計的な関連であり因果ではなく、投資助言ではありません。
@@ -447,6 +496,7 @@ HYPEMETER は公開されている急上昇ランキングやニュースを毎�
 | 05 危機レーダー | 高水準かつ加速中のテーマ、セクター共振、共通エクスポージャー |
 | 06 データ · 方法論 | テーマ自動発見、取得スケジュール、情報源の稼働状況、ウェイト、手動サンプル |
 | 07 履歴 · ダウンロード | 期間・テーマを指定して指数履歴と株価を書き出し（CSV / JSON）、生データの日別ダウンロード、月次アーカイブ |
+| 08 バックテスト | 指数と閾値ルールを選び、シグナル後の騰落、的中率とベースラインの比較、ゾーン別のその後、シグナル後ショートの累積リターンを表示 |
 
 ### 自動更新の流れ
 
@@ -454,7 +504,7 @@ GitHub Actions が毎日日本時間 09:05 / 15:05 / 22:05 / 00:05（北京時�
 
 1. **取得**：各情報源から取得し、当日分と統合・重複除去。1 つが失敗しても他は継続します。
 2. **発見**：新語を抽出し、対応銘柄を探して辞書を更新します。
-3. **採点**：全テーマの当日指数を計算し、履歴表に書き込みます。
+3. **採点**：全テーマの当日指数を計算して履歴表に書き込み、時間枠内で過去のニュースを一部取得してニュース指数を再計算します。
 4. **選定**：直近 7 日の熱度で監視の開始 / 終了を決めます。
 5. **株価**：Yahoo Finance から日足を取得し、東方財富を予備に使用。6 時間以内に更新済みならキャッシュを使います。
 6. **公開**：ページ用データを生成して履歴とともにリポジトリへコミット。ダウンロード用ファイルを書き出し、当月の生データを GitHub Releases にアーカイブしてから GitHub Pages にデプロイします。
@@ -477,6 +527,7 @@ GitHub Actions が毎日日本時間 09:05 / 15:05 / 22:05 / 00:05（北京時�
 | 指数履歴（テーマごとの日次指数・構成要素・言及量・情報源） | リポジトリ `daily.csv` | 永久（監視終了後も保持） |
 | 銘柄の日足 | リポジトリ `data/prices/` | 永久 |
 | 生データ（その日に取得した全項目） | リポジトリ `raw/` | 直近 120 日（設定変更時の再計算用） |
+| ニュース遡及の項目（日付・テーマ・見出し・媒体）とニュース指数 | リポジトリ `backfill/`・`daily_bf.csv` | 永久 |
 | 月次アーカイブ（当月の全地域の生データ＋指数履歴） | [GitHub Releases · data-archive](https://github.com/Shinonome-Laboratory/HYPEMETER/releases/tag/data-archive) | 永久（実行のたびに当月分を上書き） |
 
 ページの **07 履歴 · ダウンロード** では、表示中の地域について次を提供します。
@@ -486,6 +537,26 @@ GitHub Actions が毎日日本時間 09:05 / 15:05 / 22:05 / 00:05（北京時�
 - **アーカイブ**：月次アーカイブ、リポジトリ全体の ZIP、GitHub 上の `daily.csv`。
 
 書き出す CSV は BOM 付きで、Excel でそのまま開けます。Google ニュース検索の項目は見出しのみを保存し、転送用リンクは保存しません（リポジトリ容量の抑制のため）。
+
+### ニュース遡及とバックテスト
+
+ランキングは現在のものしか取得できず、過去には戻れません。ニュースなら可能です。Google ニュースの日付指定検索で、3 地域の各テーマについて過去 1 年の日ごとの報道を取得し、**ニュース指数**を算出します。
+
+- **取得方法**：テーマごとに週単位で検索し、1 週間の結果が上限の約 100 件に達した（切り捨てられた）場合は日単位に分けて検索します。
+- **進捗**：定時実行ごとに各地域で最大約 5 分を使い、新しい週から順に取得。1〜2 週間で 1 年分そろい、その後も毎日更新します。
+- **指数**：構成要素はリアルタイム指数と同じですが、「拡散」はその日に報じた媒体数、「専門家の関与」は経済メディアのリストも参照します。取得済みの日だけを記録し、未取得の日を熱度 0 とは扱いません。
+- **リアルタイム指数とは別建て**：算出方法が異なるため接続しません。メインチャートではリアルタイム指数を実線、ニュース指数を青い破線で表示します。
+
+**08 バックテスト**はブラウザ内で即時計算し、条件を変えられます。
+
+| 条件 | 内容 |
+|---|---|
+| 指数 | ニュース指数（約 1 年）またはリアルタイム指数（2026-12-04 から） |
+| シグナル閾値 | 「過去分位」：そのテーマの直近 N 日の分位を上抜け（シグナル日より前のデータのみ使用）、または固定値 |
+| クールダウン・観察期間・的中ライン | 同じテーマはクールダウン中は再記録しない。期間内にバスケットが的中ラインまで下落すれば的中 |
+| 戦略の保有期間 | シグナル後に対応銘柄バスケットを空売りする日数 |
+
+出力：シグナル数と的中率（任意の日を基準にしたベースラインとの比較）、シグナル後 5 / 10 / 20 日の騰落、期間内の最大下落、的中までの平均リード、ゾーン別のその後、シグナル後ショートの累積リターン（取引コスト除く）、シグナル一覧（CSV 出力可）。エントリーはシグナル日の翌営業日の終値とし、当日に知り得ない情報は使いません。
 
 ### はじめかた
 
@@ -531,6 +602,7 @@ xhs_index/
   market.py             株価（Yahoo Finance / 東方財富）
   analytics.py          ゾーン、シグナル照合、予測、レーダー
   store.py              生データと履歴表
+  backfill.py           ニュース遡及（Google ニュース日付検索）とニュース指数
   run.py                1 地域分の全処理
   export.py             ダウンロード用ファイル、月次アーカイブ
 data/                   中国版の生データ、履歴表、株価キャッシュ

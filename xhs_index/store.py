@@ -64,9 +64,9 @@ def merge_day_items(root: Path, d: date, new_items):
     return items
 
 
-def load_daily(root: Path):
+def load_daily(root: Path, name: str = "daily.csv"):
     """返回 {theme: [row,...]}，按日期升序。row 的数值已转为 float。"""
-    p = root / "data" / "daily.csv"
+    p = root / "data" / name
     out = {}
     if not p.exists():
         return out
@@ -102,6 +102,18 @@ def upsert_daily(root: Path, d: date, scores: dict, keep_ids=None):
         for ds_, tid, r in allrows:
             w.writerow([ds_, tid, r["idx"], *r["comp"], r["mentions"], r["matched"], "|".join(r["sources"])])
     return daily
+
+
+def write_daily(root: Path, daily: dict, name: str = "daily.csv"):
+    """整表写出 {theme: [row]}。"""
+    p = root / "data" / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    allrows = sorted(((r["date"], tid, r) for tid, rows in daily.items() for r in rows), key=lambda x: (x[0], x[1]))
+    with open(p, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(DAILY_FIELDS)
+        for ds_, tid, r in allrows:
+            w.writerow([ds_, tid, r["idx"], *r["comp"], r["mentions"], r["matched"], "|".join(r["sources"])])
 
 
 def append_run(root: Path, run: dict, keep=60):

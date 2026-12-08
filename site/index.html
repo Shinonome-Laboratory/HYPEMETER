@@ -161,6 +161,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  <a class="tab" href="#radar"><span class="n">05</span><span data-i="tab5"></span></a>
  <a class="tab" href="#method"><span class="n">06</span><span data-i="tab6"></span></a>
  <a class="tab" href="#data"><span class="n">07</span><span data-i="tab7"></span></a>
+ <a class="tab" href="#bt"><span class="n">08</span><span data-i="tab8"></span></a>
 </nav>
 <main id="view">
 <div class="panel" id="loadErr" hidden><div class="ph" data-i="noDataH"></div><div class="empty" id="loadMsg"></div></div>
@@ -406,6 +407,16 @@ textarea{width:100%;background:var(--input);border:1px solid var(--line2);border
 .xsum .v{font-family:var(--mono);font-size:17px;font-weight:600;line-height:1.3}.xsum .v small{font-size:11px;color:var(--dim);font-weight:500;margin-left:3px}
 .xsum .s{font-size:10.5px;color:var(--dim2);font-family:var(--mono)}
 @media(max-width:720px){.xsum{grid-template-columns:repeat(2,minmax(0,1fr))}.xsum>div:nth-child(3){border-left:0}.xsum>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.xsum.k6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1000px){.xsum.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.xsum.k6>div:nth-child(4){border-left:0}.xsum.k6>div:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:720px){.xsum.k6{grid-template-columns:repeat(2,minmax(0,1fr))}.xsum.k6>div:nth-child(odd){border-left:0}.xsum.k6>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.btf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 20px}
+.btf>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.btf label{font-size:10.5px;color:var(--dim2);letter-spacing:.06em}
+.btf .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.btf input.inp{width:74px;font-family:var(--mono)}
+.btf select.inp{width:100%}
+#btPctW{grid-column:span 2}@media(max-width:520px){#btPctW{grid-column:auto}}
+.btv{font-family:var(--mono)}.btv small{color:var(--dim2);font-size:10.5px}
 .xf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;font-size:11.5px}
 .xf label{color:var(--dim2);font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
 .xf .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0}
@@ -434,6 +445,31 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   </div>
   <div class="panel"><div class="ph"><span data-i="limH"></span></div><ol class="lim" id="lim"></ol><div class="footnote" style="padding:0 11px 10px" data-i="mP"></div></div>
  </div>
+</section>
+
+<section class="pane" id="p-bt">
+ <div class="panel"><div class="ph"><span data-i="btH"></span><span class="right" id="btCov"></span></div>
+  <div class="pb"><div class="btf">
+   <div><label data-i="btSrc"></label><span class="seg" id="btSrc"><button data-v="bf" aria-pressed="true" data-i="lgBf"></button><button data-v="live" aria-pressed="false" data-i="lgLive"></button></span></div>
+   <div><label data-i="btMode"></label><span class="seg" id="btMode"><button data-v="pct" aria-pressed="true" data-i="btPct"></button><button data-v="abs" aria-pressed="false" data-i="btAbs"></button></span></div>
+   <div id="btAbsW" hidden><label for="btThr" data-i="btThr"></label><span class="row"><input type="number" class="inp" id="btThr" min="5" max="99" step="1" value="70"></span></div>
+   <div id="btPctW"><label for="btQ" data-i="btQ"></label><span class="row"><input type="number" class="inp" id="btQ" min="50" max="99.5" step="0.5" value="95"><span class="hint">%</span><span class="hint" data-i="btOf"></span><input type="number" class="inp" id="btWin" min="20" max="365" step="5" value="90"><span class="hint" data-i="btDaysU"></span></span></div>
+   <div><label for="btCool" data-i="btCool"></label><span class="row"><input type="number" class="inp" id="btCool" min="0" max="180" value="30"><span class="hint" data-i="btDaysU"></span></span></div>
+   <div><label for="btW" data-i="btW"></label><span class="row"><input type="number" class="inp" id="btW" min="5" max="120" value="30"><span class="hint" data-i="btTD"></span></span></div>
+   <div><label for="btDD" data-i="btDD"></label><span class="row"><input type="number" class="inp" id="btDD" min="1" max="50" step="0.5" value="10"><span class="hint">%</span></span></div>
+   <div><label for="btHold" data-i="btHold"></label><span class="row"><input type="number" class="inp" id="btHold" min="1" max="120" value="20"><span class="hint" data-i="btTD"></span></span></div>
+   <div><label for="btTheme" data-i="xScope"></label><select class="inp" id="btTheme"></select></div>
+  </div></div>
+ </div>
+ <div class="panel"><div class="xsum k6" id="btK"></div></div>
+ <div class="mg">
+  <div class="panel"><div class="ph"><span data-i="btCurveH"></span><span class="right" id="btCurveR"></span></div>
+   <div style="position:relative;height:250px;padding:4px 6px 0"><svg id="btCurve" style="width:100%;height:100%;display:block"></svg></div>
+   <div class="footnote" style="padding:4px 11px 10px" data-i="btCurveNote"></div></div>
+  <div class="panel"><div class="ph"><span data-i="btBandH"></span><span class="right" data-i="btBandR"></span></div><div class="tblw"><table class="tbl" id="btBand"></table></div></div>
+ </div>
+ <div class="panel"><div class="ph"><span data-i="btSigH"></span><span class="right"><span class="hint" id="btSigN" style="margin-right:8px"></span><button class="btn" id="btExport" data-i="btExport"></button></span></div><div class="tblw" style="max-height:460px"><table class="tbl" id="btSig"></table></div></div>
+ <div class="panel"><div class="ph"><span data-i="btNoteH"></span></div><div class="pb"><ul class="xarch" id="btNotes"></ul></div></div>
 </section>
 
 <section class="pane" id="p-data">
@@ -529,6 +565,48 @@ spE403:['拒绝访问（HTTP 403）','アクセス拒否（HTTP 403）','Forbidd
 spETime:['请求超时','タイムアウト','Timed out'],
 spEConn:['连接失败','接続に失敗','Connection failed'],
 spE0:['返回 0 条','0 件を返しました','Returned 0 items'],
+lgLive:['实时','リアルタイム','Live'],lgBf:['新闻口径','ニュース指数','News index'],
+tab8:['回测','バックテスト','Backtest'],
+btH:['回测参数','バックテスト条件','Backtest settings'],btSrc:['指数口径','指数','Index'],btMode:['信号阈值','シグナル閾値','Signal threshold'],
+btPct:['自身分位','過去分位','Own percentile'],btAbs:['固定值','固定値','Fixed level'],btThr:['指数上穿','指数が上抜け','Index crosses'],
+btQ:['上穿过去分位','過去の分位を上抜け','Crosses percentile'],btOf:['· 窗口','· 期間','· over'],btDaysU:['天','日','days'],btTD:['个交易日','営業日','trading days'],
+btCool:['冷却期','クールダウン','Cooldown'],btW:['观察窗口','観察期間','Window'],btDD:['命中回撤线','的中ライン（下落率）','Hit drawdown'],btHold:['策略持有','戦略の保有期間','Strategy holding'],
+btAll:['全部主题','全テーマ','All themes'],
+btCovBf:[(d,a,b,p)=>`新闻口径 · ${d} 天（${a} – ${b}）· 回溯进度 ${p}%`,(d,a,b,p)=>`ニュース指数 · ${d} 日（${a} – ${b}）· 取得進捗 ${p}%`,(d,a,b,p)=>`News index · ${d} days (${a} – ${b}) · backfill ${p}%`],
+btCovLive:[(d,a,b)=>`实时指数 · ${d} 天（${a} – ${b}）`,(d,a,b)=>`リアルタイム指数 · ${d} 日（${a} – ${b}）`,(d,a,b)=>`Live index · ${d} days (${a} – ${b})`],
+btNoData:['这个口径还没有可回测的数据。新闻口径在每次定时运行时逐步补齐，约一两周补满一年。','この指数にはまだデータがありません。ニュース指数は定時実行のたびに少しずつ取得し、1〜2 週間で 1 年分そろいます。','No data for this index yet. The news index fills in on every scheduled run and reaches a full year in about one to two weeks.'],
+btRunning:['计算中…','計算中…','Computing…'],
+bkSig:['信号','シグナル','Signals'],bkSigS:[(c,p)=>`已完成 ${c} · 待定 ${p}`,(c,p)=>`確定 ${c} · 判定待ち ${p}`,(c,p)=>`${c} settled · ${p} pending`],
+bkHit:['命中率','的中率','Hit rate'],bkBase:[v=>`基准 ${v}`,v=>`ベースライン ${v}`,v=>`baseline ${v}`],
+bkR20:['信号后 20 日','シグナル後 20 日','20 days after'],bkDD:['窗口内最大回撤','期間内の最大下落','Max drawdown in window'],
+bkLag:['平均领先','平均リード','Average lead'],bkLagS:['命中信号到触线的交易日','的中までの営業日','trading days until the hit line'],
+bkStrat:['做空策略累计','ショート戦略 累計','Short strategy, total'],bkStratS:[(w,n)=>`胜率 ${w} · ${n} 笔`,(w,n)=>`勝率 ${w} · ${n} 回`,(w,n)=>`win rate ${w} · ${n} trades`],
+btCurveH:['信号后做空 · 累计收益','シグナル後ショート · 累積リターン','Short after signals · cumulative return'],
+btCurveNote:['实线：每个信号做空对应标的篮子并持有设定天数，多笔同时持有时等权；虚线：同期等权持有范围内全部标的。未计交易成本和融券费用。','実線：シグナルごとに対応銘柄バスケットを空売りし設定日数保有（同時保有は均等）。破線：同期間に対象の全銘柄を均等保有。取引コスト・貸株料は含みません。','Solid: short the mapped basket for the holding period after each signal, equal-weighting overlapping trades. Dashed: equal-weight long of every ticker in scope. No trading or borrow costs.'],
+btStrat:['做空策略','ショート戦略','Short strategy'],btBench:['等权持有','均等保有','Equal-weight long'],
+btBandH:['按档位的后续表现','ゾーン別のその後','What followed, by zone'],btBandR:['全部主题日 · 不只是信号日','全テーマ日 · シグナル日に限らない','all theme-days, not just signals'],
+btBandCols:[['档位','天数','命中概率','5 日','20 日','最大回撤'],['ゾーン','日数','的中確率','5 日','20 日','最大下落'],['Zone','Days','Hit odds','5 d','20 d','Max DD']],
+btSigH:['信号明细','シグナル一覧','Signals'],btExport:['导出 CSV','CSV 出力','Export CSV'],btSigN:[n=>`共 ${n} 个`,n=>`${n} 件`,n=>`${n} signals`],
+btCols:[['日期','主题','指数','阈值','5 日','10 日','20 日','最大回撤','结果','领先'],['日付','テーマ','指数','閾値','5 日','10 日','20 日','最大下落','結果','リード'],['Date','Theme','Index','Threshold','5 d','10 d','20 d','Max DD','Result','Lead']],
+btNoSig:['当前参数下没有信号，可以降低阈值或缩短冷却期。','この条件ではシグナルがありません。閾値やクールダウンを下げてみてください。','No signals with these settings; try a lower threshold or a shorter cooldown.'],
+btNoteH:['回测规则','ルール','How the backtest works'],
+btNotes:[[
+ '信号：指数当天上穿阈值（前一天在阈值下方），同一主题在冷却期内不重复记录。“自身分位”阈值只用信号日之前的数据计算，不看未来。',
+ '入场：信号日的下一个交易日收盘价；每个主题映射的标的等权组成一个篮子。',
+ '命中：观察窗口内篮子相对入场价的最大回撤达到命中线。窗口还没走完、也还没命中的记为待定，不计入命中率。',
+ '基准：同一范围内所有主题、所有日子都按同样规则计算，用来判断信号日是否比随便哪天更容易下跌。',
+ '新闻口径指数来自 Google 新闻检索结果，覆盖度随时间和主题变化；实时指数从 2026-12-04 开始积累。结果仅供研究，不构成投资建议。'],
+ ['シグナル：指数がその日に閾値を上抜け（前日は閾値未満）。同じテーマはクールダウン期間中は再記録しません。「過去分位」の閾値はシグナル日より前のデータだけで計算し、未来を参照しません。',
+ 'エントリー：シグナル日の翌営業日の終値。テーマごとの対応銘柄を均等ウェイトのバスケットにします。',
+ '的中：観察期間内にバスケットがエントリー価格から的中ラインまで下落。期間が終わっておらず未的中のものは判定待ちとし、的中率に含めません。',
+ 'ベースライン：対象の全テーマ・全日を同じルールで計算し、シグナル日が任意の日より下落しやすいかを比べます。',
+ 'ニュース指数は Google ニュース検索の結果に基づき、時期やテーマで網羅度が異なります。リアルタイム指数は 2026-12-04 から蓄積。研究用であり投資助言ではありません。'],
+ ['Signal: the index crosses above the threshold (below it the day before); the same theme is not logged again within the cooldown. The own-percentile threshold uses only data before the signal day, so nothing looks ahead.',
+ 'Entry: the close on the next trading day after the signal; each theme’s mapped tickers form an equal-weight basket.',
+ 'Hit: the basket falls to the hit line from the entry price within the window. Signals whose window has not finished and have not hit are pending and left out of the hit rate.',
+ 'Baseline: every theme-day in scope is measured the same way, to show whether signal days fall more often than any day.',
+ 'The news index comes from Google News search results, whose coverage varies by period and theme; the live index starts on 2026-12-04. Research only, not investment advice.']],
+btResult:{hit:['命中','的中','Hit'],miss:['未命中','外れ','Miss'],pend:['待定','判定待ち','Pending']},
 title:['HYPEMETER · 舆情热度仪','HYPEMETER · 世論ヒートメーター','HYPEMETER · Sentiment Heat Meter'],
 themeToLight:['切换到浅色主题','ライトテーマに切替','Switch to light theme'],themeToDark:['切换到深色主题','ダークテーマに切替','Switch to dark theme'],
 brandSub:['舆情热度仪 · 见顶预警终端','世論ヒートメーター · ピーク警報','Sentiment heat meter · peak early warning'],
@@ -565,7 +643,7 @@ comp:[['提及量强度','跨平台扩散','专业视角介入','情绪强度','
 intent:['内容意图：','コンテンツの意図：','Content intent: '],latest:['最新命中：','直近のヒット：','Latest match: '],
 noSampleV:[d=>`今天抓到的内容里没有命中这个主题的关键词，所以没有分数，也不计入综合指数。${d?'最近一次有样本是 '+d+'。':'还没有过有样本的日子。'}`,d=>`本日の取得内容にこのテーマのキーワードがなく、スコアなし・総合指数対象外です。${d?'直近のサンプル日：'+d+'。':'サンプルがあった日はまだありません。'}`,d=>`Nothing collected today matched this theme, so it has no score and is left out of the composite. ${d?'Last day with data: '+d+'.':'No day with data yet.'}`],
 jump:[(n,t)=>`关联标的 <b>${n}</b> 个${t?' · 近 20 日 '+t:''}`,(n,t)=>`関連銘柄 <b>${n}</b>${t?' · 20 日 '+t:''}`,(n,t)=>`<b>${n}</b> linked tickers${t?' · 20-day '+t:''}`],
-real:[(n,k,s,d)=>`<b>今日实测</b> 命中公开信息 <b>${n}</b> 条 · 覆盖 <b>${k}</b> 个平台。${s?'命中样本：'+s:''}<br>曲线只画实测点（已积累 ${d} 天），不足的部分留空，不做填充。`,(n,k,s,d)=>`<b>本日の実測</b> 公開情報 <b>${n}</b> 件にヒット · <b>${k}</b> プラットフォーム。${s?'ヒット例：'+s:''}<br>グラフは実測点のみ（蓄積 ${d} 日）。足りない部分は空欄のままで補完しません。`,(n,k,s,d)=>`<b>Measured today</b>: <b>${n}</b> public items matched across <b>${k}</b> platform(s). ${s?'Examples: '+s:''}<br>The chart plots measured days only (${d} so far); gaps stay empty and nothing is back-filled.`],
+real:[(n,k,s,d)=>`<b>今日实测</b> 命中公开信息 <b>${n}</b> 条 · 覆盖 <b>${k}</b> 个平台。${s?'命中样本：'+s:''}<br>实线为实时指数，只画实测点（已积累 ${d} 天）；蓝色虚线为新闻口径指数（Google 新闻回溯），两者口径不同，不拼接。`,(n,k,s,d)=>`<b>本日の実測</b> 公開情報 <b>${n}</b> 件にヒット · <b>${k}</b> プラットフォーム。${s?'ヒット例：'+s:''}<br>実線はリアルタイム指数で実測点のみ（蓄積 ${d} 日）。青い破線はニュース指数（Google ニュースの遡及取得）で、算出方法が異なるため接続しません。`,(n,k,s,d)=>`<b>Measured today</b>: <b>${n}</b> public items matched across <b>${k}</b> platform(s). ${s?'Examples: '+s:''}<br>The solid line is the live index, measured days only (${d} so far); the dashed blue line is the news index rebuilt from Google News. They are measured differently and are not spliced together.`],
 realNo:[(n,d)=>`<b>今日实测</b> 今天抓到的内容里没有命中「${n}」的关键词，不计分，也不计入综合指数。已积累 ${d} 天。`,(n,d)=>`<b>本日の実測</b> 本日の取得内容に「${n}」のキーワードはなく、スコアなし・総合指数対象外です。蓄積 ${d} 日。`,(n,d)=>`<b>Measured today</b>: nothing collected today matched “${n}”, so it has no score and is left out of the composite. ${d} day(s) collected.`],
 reconH:['事件对账 · 指数 vs 真实行情','イベント照合 · 指数 vs 実際の相場','Event check · index vs real prices'],
 tHit:['命中','的中','Hit'],tDiv:['背离','乖離','Diverged'],tPend:['观察中','観察中','Watching'],tDone:['已到期','満期','Matured'],tNomap:['无映射','対応なし','No mapping'],
@@ -740,29 +818,32 @@ function dash(){const a=T[S.a],st=a.idx==null,c=zc(a.idx);
 /* 主图：琥珀色面积线，70 警戒 / 85 高危 虚线，悬停提示 */
 const svg=$('chartsvg'),tip=$('tip');let CP=[];
 function draw(){if(!D||!S.a)return;const a=T[S.a],Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;
- const cut=new Date(D.date);cut.setDate(cut.getDate()-S.range);const cs=cut.toISOString().slice(0,10),d=a.series.filter(p=>p[0]>=cs);
+ const cut=new Date(D.date);cut.setDate(cut.getDate()-S.range);const cs=cut.toISOString().slice(0,10),d=a.series.filter(p=>p[0]>=cs),db=(a.series_bf||[]).filter(p=>p[0]>=cs);
  const m={l:34,r:L==='zh'?54:L==='ja'?82:66,t:16,b:24},iw=Wd-m.l-m.r,ih=H-m.t-m.b,y=v=>m.t+(1-v/100)*ih;
  let g=`<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--amber)" stop-opacity=".32"/><stop offset="1" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs>`;
  g+=`<rect x="${m.l}" y="${y(100)}" width="${iw}" height="${y(85)-y(100)}" fill="rgba(255,61,77,.06)"/><rect x="${m.l}" y="${y(85)}" width="${iw}" height="${y(70)-y(85)}" fill="rgba(255,176,32,.035)"/>`;
  for(let v=0;v<=100;v+=20)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+3}" text-anchor="end" font-size="10" fill="var(--axis)" font-family="var(--mono)">${v}</text>`;
  [[th().high,'cHigh','var(--amber)'],[th().signal,'cSig','var(--red2)']].forEach(([v,l,c])=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="3 4" opacity=".6"/><text x="${m.l+iw+6}" y="${y(v)+3}" font-size="10" fill="${c}" font-family="var(--mono)">${v} ${tr(l)}</text>`});
  CP=[];
- if(d.length<2){g+=`<text x="${m.l+iw/2}" y="${m.t+ih/2}" text-anchor="middle" font-size="12" fill="var(--dim2)">${esc(tr('chartNeed',d.length))}</text>`;
+ if(d.length<2&&db.length<2){g+=`<text x="${m.l+iw/2}" y="${m.t+ih/2}" text-anchor="middle" font-size="12" fill="var(--dim2)">${esc(tr('chartNeed',d.length))}</text>`;
   if(d.length===1){const p=d[0];g+=`<circle cx="${m.l+iw}" cy="${y(p[1])}" r="4" fill="var(--amber)"/><text x="${m.l+iw-8}" y="${y(p[1])-8}" text-anchor="end" font-size="11" fill="var(--amber)" font-family="var(--mono)">${f1(p[1])}</text>`}
   svg.innerHTML=g;return}
- const t0=Date.parse(d[0][0]),t1=Date.parse(d[d.length-1][0]),x=s=>m.l+(Date.parse(s)-t0)/((t1-t0)||1)*iw;
+ const U=[...new Set([...d,...db].map(p=>p[0]))].sort(),t0=Date.parse(U[0]),t1=Date.parse(U[U.length-1]),x=s=>m.l+(Date.parse(s)-t0)/((t1-t0)||1)*iw;
  const nr=Wd<520,step=(t1-t0)/864e5>200?2:1;let mc=0;
- d.forEach(p=>{if(p[0].slice(8)==='01'){mc++;if((nr||step===2)&&mc%2)return;g+=`<text x="${x(p[0])}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--axis)" font-family="var(--mono)">${tr('month',+p[0].slice(5,7))}</text>`}});
- if(mc===0)[d[0],d[d.length-1]].forEach((p,i)=>{g+=`<text x="${x(p[0])}" y="${H-6}" text-anchor="${i?'end':'start'}" font-size="10" fill="var(--axis)" font-family="var(--mono)">${md(p[0])}</text>`});
- const pts=d.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
- g+=`<polygon points="${m.l},${y(0)} ${pts} ${x(d[d.length-1][0])},${y(0)}" fill="url(#fa)"/><polyline points="${pts}" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linejoin="round"/>`;
+ U.map(u=>[u]).forEach(p=>{if(p[0].slice(8)==='01'){mc++;if((nr||step===2)&&mc%2)return;g+=`<text x="${x(p[0])}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--axis)" font-family="var(--mono)">${tr('month',+p[0].slice(5,7))}</text>`}});
+ if(mc===0)[[U[0]],[U[U.length-1]]].forEach((p,i)=>{g+=`<text x="${x(p[0])}" y="${H-6}" text-anchor="${i?'end':'start'}" font-size="10" fill="var(--axis)" font-family="var(--mono)">${md(p[0])}</text>`});
+ if(db.length>1){g+=`<polyline points="${db.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round" opacity=".9"/>`;
+  g+=`<g font-size="10" font-family="var(--mono)"><line x1="${m.l+4}" x2="${m.l+20}" y1="${m.t-6}" y2="${m.t-6}" stroke="var(--amber)" stroke-width="2"/><text x="${m.l+24}" y="${m.t-3}" fill="var(--txt2)">${esc(tr('lgLive'))}</text><line x1="${m.l+92}" x2="${m.l+108}" y1="${m.t-6}" y2="${m.t-6}" stroke="var(--blue)" stroke-width="1.6" stroke-dasharray="4 3"/><text x="${m.l+112}" y="${m.t-3}" fill="var(--txt2)">${esc(tr('lgBf'))}</text></g>`}
+ if(d.length>1){const pts=d.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+  g+=`<polygon points="${x(d[0][0])},${y(0)} ${pts} ${x(d[d.length-1][0])},${y(0)}" fill="url(#fa)"/><polyline points="${pts}" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linejoin="round"/>`}
  D.events.filter(e=>e.theme===a.id&&e.date>=cs).forEach(e=>{const c=e.status==='hit'?'var(--teal)':e.status==='div'?'var(--red)':'var(--amber)';g+=`<circle cx="${x(e.date)}" cy="${y(e.idx)}" r="4.5" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`});
- const La=d[d.length-1];g+=`<circle cx="${x(La[0])}" cy="${y(La[1])}" r="4" fill="var(--amber)" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(La[0])}" cy="${y(La[1])}" r="9" fill="none" stroke="var(--amber)" opacity=".35"/><text x="${x(La[0])-10}" y="${y(La[1])-10}" text-anchor="end" font-size="11" font-weight="600" fill="var(--amber)" font-family="var(--mono)">${f1(La[1])}</text>`;
+ const La=d.length?d[d.length-1]:db[db.length-1];g+=`<circle cx="${x(La[0])}" cy="${y(La[1])}" r="4" fill="var(--amber)" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(La[0])}" cy="${y(La[1])}" r="9" fill="none" stroke="var(--amber)" opacity=".35"/><text x="${x(La[0])-10}" y="${y(La[1])-10}" text-anchor="end" font-size="11" font-weight="600" fill="var(--amber)" font-family="var(--mono)">${f1(La[1])}</text>`;
  g+=`<line id="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line3)" stroke-dasharray="2 3" opacity="0"/>`;
- svg.innerHTML=g;CP=d.map(p=>[x(p[0]),y(p[1]),p])}
+ svg.innerHTML=g;const LM=new Map(d.map(p=>[p[0],p[1]])),BM=new Map(db.map(p=>[p[0],p[1]]));
+ CP=U.map(u=>{const lv=LM.get(u),bv=BM.get(u);return[x(u),y(lv!=null?lv:(bv!=null?bv:0)),[u,lv,bv]]})}
 svg.addEventListener('mousemove',e=>{if(!CP.length)return;const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;let b=CP[0];for(const p of CP)if(Math.abs(p[0]-mx)<Math.abs(b[0]-mx))b=p;
  const cr=$('cross');if(cr){cr.setAttribute('x1',b[0]);cr.setAttribute('x2',b[0]);cr.setAttribute('opacity',1)}
- tip.innerHTML=`<span class="t">${esc(b[2][0])}</span>${f1(b[2][1])}`;tip.style.opacity=1;tip.style.left=Math.min(r.width-80,b[0]+10)+'px';tip.style.top=Math.max(0,b[1]-34)+'px'});
+ const[bd,lv,bv]=b[2];tip.innerHTML=`<span class="t">${esc(bd)}</span>${lv!=null?f1(lv):''}${bv!=null?`<span style="display:block;color:var(--blue);font-size:10.5px">${esc(tr('lgBf'))} ${f1(bv)}</span>`:''}`;tip.style.opacity=1;tip.style.left=Math.min(r.width-80,b[0]+10)+'px';tip.style.top=Math.max(0,b[1]-34)+'px'});
 svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;const cr=$('cross');if(cr)cr.setAttribute('opacity',0)});
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
@@ -863,7 +944,7 @@ async function load(){try{const r=await fetch('data/'+DATA[L]+'?t='+Date.now(),{
 
 /* ---------- 07 历史 · 下载 ---------- */
 const RG={zh:'cn',ja:'jp',en:'us'};
-const X={r:null,m:null,h:null,p:null};
+const X={r:null,m:null,h:null,p:null,b:null};
 const xBase=()=>'data/export/'+RG[L]+'/';
 const kb=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
 function pcsv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
@@ -874,8 +955,9 @@ const cq=v=>{v=String(v??'');return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+
 const toCSV=(head,rows)=>'﻿'+[head,...rows].map(r=>r.map(cq).join(',')).join('\r\n')+'\r\n';
 function saveAs(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 async function xText(f){const r=await fetch(xBase()+f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}
-async function xTable(k){if(!X[k]){const rows=pcsv(await xText(X.m[k==='h'?'history':'prices'].file)).filter(r=>r.length>1);X[k]={head:rows[0],rows:rows.slice(1)}}return X[k]}
-async function xLoad(){const r=RG[L];if(X.r!==r){X.r=r;X.m=X.h=X.p=null;
+const XF={h:'history',p:'prices',b:'history_bf'};
+async function xTable(k){if(!X[k]){const mk_=X.m[XF[k]];if(!mk_)throw new Error('no '+XF[k]);const rows=pcsv(await xText(mk_.file)).filter(r=>r.length>1);X[k]={head:rows[0],rows:rows.slice(1)}}return X[k]}
+async function xLoad(){const r=RG[L];if(X.r!==r){X.r=r;X.m=X.h=X.p=X.b=null;
   try{const res=await fetch(xBase()+'manifest.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw 0;X.m=await res.json()}catch(e){X.m=false}
   if(X.r!==r)return;
   if(X.m)try{await xTable('h')}catch(e){}}
@@ -929,9 +1011,105 @@ async function xRaw(btn){const f=btn.dataset.raw,d=btn.dataset.d,old='CSV';let e
   const head=['date','src','source','title','url','rank','heat','seen','weight','role','desc'];
   saveAs(`hypemeter_${X.r}_raw_${d}.csv`,toCSV(head,items.map(it=>[d,it.src,nm_[it.src]||it.src,it.title,it.url||'',it.rank??'',it.heat??'',it.seen??'',it.w??'',it.role||'',it.desc||''])),'text/csv;charset=utf-8')}
  catch(e){err=e;btn.title=tr('xErr',e.message||e)}finally{btn.disabled=false;btn.textContent=err?'!':old}}
+
+/* ---------- 08 回测（浏览器内计算） ---------- */
+const BT={src:'bf',mode:'pct'};let BTD=null,BTR=null,btTimer=null;
+const dnum=s=>Date.parse(s)/864e5;
+function bsearchGt(a,x){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<=x)lo=m+1;else hi=m}return lo}
+function quant(arr,q){if(!arr.length)return null;const a=[...arr].sort((x,y)=>x-y),pos=(a.length-1)*q/100,i=Math.floor(pos);return a[i]+(a[Math.min(a.length-1,i+1)]-a[i])*(pos-i)}
+function btParams(){const n=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)?v:d};
+ return{src:BT.src,mode:BT.mode,thr:n('btThr',70),q:Math.min(99.5,Math.max(50,n('btQ',95))),win:Math.max(20,n('btWin',90)),cool:Math.max(0,n('btCool',30)),
+  W:Math.max(2,Math.round(n('btW',30))),dd:Math.max(.5,n('btDD',10))/100,hold:Math.max(1,Math.round(n('btHold',20))),theme:$('btTheme').value||'all'}}
+async function btLoad(){const r=RG[L];await xLoad();
+ if(!X.m){btEmpty(tr('xNone'));return}
+ $('btK').innerHTML=`<div style="grid-column:1/-1" class="empty">${esc(tr('btRunning'))}</div>`;
+ try{await Promise.all([xTable('p'),xTable(BT.src==='bf'?'b':'h')])}catch(e){if(RG[L]===r)btEmpty(tr('btNoData'));return}
+ if(RG[L]!==r)return;btPrep();btRun()}
+function btEmpty(msg){BTR=null;$('btK').innerHTML=`<div style="grid-column:1/-1" class="empty">${esc(msg)}</div>`;['btBand','btSig'].forEach(i=>$(i).innerHTML='');$('btCurve').innerHTML='';$('btSigN').textContent='';$('btCov').textContent='';$('btNotes').innerHTML=tr('btNotes').map(x=>`<li>${esc(x)}</li>`).join('')}
+function btPrep(){const key=X.r+'|'+BT.src;if(BTD&&BTD.key===key)return;
+ const H=X[BT.src==='bf'?'b':'h'],P=X.p,hi=n=>H.head.indexOf(n),pi=n=>P.head.indexOf(n);
+ const series=new Map(),di=hi('date'),ti=hi('theme_id'),vi=hi('idx');
+ for(const r of H.rows){if(r[vi]==='')continue;let s=series.get(r[ti]);if(!s){s={d:[],v:[]};series.set(r[ti],s)}s.d.push(r[di]);s.v.push(+r[vi])}
+ for(const s of series.values()){const o=s.d.map((d,i)=>[d,s.v[i]]).sort((a,b)=>a[0]<b[0]?-1:1);s.d=o.map(x=>x[0]);s.v=o.map(x=>x[1]);s.n=s.d.map(dnum)}
+ const px=new Map(),tmap=new Map(),pd=pi('date'),ps=pi('secid'),pc=pi('close'),pt=pi('themes'),pn=pi('name');const nmS=new Map();
+ for(const r of P.rows){let x=px.get(r[ps]);if(!x){x={d:[],c:[]};px.set(r[ps],x);nmS.set(r[ps],r[pn]);r[pt].split('|').filter(Boolean).forEach(t=>{if(!tmap.has(t))tmap.set(t,[]);tmap.get(t).push(r[ps])})}x.d.push(r[pd]);x.c.push(+r[pc])}
+ for(const x of px.values()){const o=x.d.map((d,i)=>[d,x.c[i]]).sort((a,b)=>a[0]<b[0]?-1:1);x.d=o.map(z=>z[0]);x.c=o.map(z=>z[1])}
+ const all=[...series.values()].flatMap(s=>[s.d[0],s.d[s.d.length-1]]).filter(Boolean).sort();
+ BTD={key,series,px,tmap,nmS,first:all[0],last:all[all.length-1],days:new Set(H.rows.map(r=>r[di])).size};
+ const th=X.m.themes.filter(t=>series.has(t.id)&&tmap.has(t.id)),tn=t=>L==='zh'?t.name:(t['name_'+L]||t.name);
+ xOpts($('btTheme'),[['all',tr('btAll')],...th.map(t=>[t.id,tn(t)+(t.active?'':' · '+tr('xOff'))])],1)}
+// 某天之后的篮子表现：入场 = 信号日之后第一个交易日收盘
+function btFwd(secs,D,P,wantDaily){const legs=[];
+ for(const sid of secs){const x=BTD.px.get(sid);if(!x)continue;const e=bsearchGt(x.d,D);if(e>=x.d.length)continue;legs.push([x,e])}
+ if(!legs.length)return null;
+ const K=Math.max(P.W,P.hold,20),path=[1];let avail=K;
+ for(const[x,e]of legs)avail=Math.min(avail,x.d.length-1-e);
+ for(let k=1;k<=K;k++){let sum=0,n=0;for(const[x,e]of legs){if(e+k<x.c.length){sum+=x.c[e+k]/x.c[e];n++}}if(!n)break;path.push(sum/n)}
+ const at=h=>h<path.length?(path[h]-1)*100:null;
+ let dd=0,lag=null;for(let k=1;k<=Math.min(P.W,path.length-1);k++){const r=path[k]-1;if(r<dd)dd=r;if(lag==null&&r<=-P.dd)lag=k}
+ const done=avail>=P.W,st=lag!=null?'hit':done?'miss':'pend';
+ const o={entry:legs[0][0].d[legs[0][1]],r5:at(5),r10:at(10),r20:at(20),rH:at(P.hold),dd:dd*100,lag,st,done};
+ if(wantDaily){o.daily=[];const[x0,e0]=legs[0];for(let k=1;k<=P.hold;k++){if(e0+k>=x0.d.length)break;const day=x0.d[e0+k];let s_=0,n=0;
+   for(const[x,e]of legs){const j=bsearchGt(x.d,day)-1;if(j>e&&x.d[j]===day){s_+=x.c[j]/x.c[j-1]-1;n++}}if(n)o.daily.push([day,s_/n])}}
+ return o}
+function btRun(){if(!BTD)return;const P=btParams(),sigs=[],base=[];
+ for(const[tid,s]of BTD.series){if(P.theme!=='all'&&tid!==P.theme)continue;const secs=BTD.tmap.get(tid);if(!secs||!secs.length)continue;
+  let last=-1e9,j=0;
+  for(let i=0;i<s.d.length;i++){const v=s.v[i];let T=null;
+   if(P.mode==='abs')T=P.thr;else{while(j<i&&s.n[j]<s.n[i]-P.win)j++;const w=s.v.slice(j,i);if(w.length>=Math.max(20,P.win/3))T=Math.max(quant(w,P.q),10)}
+   const m=btFwd(secs,s.d[i],P,false);if(m)base.push({v,m});
+   if(T==null||i===0)continue;
+   if(v>=T&&s.v[i-1]<T&&s.n[i]-last>=P.cool){last=s.n[i];const mm=btFwd(secs,s.d[i],P,true);if(mm)sigs.push({date:s.d[i],tid,v,T,m:mm})}}}
+ sigs.sort((a,b)=>a.date<b.date?1:-1);BTR={P,sigs,base};btRender()}
+const pc1=v=>v==null||!isFinite(v)?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+const avg=a=>{const b=a.filter(v=>v!=null&&isFinite(v));return b.length?b.reduce((x,y)=>x+y,0)/b.length:null};
+function btRender(){const R=BTR;if(!R)return;const{P,sigs,base}=R,tn=id=>{const t=X.m.themes.find(z=>z.id===id);return t?(L==='zh'?t.name:(t['name_'+L]||t.name)):id};
+ $('btCov').textContent=BT.src==='bf'?tr('btCovBf',BTD.days,BTD.first||'—',BTD.last||'—',(X.m.history_bf&&X.m.history_bf.progress&&X.m.history_bf.progress.pct)||0):tr('btCovLive',BTD.days,BTD.first||'—',BTD.last||'—');
+ $('btNotes').innerHTML=tr('btNotes').map(x=>`<li>${esc(x)}</li>`).join('');
+ const set=sigs.filter(x=>x.m.st!=='pend'),hits=set.filter(x=>x.m.st==='hit'),bset=base.filter(b=>b.m.st!=='pend'),bh=bset.filter(b=>b.m.st==='hit');
+ const hr=set.length?hits.length/set.length*100:null,bhr=bset.length?bh.length/bset.length*100:null;
+ // 策略曲线
+ const pos=new Map();for(const x of sigs)for(const[d,r]of x.m.daily||[]){if(!pos.has(d))pos.set(d,[]);pos.get(d).push(-r)}
+ const scopeSecs=[...new Set([...BTD.series.keys()].filter(t=>P.theme==='all'||t===P.theme).flatMap(t=>BTD.tmap.get(t)||[]))];
+ const start=BTD.first,bench=new Map();
+ for(const sid of scopeSecs){const x=BTD.px.get(sid);if(!x)continue;for(let i=1;i<x.d.length;i++){if(x.d[i]<start)continue;if(!bench.has(x.d[i]))bench.set(x.d[i],[]);bench.get(x.d[i]).push(x.c[i]/x.c[i-1]-1)}}
+ const days=[...new Set([...bench.keys()])].sort();let eq=1,eb=1,peak=1,mdd=0;const cs=[],cb=[];
+ for(const d of days){const a=pos.get(d);eq*=1+(a?avg(a):0);eb*=1+avg(bench.get(d));peak=Math.max(peak,eq);mdd=Math.min(mdd,eq/peak-1);cs.push([d,eq]);cb.push([d,eb])}
+ const trades=sigs.filter(x=>x.m.rH!=null&&(x.m.done||x.m.daily.length>=P.hold)),wins=trades.filter(x=>x.m.rH<0);
+ const K=[[tr('bkSig'),`${sigs.length}`,tr('bkSigS',set.length,sigs.length-set.length)],
+  [tr('bkHit'),hr==null?'—':Math.round(hr)+'%',tr('bkBase',bhr==null?'—':Math.round(bhr)+'%')],
+  [tr('bkR20'),pc1(avg(sigs.map(x=>x.m.r20))),tr('bkBase',pc1(avg(base.map(b=>b.m.r20))))],
+  [tr('bkDD'),pc1(avg(set.map(x=>x.m.dd))),tr('bkBase',pc1(avg(bset.map(b=>b.m.dd))))],
+  [tr('bkLag'),hits.length?`${avg(hits.map(x=>x.m.lag)).toFixed(1)}<small>${tr('btTD')}</small>`:'—',tr('bkLagS')],
+  [tr('bkStrat'),pc1((eq-1)*100),tr('bkStratS',trades.length?Math.round(wins.length/trades.length*100)+'%':'—',trades.length)]];
+ $('btK').innerHTML=K.map(([l,v,s_])=>`<div><span class="l">${esc(l)}</span><div class="v">${v}</div><div class="s">${esc(s_)}</div></div>`).join('');
+ $('btCurveR').textContent=days.length?`${md(days[0])} – ${md(days[days.length-1])} · MDD ${pc1(mdd*100)}`:'';
+ btCurve(cs,cb,sigs);
+ // 档位
+ const bc=tr('btBandCols');
+ $('btBand').innerHTML=`<thead><tr>${bc.map((c,i)=>`<th${i?' class="num"':''}>${c}</th>`).join('')}</tr></thead><tbody>`+[...ZK].reverse().map(z=>{const b=base.filter(x=>zoneOf(x.v)===z),bd=b.filter(x=>x.m.st!=='pend');
+  return`<tr><td><span class="tag z-${z}">${esc(zl(z))}</span></td><td class="num">${b.length}</td><td class="num">${bd.length?Math.round(bd.filter(x=>x.m.st==='hit').length/bd.length*100)+'%':'—'}</td><td class="num ${ud(avg(b.map(x=>x.m.r5)))}">${pc1(avg(b.map(x=>x.m.r5)))}</td><td class="num ${ud(avg(b.map(x=>x.m.r20)))}">${pc1(avg(b.map(x=>x.m.r20)))}</td><td class="num">${pc1(avg(bd.map(x=>x.m.dd)))}</td></tr>`}).join('')+'</tbody>';
+ // 信号表
+ const cols=tr('btCols'),RS=W.btResult;$('btSigN').textContent=tr('btSigN',sigs.length);
+ $('btSig').innerHTML=sigs.length?`<thead><tr>${cols.map((c,i)=>`<th${i>1&&i<9?' class="num"':''}>${c}</th>`).join('')}</tr></thead><tbody>`+sigs.slice(0,400).map(x=>`<tr><td class="mono" style="color:var(--dim)">${x.date}</td><td>${esc(tn(x.tid))}</td><td class="num">${f1(x.v)}</td><td class="num" style="color:var(--dim2)">${f1(x.T)}</td>${[x.m.r5,x.m.r10,x.m.r20].map(v=>`<td class="num ${ud(v)}">${pc1(v)}</td>`).join('')}<td class="num">${pc1(x.m.dd)}</td><td><span class="tag ${x.m.st==='pend'?'pend':x.m.st}">${esc(RS[x.m.st][li()])}</span></td><td class="num" style="color:var(--dim)">${x.m.lag==null?'—':x.m.lag+tr('dayU')}</td></tr>`).join('')+'</tbody>'
+  :`<tbody><tr><td><div class="empty">${esc(tr('btNoSig'))}</div></td></tr></tbody>`}
+function btCurve(cs,cb,sigs){const svg_=$('btCurve'),Wd=svg_.clientWidth,H=svg_.clientHeight;if(!Wd||cs.length<2){svg_.innerHTML=cs.length<2?`<text x="50%" y="50%" text-anchor="middle" font-size="12" fill="var(--dim2)">${esc(tr('btNoSig'))}</text>`:'';return}
+ const m={l:44,r:12,t:18,b:22},iw=Wd-m.l-m.r,ih=H-m.t-m.b,vals=[...cs,...cb].map(p=>p[1]-1),lo=Math.min(0,...vals),hi=Math.max(0,...vals),pad=(hi-lo)*.08||.01,y0=lo-pad,y1=hi+pad;
+ const t0=dnum(cs[0][0]),t1=dnum(cs[cs.length-1][0]),x=d=>m.l+(dnum(d)-t0)/((t1-t0)||1)*iw,y=v=>m.t+(1-(v-y0)/(y1-y0))*ih;
+ let g='';const step=(y1-y0)/4;for(let i=0;i<=4;i++){const v=y0+step*i;g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+3}" text-anchor="end" font-size="10" fill="var(--axis)" font-family="var(--mono)">${(v*100).toFixed(0)}%</text>`}
+ g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line3)"/>`;
+ const months=[...new Set(cs.map(p=>p[0].slice(0,7)))];months.forEach((mo,i)=>{if(months.length>8&&i%2)return;const d=cs.find(p=>p[0].startsWith(mo))[0];g+=`<text x="${x(d)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--axis)" font-family="var(--mono)">${tr('month',+mo.slice(5,7))}</text>`});
+ sigs.forEach(sg_=>{if(sg_.m.entry>=cs[0][0])g+=`<line x1="${x(sg_.m.entry)}" x2="${x(sg_.m.entry)}" y1="${m.t+ih-6}" y2="${m.t+ih}" stroke="var(--red2)" opacity=".7"/>`});
+ const pl=(arr,c,dash,wd)=>`<polyline points="${arr.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]-1).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${wd}" ${dash?'stroke-dasharray="4 3"':''} stroke-linejoin="round"/>`;
+ g+=pl(cb,'var(--txt2)',1,1.2)+pl(cs,'var(--teal)',0,1.8);
+ g+=`<g font-size="10" font-family="var(--mono)"><line x1="${m.l+4}" x2="${m.l+20}" y1="${m.t-8}" y2="${m.t-8}" stroke="var(--teal)" stroke-width="2"/><text x="${m.l+24}" y="${m.t-5}" fill="var(--txt2)">${esc(tr('btStrat'))}</text><line x1="${m.l+110}" x2="${m.l+126}" y1="${m.t-8}" y2="${m.t-8}" stroke="var(--txt2)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="${m.l+130}" y="${m.t-5}" fill="var(--txt2)">${esc(tr('btBench'))}</text></g>`;
+ svg_.innerHTML=g}
+function btExport(){if(!BTR||!BTR.sigs.length)return;const tn=id=>{const t=X.m.themes.find(z=>z.id===id);return t?t.name:id};
+ const head=['date','theme_id','theme','index','threshold','entry','ret_5d','ret_10d','ret_20d','ret_hold','max_drawdown','result','lead_days'];
+ saveAs(`hypemeter_${X.r}_backtest_${BT.src}.csv`,toCSV(head,BTR.sigs.map(x=>[x.date,x.tid,tn(x.tid),x.v,x.T==null?'':+x.T.toFixed(2),x.m.entry,...[x.m.r5,x.m.r10,x.m.r20,x.m.rH,x.m.dd].map(v=>v==null?'':+v.toFixed(3)),x.m.st,x.m.lag??''])),'text/csv;charset=utf-8')}
 function setLang(l){if(!LS.includes(l))return;const changed=l!==L;L=l;try{localStorage.setItem('xhs-lang',l)}catch(e){}statics();if(changed)load();else if(D)all()}
-const PN=['dash','mapping','threshold','outlook','radar','method','data'];
-function route(){if(!D)return;const h=location.hash.slice(1);let k=PN.includes(h)?h:'dash';if(!D.themes.length&&k!=='data')k='method';if(k==='data')xLoad();PN.forEach(p=>$('p-'+p).classList.toggle('on',p===k));document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));requestAnimationFrame(()=>{draw();rdraw();satDraw()})}
+const PN=['dash','mapping','threshold','outlook','radar','method','data','bt'];
+function route(){if(!D)return;const h=location.hash.slice(1);let k=PN.includes(h)?h:'dash';if(!D.themes.length&&k!=='data'&&k!=='bt')k='method';if(k==='data')xLoad();if(k==='bt')btLoad();PN.forEach(p=>$('p-'+p).classList.toggle('on',p===k));document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const ca=document.querySelector('#tabs a[aria-current]');if(ca&&ca.scrollIntoView)ca.scrollIntoView({block:'nearest',inline:'nearest'});requestAnimationFrame(()=>{draw();rdraw();satDraw()})}
 const seg=(id,key,fn,num)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;S[key]=num?+b.dataset.v:b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn()});
 window.addEventListener('hashchange',route);
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
@@ -956,6 +1134,11 @@ $('srcPop').addEventListener('mouseenter',()=>clearTimeout(spT));$('srcPop').add
 $('srcPop').addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('a'))spHide(1)});
 document.addEventListener('click',()=>{if(!$('srcPop').hidden)spHide(1)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('srcPop').hidden)spHide(1)});
+[['btSrc','src'],['btMode','mode']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||BT[k]===b.dataset.v)return;BT[k]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(k==='mode'){$('btAbsW').hidden=BT.mode!=='abs';$('btPctW').hidden=BT.mode!=='pct';btRun()}else{BTD=null;if(BT.src==='live'&&BT.mode==='pct'){BT.mode='abs';$('btThr').value=85;$('btMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='abs'));$('btAbsW').hidden=false;$('btPctW').hidden=true}btLoad()}}));
+['btThr','btQ','btWin','btCool','btW','btDD','btHold','btTheme'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(btTimer);btTimer=setTimeout(btRun,180)}));
+$('btTheme').addEventListener('change',btRun);$('btExport').addEventListener('click',btExport);
+new ResizeObserver(()=>{if(BTR&&location.hash==='#bt')btRender()}).observe($('btCurve'));
 statics();load();
 }
 </script>

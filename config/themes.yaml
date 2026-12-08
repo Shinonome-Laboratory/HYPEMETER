@@ -38,6 +38,16 @@ sources:
   eastmoney: true
   eastmoney_limit: 400
 
+# 新闻回溯：用 Google 新闻按日期搜索补回过去一年，算“新闻口径”指数（与实时指数分开）
+google: {hl: zh-CN, gl: CN, ceid: "CN:zh-Hans"}
+backfill:
+  days: 365             # 回溯天数
+  budget_s: 300         # 每次运行用于回填的时间预算（秒）
+  workers: 3
+  mention_k: 12.0       # 新闻条数的饱和常数
+  spread_full: 8        # 当天有 8 家媒体报道即扩散满分
+  expert_publishers: [新浪财经, 东方财富网, 证券时报, 证券时报网, 第一财经, 财新网, 经济观察网, 21财经, 21世纪经济报道, 中国证券报, 上海证券报, 中国基金报, 华尔街见闻, 界面新闻, Jiemian.com, 每日经济新闻, 国际金融报, 财联社, 证券日报, 雪球]
+
 # 每条样本计入提及量的权重。热榜按排名计 1~2，东财快讯量大（每天 400~500 条）且偏财经，
 # 设低一些，避免财经话题挤掉消费主题。东财仍计入“专业视角”和跨平台扩散。
 source_weights:

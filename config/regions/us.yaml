@@ -18,6 +18,8 @@ sources:
   - {id: marketwatch, name: MarketWatch, role: finance, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"}
   - {id: nyt_biz, name: NYT Business, role: finance, url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"}
 gnews_search: {enabled: true, weight: 0.2, max_items: 60}
+# 新闻回溯：Google 新闻按日期搜索补回过去一年，算“新闻口径”指数（与实时指数分开）
+backfill: {days: 365, budget_s: 300, workers: 3, mention_k: 12.0, spread_full: 8, expert_publishers: [Reuters, Bloomberg, Bloomberg.com, CNBC, The Wall Street Journal, WSJ, MarketWatch, Barron's, Financial Times, Yahoo Finance, Investopedia, Seeking Alpha, Forbes, Business Insider, Fortune, Morningstar, The Motley Fool, Benzinga, Investor's Business Daily, Zacks Investment Research, TheStreet, Kiplinger]}
 
 lexicon:
   emotion_strong: [crash, plunge, plunges, collapse, bubble, frenzy, mania, meltdown, panic, bankrupt, bankruptcy, skyrocket, soars, sell-off, selloff]
