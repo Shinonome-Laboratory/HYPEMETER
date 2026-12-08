@@ -16,14 +16,9 @@
   "tickers": []
  },
  "nasa": {
-  "t": 1796395329.6406243,
-  "tickers": [
-   {
-    "secid": "yf.NASA",
-    "name": "Tema Space Innovators ETF",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737656.9806573,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "huang": {
   "t": 1796395330.1190636,
@@ -150,14 +145,9 @@
   "tickers": []
  },
  "riot": {
-  "t": 1796455711.376558,
-  "tickers": [
-   {
-    "secid": "yf.RIOT",
-    "name": "Riot Platforms, Inc.",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737657.4169114,
+  "tickers": [],
+  "rejected": "common"
  },
  "china": {
   "t": 1796455711.8685284,
@@ -276,14 +266,9 @@
   "tickers": []
  },
  "dream": {
-  "t": 1796505378.1212704,
-  "tickers": [
-   {
-    "secid": "yf.1126.HK",
-    "name": "DREAM INT'L",
-    "market": "港股"
-   }
-  ]
+  "t": 1796737657.8934417,
+  "tickers": [],
+  "rejected": "common"
  },
  "duracell": {
   "t": 1796505378.6305602,
@@ -356,14 +341,9 @@
   "tickers": []
  },
  "advent": {
-  "t": 1796591694.8194633,
-  "tickers": [
-   {
-    "secid": "yf.ADNH",
-    "name": "Advent Technologies Holdings, I",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737658.8517766,
+  "tickers": [],
+  "rejected": "common"
  },
  "media": {
   "t": 1796591695.3305042,
@@ -450,24 +430,14 @@
   "tickers": []
  },
  "bird": {
-  "t": 1796629844.4057853,
-  "tickers": [
-   {
-    "secid": "yf.BIRD",
-    "name": "Smartbird, Inc.",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737658.8518338,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "week": {
-  "t": 1796629844.9616888,
-  "tickers": [
-   {
-    "secid": "yf.WEEK",
-    "name": "Roundhill Weekly T-Bill ETF",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737658.8518553,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "canadian": {
   "t": 1796629845.4680865,
@@ -618,14 +588,9 @@
   "tickers": []
  },
  "drop": {
-  "t": 1796735682.806474,
-  "tickers": [
-   {
-    "secid": "yf.DROP",
-    "name": "Fuse Science, Inc.",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737658.8518708,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "supreme court": {
   "t": 1796735683.2712324,
@@ -636,13 +601,8 @@
   "tickers": []
  },
  "time": {
-  "t": 1796737027.8210886,
-  "tickers": [
-   {
-    "secid": "yf.TIME",
-    "name": "Clockwise U.S. Core Equity ETF",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737658.8518891,
+  "tickers": [],
+  "rejected": "symbol"
  }
 }

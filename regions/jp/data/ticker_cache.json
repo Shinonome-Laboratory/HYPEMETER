@@ -12,24 +12,14 @@
   "tickers": []
  },
  "Muse": {
-  "t": 1796423240.233469,
-  "tickers": [
-   {
-    "secid": "yf.MUSE",
-    "name": "TCW Multisector Credit Income E",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737638.5161328,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "Tips": {
-  "t": 1796423240.7271895,
-  "tickers": [
-   {
-    "secid": "yf.TIPS",
-    "name": "Tianrong Internet Products and",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737638.5161538,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "Twitter": {
   "t": 1796423241.1895478,
@@ -40,14 +30,9 @@
   "tickers": []
  },
  "LINE": {
-  "t": 1796423242.1982715,
-  "tickers": [
-   {
-    "secid": "yf.LINE",
-    "name": "Lineage, Inc.",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737638.5161695,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "Yahoo": {
   "t": 1796423242.6622412,
@@ -120,24 +105,9 @@
   "tickers": []
  },
  "NEWS": {
-  "t": 1796556195.7358057,
-  "tickers": [
-   {
-    "secid": "yf.NWSA",
-    "name": "News Corporation",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.NWS",
-    "name": "News Corporation",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.NWS.AX",
-    "name": "NEWS CORP B VOTING [NWS]",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737639.3646233,
+  "tickers": [],
+  "rejected": "common"
  },
  "piyolog": {
   "t": 1796591654.9378018,
@@ -180,14 +150,9 @@
   "tickers": []
  },
  "Tech": {
-  "t": 1796629824.0052958,
-  "tickers": [
-   {
-    "secid": "yf.TECH",
-    "name": "Bio-Techne Corp",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737639.3646526,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "Code": {
   "t": 1796629824.4835696,

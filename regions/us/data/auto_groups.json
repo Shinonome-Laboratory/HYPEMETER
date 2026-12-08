@@ -1,24 +1,4 @@
 {
- "x_230c5c9d": {
-  "id": "x_230c5c9d",
-  "name": "NASA",
-  "keywords": [
-   "NASA"
-  ],
-  "aliases": [
-   "NASA"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.NASA",
-    "name": "Tema Space Innovators ETF",
-    "market": "ETF/基金"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-04"
- },
  "x_a189c633": {
   "id": "x_a189c633",
   "name": "Oracle",
@@ -43,26 +23,6 @@
     "secid": "yf.ORAC.TO",
     "name": "ORACLE CDR (CAD HEDGED)",
     "market": "ETF/基金"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-05"
- },
- "x_2f530865": {
-  "id": "x_2f530865",
-  "name": "riot",
-  "keywords": [
-   "riot"
-  ],
-  "aliases": [
-   "riot"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.RIOT",
-    "name": "Riot Platforms, Inc.",
-    "market": "美股"
    }
   ],
   "category": "自动",
@@ -99,26 +59,6 @@
   "origin": "yahoo",
   "created": "2026-12-05"
  },
- "x_8812662d": {
-  "id": "x_8812662d",
-  "name": "Dream",
-  "keywords": [
-   "Dream"
-  ],
-  "aliases": [
-   "Dream"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.1126.HK",
-    "name": "DREAM INT'L",
-    "market": "港股"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-06"
- },
  "x_fa44835d": {
   "id": "x_fa44835d",
   "name": "Gaia",
@@ -138,105 +78,5 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-06"
- },
- "x_79181e62": {
-  "id": "x_79181e62",
-  "name": "Advent",
-  "keywords": [
-   "Advent"
-  ],
-  "aliases": [
-   "Advent"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.ADNH",
-    "name": "Advent Technologies Holdings, I",
-    "market": "美股"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-07"
- },
- "x_abaecf8c": {
-  "id": "x_abaecf8c",
-  "name": "Bird",
-  "keywords": [
-   "Bird"
-  ],
-  "aliases": [
-   "Bird"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.BIRD",
-    "name": "Smartbird, Inc.",
-    "market": "美股"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-07"
- },
- "x_172a8327": {
-  "id": "x_172a8327",
-  "name": "Week",
-  "keywords": [
-   "Week"
-  ],
-  "aliases": [
-   "Week"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.WEEK",
-    "name": "Roundhill Weekly T-Bill ETF",
-    "market": "ETF/基金"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-07"
- },
- "x_6e9d2536": {
-  "id": "x_6e9d2536",
-  "name": "Drop",
-  "keywords": [
-   "Drop"
-  ],
-  "aliases": [
-   "Drop"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.DROP",
-    "name": "Fuse Science, Inc.",
-    "market": "美股"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-08"
- },
- "x_07cc694b": {
-  "id": "x_07cc694b",
-  "name": "Time",
-  "keywords": [
-   "Time"
-  ],
-  "aliases": [
-   "Time"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.TIME",
-    "name": "Clockwise U.S. Core Equity ETF",
-    "market": "ETF/基金"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-08"
  }
 }

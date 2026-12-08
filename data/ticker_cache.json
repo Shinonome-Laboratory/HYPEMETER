@@ -20,14 +20,9 @@
   ]
  },
  "mate": {
-  "t": 1796377886.6819162,
-  "tickers": [
-   {
-    "secid": "yf.MATE",
-    "name": "Man Active Trend Enhanced ETF",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737619.7442503,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "qwen4": {
   "t": 1796377887.1439424,
@@ -74,24 +69,14 @@
   "tickers": []
  },
  "asic": {
-  "t": 1796423210.5555983,
-  "tickers": [
-   {
-    "secid": "yf.ASIC",
-    "name": "Ategrity Specialty Insurance Co",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737619.7442698,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "bullish": {
-  "t": 1796423211.021571,
-  "tickers": [
-   {
-    "secid": "yf.BLSH",
-    "name": "Bullish",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737620.1516085,
+  "tickers": [],
+  "rejected": "common"
  },
  "coding": {
   "t": 1796423211.502329,
@@ -172,24 +157,9 @@
   "tickers": []
  },
  "maas": {
-  "t": 1796455655.5690653,
-  "tickers": [
-   {
-    "secid": "yf.MAAS",
-    "name": "Maase Inc.",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.MGH.AX",
-    "name": "MAAS GROUP FPO [MGH]",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.MGH.XA",
-    "name": "MAAS GROUP FPO [MGH]",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737620.5557833,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "metaplanet": {
   "t": 1796455656.0587976,
@@ -260,28 +230,18 @@
   "tickers": []
  },
  "fofo": {
-  "t": 1796505290.49746,
-  "tickers": [
-   {
-    "secid": "yf.FOFO",
-    "name": "Hang Feng Technology Innovation",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737620.9611022,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "haidar": {
   "t": 1796505291.0026195,
   "tickers": []
  },
  "meme": {
-  "t": 1796505291.5292277,
-  "tickers": [
-   {
-    "secid": "yf.MEME",
-    "name": "Roundhill Meme Stock ETF",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737620.9611232,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "radware": {
   "t": 1796505292.0380528,
@@ -338,14 +298,9 @@
   "tickers": []
  },
  "navi": {
-  "t": 1796556192.2519562,
-  "tickers": [
-   {
-    "secid": "yf.NAVI",
-    "name": "Navient Holdings, Inc.",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737621.3826993,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "arkham": {
   "t": 1796591608.7985618,
@@ -356,24 +311,14 @@
   "tickers": []
  },
  "seed": {
-  "t": 1796591609.7520907,
-  "tickers": [
-   {
-    "secid": "yf.SEED",
-    "name": "Origin Agritech Limited",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737621.3827205,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "authentic": {
-  "t": 1796591610.256757,
-  "tickers": [
-   {
-    "secid": "yf.AHRO",
-    "name": "Authentic Holdings Inc.",
-    "market": "美股"
-   }
-  ]
+  "t": 1796737621.7943966,
+  "tickers": [],
+  "rejected": "common"
  },
  "bitmine": {
   "t": 1796591610.7602072,
@@ -484,24 +429,14 @@
   ]
  },
  "dram": {
-  "t": 1796698472.5141053,
-  "tickers": [
-   {
-    "secid": "yf.DRAM",
-    "name": "Roundhill Memory ETF",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737622.6366434,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "muse": {
-  "t": 1796698473.0038266,
-  "tickers": [
-   {
-    "secid": "yf.MUSE",
-    "name": "TCW Multisector Credit Income E",
-    "market": "ETF/基金"
-   }
-  ]
+  "t": 1796737622.6366658,
+  "tickers": [],
+  "rejected": "symbol"
  },
  "aigc": {
   "t": 1796698473.5103579,
