@@ -2,7 +2,8 @@
 
 - 查询按周进行（after:周一 before:下周一），一周结果达到上限（约 100 条，说明被截断）时拆成按天查。
 - 每次运行在时间预算内补一部分，最新的周先补；当前这一周每天重查一次，直到过完。
-- 条目只存日期、所属词库、标题、媒体名，按月存成 data/backfill/items-YYYY-MM.jsonl.gz。
+- 条目只存日期、所属词库、标题（最多 100 字）、媒体名，按天存成 data/backfill/items/YYYY-MM-DD.jsonl.gz；
+  查完的日子之后不再改写，文件按确定方式压缩，内容不变时 git 不会记为改动。
 - 新闻口径指数与实时指数用同样的五项构件，但“跨平台扩散”改为当天报道该主题的媒体家数；
   结果写入 data/daily_bf.csv，只为已经查过的日子写行（没查过 ≠ 热度为 0）。
 - 词库的查询词变了（别名改动）时，该词库的回填作废重查。
@@ -206,10 +207,13 @@ def run(cfg, groups, rroot, today: date, budget_s=None):
     return {"queries": nq, "items": len(new), "errors": errs, "stopped": stopped, "remaining": remaining}
 
 
-# ---------------- 条目存储 ----------------
+# ---------------- 条目存储（按天一个文件） ----------------
 
-def _month_path(rroot, m):
-    return _dir(rroot) / f"items-{m}.jsonl.gz"
+TITLE_MAX = 100
+
+
+def _day_path(rroot, d: str):
+    return _dir(rroot) / "items" / f"{d}.jsonl.gz"
 
 
 def _read(p: Path):
@@ -220,24 +224,50 @@ def _read(p: Path):
 
 
 def _write(p: Path, rows):
+    """确定性写出：固定行序、gzip 头不带时间戳，内容不变则文件字节不变。"""
     p.parent.mkdir(parents=True, exist_ok=True)
-    rows = sorted(rows, key=lambda r: (r["d"], r["g"], r["t"]))
-    with gzip.open(p, "wt", encoding="utf-8", compresslevel=9) as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+    rows = sorted(rows, key=lambda r: (r["g"], r["t"]))
+    body = "".join(json.dumps({"g": r["g"], "t": r["t"], "p": r.get("p", "")}, ensure_ascii=False,
+                              separators=(",", ":")) + "\n" for r in rows).encode("utf-8")
+    import io
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", compresslevel=9, mtime=0) as gz:
+        gz.write(body)
+    data = buf.getvalue()
+    if not p.exists() or p.read_bytes() != data:
+        p.write_bytes(data)
+
+
+def _migrate(rroot):
+    """旧格式（按月 items-YYYY-MM.jsonl.gz，行内带日期）拆成按天文件。"""
+    old = sorted(_dir(rroot).glob("items-*.jsonl.gz"))
+    if not old:
+        return
+    by = {}
+    for p in old:
+        for r in _read(p):
+            by.setdefault(r["d"], {})[(r["g"], r["t"][:TITLE_MAX])] = {"g": r["g"], "t": r["t"][:TITLE_MAX], "p": r.get("p", "")}
+    for d, rows in by.items():
+        cur = {(r["g"], r["t"]): r for r in _read(_day_path(rroot, d))}
+        cur.update(rows)
+        _write(_day_path(rroot, d), cur.values())
+    for p in old:
+        p.unlink()
 
 
 def merge_items(rroot, new, reset=()):
+    _migrate(rroot)
     reset = set(reset)
-    months = {r["d"][:7] for r in new}
+    days = {r["d"] for r in new}
     if reset:
-        months |= {p.name[6:13] for p in _dir(rroot).glob("items-*.jsonl.gz")}
-    for m in sorted(months):
-        p = _month_path(rroot, m)
-        cur = {(r["d"], r["g"], r["t"]): r for r in _read(p) if r["g"] not in reset}
+        days |= {p.name[:10] for p in (_dir(rroot) / "items").glob("*.jsonl.gz")}
+    for d in sorted(days):
+        p = _day_path(rroot, d)
+        cur = {(r["g"], r["t"]): r for r in _read(p) if r["g"] not in reset}
         for r in new:
-            if r["d"][:7] == m:
-                cur[(r["d"], r["g"], r["t"])] = {"d": r["d"], "g": r["g"], "t": r["t"], "p": r.get("p", "")}
+            if r["d"] == d:
+                t = r["t"][:TITLE_MAX]
+                cur[(r["g"], t)] = {"g": r["g"], "t": t, "p": r.get("p", "")}
         if cur:
             _write(p, cur.values())
         elif p.exists():
@@ -246,11 +276,15 @@ def merge_items(rroot, new, reset=()):
 
 def load_items(rroot):
     """{date: [item]}，同一天同标题只留一条。"""
+    _migrate(rroot)
     out = {}
-    for p in sorted(_dir(rroot).glob("items-*.jsonl.gz")):
+    for p in sorted((_dir(rroot) / "items").glob("*.jsonl.gz")):
+        d = p.name[:10]
+        seen = {}
         for r in _read(p):
-            out.setdefault(r["d"], {}).setdefault(r["t"], r)
-    return {d: list(v.values()) for d, v in out.items()}
+            seen.setdefault(r["t"], {**r, "d": d})
+        out[d] = list(seen.values())
+    return out
 
 
 def coverage(state, gid, upto=None):

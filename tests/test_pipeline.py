@@ -335,3 +335,17 @@ class Backfill(unittest.TestCase):
         self.assertEqual(rows[0]["p"], "Reuters")
         self.assertEqual(rows[0]["d"], "2025-11-30")      # 12/01 03:00 UTC = 11/30 美东
         self.assertFalse(rows[0]["t"].endswith("Reuters"))
+
+    def test_migrate_and_stable_files(self):
+        import gzip as _gz
+        d = self.tmp / "data" / "backfill"
+        d.mkdir(parents=True)
+        with _gz.open(d / "items-2026-11.jsonl.gz", "wt", encoding="utf-8") as f:
+            f.write(json.dumps({"d": "2026-11-03", "g": "a", "t": "Alpha " + "x" * 200, "p": "P"}) + "\n")
+        items = self.bf.load_items(self.tmp)                         # 旧的按月文件自动拆成按天
+        self.assertEqual(len(items["2026-11-03"][0]["t"]), self.bf.TITLE_MAX)
+        self.assertFalse(list(d.glob("items-*.jsonl.gz")))
+        f = d / "items" / "2026-11-03.jsonl.gz"
+        b1 = f.read_bytes()
+        self.bf.merge_items(self.tmp, [{"d": "2026-11-03", "g": "a", "t": "Alpha " + "x" * 200, "p": "P"}])
+        self.assertEqual(f.read_bytes(), b1)                          # 内容不变，字节不变

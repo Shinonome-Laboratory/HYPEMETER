@@ -51,7 +51,7 @@ jobs:
               # 改了代码或配置：不抓取（也不回溯新闻），只用已有样本按新配置重算
               python -m xhs_index.run --region $r --rebuild || echo "::warning::[$r] 重算失败"
             else
-              # 每个地区最多花约 5 分钟回溯历史新闻（config 里 backfill.budget_s），约一两周补满一年
+              # 每个地区最多花约 5 分钟回溯历史新闻（config 里 backfill.budget_s），一般两三天补满一年
               python -m xhs_index.run --region $r || echo "::warning::[$r] 运行失败"
             fi
           done

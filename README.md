@@ -4,7 +4,7 @@
 
 <p><b>Daily sentiment-heat index for market themes</b> — turns public trending lists and news into a backtestable 0–100 index for China, Japan and the US</p>
 
-<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-21%20unittest-e05d9f" alt="test 21 unittest"></p>
+<p><img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python 3.12"> <img src="https://img.shields.io/badge/pipeline-GitHub%20Actions-2088ff" alt="pipeline GitHub Actions"> <img src="https://img.shields.io/badge/deploy-GitHub%20Pages-222222" alt="deploy GitHub Pages"> <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-c9a400" alt="frontend Vanilla JS"> <img src="https://img.shields.io/badge/regions-CN%20%7C%20JP%20%7C%20US-2ea44f" alt="regions CN | JP | US"> <img src="https://img.shields.io/badge/prices-Yahoo%20Finance-6001d2" alt="prices Yahoo Finance"> <img src="https://img.shields.io/badge/test-22%20unittest-e05d9f" alt="test 22 unittest"></p>
 
 <p><a href="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml"><img src="https://github.com/Shinonome-Laboratory/HYPEMETER/actions/workflows/update-index.yml/badge.svg" alt="update-index"></a>
 <a href="https://shinonome-laboratory.github.io/HYPEMETER/"><img src="https://img.shields.io/badge/live-shinonome--laboratory.github.io%2FHYPEMETER-ff4d6d" alt="live page"></a></p>
@@ -137,7 +137,7 @@ GitHub Actions 每天北京时间 08:05 / 14:05 / 21:05 / 23:05 运行（东京�
 热榜只能拿到当下的榜单，补不回过去；新闻可以。系统用 Google 新闻的按日期搜索，为三个地区每个主题补回过去一年每天的新闻，算一条**新闻口径指数**：
 
 - **查询方式**：每个主题按周查询；一周结果达到约 100 条上限（说明被截断）时改为按天查。
-- **进度**：每次定时运行每个地区最多花约 5 分钟，最新的先补，约一两周补满一年；之后每天继续更新。
+- **进度**：每次定时运行每个地区最多花约 5 分钟，最新的先补，一般两三天补满一年；之后每天继续更新。
 - **指数**：五项构件与实时指数相同，但“跨平台扩散”改为当天报道该主题的媒体家数，“专业视角”同时参考财经媒体名单。只为查过的日子写数据，没查过不等于热度为 0。
 - **与实时指数分开**：两者口径不同，不拼接。主图上实时指数为实线，新闻口径为蓝色虚线。
 
@@ -340,7 +340,7 @@ Exported CSV files include a BOM so they open directly in Excel. Google News sea
 Trending lists only show what is trending now, so they cannot be rebuilt; news can. Google News date-restricted search is used to rebuild a year of daily coverage for every theme in all three regions, producing a **news index**:
 
 - **Queries**: one query per theme per week; when a week hits the ~100-result cap (meaning it was truncated), that week is re-queried day by day.
-- **Progress**: each scheduled run spends up to about 5 minutes per region, newest weeks first, so a full year fills in within one to two weeks and then keeps updating daily.
+- **Progress**: each scheduled run spends up to about 5 minutes per region, newest weeks first, so a full year usually fills in within two or three days and then keeps updating daily.
 - **Index**: the same five components as the live index, except that spread counts the outlets covering the theme that day and expert involvement also uses a list of financial outlets. Only days that have been queried get a value; an unqueried day is not treated as zero heat.
 - **Kept separate from the live index**: the two are measured differently and are not spliced. On the main chart the live index is solid and the news index is a dashed blue line.
 
@@ -543,7 +543,7 @@ GitHub Actions が毎日日本時間 09:05 / 15:05 / 22:05 / 00:05（北京時�
 ランキングは現在のものしか取得できず、過去には戻れません。ニュースなら可能です。Google ニュースの日付指定検索で、3 地域の各テーマについて過去 1 年の日ごとの報道を取得し、**ニュース指数**を算出します。
 
 - **取得方法**：テーマごとに週単位で検索し、1 週間の結果が上限の約 100 件に達した（切り捨てられた）場合は日単位に分けて検索します。
-- **進捗**：定時実行ごとに各地域で最大約 5 分を使い、新しい週から順に取得。1〜2 週間で 1 年分そろい、その後も毎日更新します。
+- **進捗**：定時実行ごとに各地域で最大約 5 分を使い、新しい週から順に取得。2〜3 日で 1 年分そろい、その後も毎日更新します。
 - **指数**：構成要素はリアルタイム指数と同じですが、「拡散」はその日に報じた媒体数、「専門家の関与」は経済メディアのリストも参照します。取得済みの日だけを記録し、未取得の日を熱度 0 とは扱いません。
 - **リアルタイム指数とは別建て**：算出方法が異なるため接続しません。メインチャートではリアルタイム指数を実線、ニュース指数を青い破線で表示します。
 
