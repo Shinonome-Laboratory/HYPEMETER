@@ -343,5 +343,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-09"
+ },
+ "x_944f2bf9": {
+  "id": "x_944f2bf9",
+  "name": "Stellantis",
+  "keywords": [
+   "Stellantis"
+  ],
+  "aliases": [
+   "Stellantis"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.STLAM.MI",
+    "name": "STELLANTIS",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.STLAP.PA",
+    "name": "STELLANTIS NV",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.STLAPP.XC",
+    "name": "Stellantis NV",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-09"
  }
 }
