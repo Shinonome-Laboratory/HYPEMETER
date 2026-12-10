@@ -108,5 +108,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-09"
+ },
+ "x_cabdb101": {
+  "id": "x_cabdb101",
+  "name": "Dune",
+  "keywords": [
+   "Dune"
+  ],
+  "aliases": [
+   "Dune"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.DUNE.CN",
+    "name": "DuneOilCo",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-11"
  }
 }

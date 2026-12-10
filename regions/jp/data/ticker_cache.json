@@ -270,5 +270,33 @@
     "market": "美股"
    }
   ]
+ },
+ "iPhone": {
+  "t": 1796941663.8718193,
+  "tickers": []
+ },
+ "GPIF": {
+  "t": 1796941665.1921222,
+  "tickers": []
+ },
+ "KDDI": {
+  "t": 1796941665.685988,
+  "tickers": [
+   {
+    "secid": "yf.9433.T",
+    "name": "KDDI CORPORATION",
+    "market": "日股"
+   },
+   {
+    "secid": "yf.KDDIY",
+    "name": "KDDI Corp.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.KDDIF",
+    "name": "KDDI Corp.",
+    "market": "美股"
+   }
+  ]
  }
 }
