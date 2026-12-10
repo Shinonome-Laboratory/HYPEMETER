@@ -133,5 +133,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-09"
+ },
+ "x_986c3748": {
+  "id": "x_986c3748",
+  "name": "Chrome",
+  "keywords": [
+   "Chrome"
+  ],
+  "aliases": [
+   "Chrome"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.CHROME.BO",
+    "name": "Chrome Silicon Limited",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-10"
  }
 }

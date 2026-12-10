@@ -260,5 +260,15 @@
  "Forbes": {
   "t": 1796814282.837844,
   "tickers": []
+ },
+ "Chrome": {
+  "t": 1796875504.2925289,
+  "tickers": [
+   {
+    "secid": "yf.CHROME.BO",
+    "name": "Chrome Silicon Limited",
+    "market": "美股"
+   }
+  ]
  }
 }

@@ -628,5 +628,45 @@
  "tdsql": {
   "t": 1796814171.0529141,
   "tickers": []
+ },
+ "adobe": {
+  "t": 1796875381.1882625,
+  "tickers": [
+   {
+    "secid": "yf.ADBE",
+    "name": "Adobe Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ADBE.TO",
+    "name": "ADOBE CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   },
+   {
+    "secid": "yf.ADBE.NE",
+    "name": "ADOBE CDR (CAD HEDGED)",
+    "market": "美股"
+   }
+  ]
+ },
+ "nscale": {
+  "t": 1796875381.9177818,
+  "tickers": []
+ },
+ "casper": {
+  "t": 1796875383.5137696,
+  "tickers": []
+ },
+ "marc": {
+  "t": 1796875384.2581637,
+  "tickers": []
+ },
+ "excel": {
+  "t": 1796875386.4422922,
+  "tickers": []
+ },
+ "scar": {
+  "t": 1796875387.1819322,
+  "tickers": []
  }
 }

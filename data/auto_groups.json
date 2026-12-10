@@ -373,5 +373,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-09"
+ },
+ "x_9d903ccd": {
+  "id": "x_9d903ccd",
+  "name": "Adobe",
+  "keywords": [
+   "Adobe"
+  ],
+  "aliases": [
+   "Adobe"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.ADBE",
+    "name": "Adobe Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ADBE.TO",
+    "name": "ADOBE CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   },
+   {
+    "secid": "yf.ADBE.NE",
+    "name": "ADOBE CDR (CAD HEDGED)",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-10"
  }
 }
