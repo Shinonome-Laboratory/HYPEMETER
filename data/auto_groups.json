@@ -403,5 +403,65 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-10"
+ },
+ "x_cc61b28c": {
+  "id": "x_cc61b28c",
+  "name": "Lucid",
+  "keywords": [
+   "Lucid"
+  ],
+  "aliases": [
+   "Lucid"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.LCID",
+    "name": "Lucid Group, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.CH2.F",
+    "name": "Lucid Group Inc.              R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.LCID.MX",
+    "name": "LUCID GROUP INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-11"
+ },
+ "x_b03c6a7a": {
+  "id": "x_b03c6a7a",
+  "name": "Cloudflare",
+  "keywords": [
+   "Cloudflare"
+  ],
+  "aliases": [
+   "Cloudflare"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.NET",
+    "name": "Cloudflare, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NET.MX",
+    "name": "CLOUDFLARE INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.8CF.F",
+    "name": "Cloudflare Inc.               R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-11"
  }
 }

@@ -692,5 +692,57 @@
  "windows": {
   "t": 1796941539.3426764,
   "tickers": []
+ },
+ "happywan": {
+  "t": 1797000796.8252177,
+  "tickers": []
+ },
+ "lucid": {
+  "t": 1797000801.6154082,
+  "tickers": [
+   {
+    "secid": "yf.LCID",
+    "name": "Lucid Group, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.CH2.F",
+    "name": "Lucid Group Inc.              R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.LCID.MX",
+    "name": "LUCID GROUP INC",
+    "market": "美股"
+   }
+  ]
+ },
+ "cloudflare": {
+  "t": 1797000802.4197814,
+  "tickers": [
+   {
+    "secid": "yf.NET",
+    "name": "Cloudflare, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NET.MX",
+    "name": "CLOUDFLARE INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.8CF.F",
+    "name": "Cloudflare Inc.               R",
+    "market": "美股"
+   }
+  ]
+ },
+ "securities": {
+  "t": 1797000803.4765942,
+  "tickers": []
+ },
+ "tiktok": {
+  "t": 1797000804.881263,
+  "tickers": []
  }
 }
