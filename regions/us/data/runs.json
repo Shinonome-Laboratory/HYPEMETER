@@ -1321,5 +1321,68 @@
     "secs": 0.1
    }
   ]
+ },
+ {
+  "at": "2026-12-12T15:41:30+08:00",
+  "ok": true,
+  "items": 2695,
+  "sources": [
+   {
+    "id": "trends",
+    "name": "Google Trends",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "bsky",
+    "name": "Bluesky Trending",
+    "count": 25,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "gnews_top",
+    "name": "Google News",
+    "count": 38,
+    "ok": true,
+    "error": null,
+    "secs": 0.0
+   },
+   {
+    "id": "cnbc",
+    "name": "CNBC",
+    "count": 30,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "yf_news",
+    "name": "Yahoo Finance",
+    "count": 20,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "marketwatch",
+    "name": "MarketWatch",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.0
+   },
+   {
+    "id": "nyt_biz",
+    "name": "NYT Business",
+    "count": 49,
+    "ok": true,
+    "error": null,
+    "secs": 0.0
+   }
+  ]
  }
 ]

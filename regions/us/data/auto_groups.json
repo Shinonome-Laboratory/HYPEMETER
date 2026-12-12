@@ -108,5 +108,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-09"
+ },
+ "x_f51b111c": {
+  "id": "x_f51b111c",
+  "name": "Burnham",
+  "keywords": [
+   "Burnham"
+  ],
+  "aliases": [
+   "Burnham"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.BURCA",
+    "name": "Burnham Holdings, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.BURCB",
+    "name": "BURNHAM HOLDINGS INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.BURCP",
+    "name": "BURNHAM HOLDINGS INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-12"
  }
 }

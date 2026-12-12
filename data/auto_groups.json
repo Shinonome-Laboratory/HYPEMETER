@@ -463,5 +463,55 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-11"
+ },
+ "x_548fcc57": {
+  "id": "x_548fcc57",
+  "name": "Gamestop",
+  "keywords": [
+   "Gamestop"
+  ],
+  "aliases": [
+   "Gamestop"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.GME",
+    "name": "GameStop Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.GS2C.DE",
+    "name": "Gamestop Corp.                R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.GS2C.F",
+    "name": "Gamestop Corp.                R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-12"
+ },
+ "x_4341dfaa": {
+  "id": "x_4341dfaa",
+  "name": "Vera",
+  "keywords": [
+   "Vera"
+  ],
+  "aliases": [
+   "Vera"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.VERA",
+    "name": "Vera Therapeutics, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-12"
  }
 }
