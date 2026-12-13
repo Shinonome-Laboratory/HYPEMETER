@@ -20744,7 +20744,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-07,copper,42.7,57.3,36.7,78.9,12.0,0.0,17.0,17,Traders Union|www.caiwennews.com|上海有色金属网|东方财富网|新浪网|新浪财经|网易新闻客户端|腾讯新闻
 2026-12-07,ev,55.9,100.0,100.0,20.7,8.7,0.0,155.0,155,36Kr|QQ News|Sohu|TVB|TradingView|cnBeta.COM|七一网|上海有色金属网
 2026-12-07,film,52.9,92.9,93.3,0.0,7.3,48.5,53.0,53,18183游戏网|Sin Chew Daily|Sohu|VOCO News|Vietnam.vn|news.qq.com|on.cc東網|yeeyi
-2026-12-07,food,41.0,75.3,73.3,8.3,10.5,0.0,28.0,28,21财经|China Daily|QQ News|ThePaper.cn|news.qq.com|上观新闻|中华网|京报网
+2026-12-07,food,40.4,75.3,70.0,8.3,10.5,0.0,28.0,28,21财经|China Daily|ThePaper.cn|news.qq.com|上观新闻|中华网|京报网|凤凰网
 2026-12-07,gold,68.5,100.0,100.0,77.0,15.6,0.0,157.0,157,21财经|36Kr|AAstocks|Gold Price|Mitrade|Shangbao Indonesia|Sohu|ThePaper.cn
 2026-12-07,jd,57.6,98.7,100.0,25.3,7.1,15.0,87.0,87,17173|21财经|AAstocks|BlockBeats|InfoQ.cn|Moomoo|Nweon|QQ News
 2026-12-07,kuaishou,19.7,47.8,26.7,0.0,0.0,0.0,13.0,13,BlockBeats|Sohu|TVB|凤凰网|微博|新浪网|网易新闻客户端|证券之星
@@ -20769,7 +20769,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-07,trip,55.5,99.4,100.0,19.2,5.8,6.4,102.0,102,21财经|China Daily|Jiemian.com|Sohu|ThePaper.cn|https://www.gzastv.cn/|wap.xinmin.cn|上海市文化和旅游局
 2026-12-07,x_115f2b3f,38.3,86.5,53.3,6.0,2.7,0.0,40.0,40,36Kr|BlockBeats|Dosya Haber|Moomoo|QQ News|TIKR.com|TradingView|Unite.AI
 2026-12-07,x_32c968bb,63.1,98.9,100.0,57.1,2.8,14.5,90.0,90,53AI|AAstocks|Dosya Haber|Mezha.net|Moomoo|OrcaRouter|QQ News|Sohu
-2026-12-07,x_4341dfaa,16.7,9.5,6.7,62.5,0.0,0.0,2.0,2,TIKR.com|TradingView
+2026-12-07,x_4341dfaa,26.2,13.9,10.0,100.0,0.0,0.0,3.0,3,Moomoo|TIKR.com|TradingView
 2026-12-07,x_548fcc57,9.9,9.5,6.7,0.0,28.6,0.0,2.0,2,MNewsTV|m.dealmoon.ca
 2026-12-07,x_62cd1036,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,TradingView
 2026-12-07,x_63d02c36,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,Moomoo
@@ -20778,7 +20778,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-07,x_944f2bf9,8.1,18.1,13.3,0.0,0.0,0.0,4.0,4,L'Unione Sarda|Moomoo|www.itsdw.cn|汽车之家
 2026-12-07,x_9d903ccd,27.7,47.8,33.3,33.3,0.0,0.0,13.0,13,36Kr|Longbridge|MEXC|Moomoo|TradingView|iheima|i黑马|rceo.cn
 2026-12-07,x_b03c6a7a,29.2,25.9,13.3,93.8,0.0,0.0,6.0,6,Moomoo|TradingView|币界网|디지털투데이
-2026-12-07,x_b4588172,6.2,13.9,10.0,0.0,0.0,0.0,3.0,3,TIKR.com|WEEX|凤凰网
+2026-12-07,x_b4588172,8.1,18.1,13.3,0.0,0.0,0.0,4.0,4,Moomoo|TIKR.com|WEEX|凤凰网
 2026-12-07,x_cafc7170,23.3,29.5,16.7,55.6,0.0,0.0,7.0,7,Binance|blockchain.news|东方财富网|华尔街日报中文网|재경일보
 2026-12-07,x_cc61b28c,4.2,9.5,6.7,0.0,0.0,0.0,2.0,2,Moomoo|cnBeta.COM
 2026-12-07,x_ccb60ce4,13.9,33.0,20.0,0.0,0.0,0.0,8.0,8,GitHub|RFI|TIKR.com|blockchain.news|富途牛牛|至顶网
@@ -20801,10 +20801,10 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-08,copper,39.8,57.3,40.0,65.8,7.5,0.0,17.0,17,Sohu|Traders Union|TradingView|上海有色金属网|东方财富网|中金在线外汇|富途牛牛|新浪财经
 2026-12-08,ev,55.8,100.0,100.0,19.6,8.7,1.2,278.0,278,36Kr|36氪|AAstocks|CNMO|CSDN|China Press|Mezha.net|Moomoo
 2026-12-08,film,53.6,95.3,80.0,4.0,6.8,68.8,61.0,61,Newswav|QQ News|Sin Chew Daily|Sohu|Vietnam.vn|https://m.capwhale.com/|news.qq.com|وكالة الأنباء السعودية
-2026-12-08,food,36.0,74.1,46.7,8.6,13.8,0.0,27.0,27,36氪|QQ News|Sohu|TVB|news.qq.com|上观新闻|中华网|凤凰网
+2026-12-08,food,38.0,75.3,46.7,8.3,21.9,0.0,28.0,28,36Kr|QQ News|Sohu|TVB|news.qq.com|上观新闻|中华网|凤凰网
 2026-12-08,gold,61.9,100.0,100.0,44.6,10.3,8.9,222.0,222,21财经|36Kr|BT财经|BlockBeats|China Daily|FX168财经|IndexBox|Jiemian.com
 2026-12-08,jd,53.6,95.9,76.7,34.1,10.8,5.1,64.0,64,21财经|AAstocks|Kuai.Media|Sohu|Traders Union|i黑马|news.qq.com|东方财富网
-2026-12-08,kuaishou,37.5,69.9,43.3,38.5,1.1,0.0,24.0,24,36氪|AAstocks|InfoQ.cn|Moomoo|QQ News|Sohu|ThePaper.cn|凤凰网
+2026-12-08,kuaishou,37.7,71.3,43.3,37.0,1.1,0.0,25.0,25,36Kr|AAstocks|InfoQ.cn|Moomoo|QQ News|Sohu|ThePaper.cn|凤凰网
 2026-12-08,lithium,40.4,72.7,50.0,35.7,1.0,11.9,26.0,26,QQ News|Sohu|TradingView|https://www.itdcw.com/|news.qq.com|www.wenxuan.news|中国新闻网|中财网
 2026-12-08,llm,55.9,100.0,100.0,26.1,3.7,0.0,209.0,209,21财经|36Kr|36氪|AAstocks|Avi-Go|Baidu AI Cloud|CCTV节目官网|CNMO
 2026-12-08,lux,14.4,39.3,3.3,0.0,9.5,0.0,10.0,10,新浪网
@@ -20830,7 +20830,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-08,x_548fcc57,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
 2026-12-08,x_62cd1036,37.1,36.2,23.3,45.5,62.3,0.0,9.0,9,Moomoo|Odaily星球日报|TradingView|凤凰网|区块周刊BlockWeeks|证券之星|财联社
 2026-12-08,x_63d02c36,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
-2026-12-08,x_73448a19,23.7,22.1,10.0,71.4,4.1,0.0,5.0,5,Moomoo|TradingView|腾讯新闻
+2026-12-08,x_73448a19,29.2,25.9,10.0,93.8,3.6,0.0,6.0,6,Moomoo|TradingView|腾讯新闻
 2026-12-08,x_90f6fffa,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,UA.NEWS
 2026-12-08,x_944f2bf9,39.1,50.3,43.3,62.5,14.3,0.0,14.0,14,AAstocks|Dosya Haber|L'Unione Sarda|Mezha.net|Moomoo|UA.NEWS|www.mrjjxw.com|凤凰网
 2026-12-08,x_9d903ccd,24.3,25.9,16.7,62.5,3.6,0.0,6.0,6,CSDN博客|Moomoo|yeeyi|中华网|第一财经
@@ -20855,13 +20855,13 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-09,catl,57.7,98.8,90.0,33.3,13.3,7.4,88.0,88,IDNFinancials|Sohu|https://www.itdcw.com/|www.caiwennews.com|www.mrjjxw.com|世纪新能源网|东方财富网|东营日报
 2026-12-09,chips,72.7,99.1,100.0,87.6,27.1,0.0,95.0,95,21财经|36Kr|BBC|Counterpoint Research|Jiemian.com|Moomoo|RFI|SEMI大半导体产业网
 2026-12-09,coffee,51.9,98.8,100.0,2.7,8.5,0.0,89.0,89,1688澳洲新闻网|36Kr|ArchDaily|IndexBox|QQ News|Sin Chew Daily|Sohu|Sortir à Paris
-2026-12-09,copper,38.1,50.3,43.3,46.9,25.0,0.0,14.0,14,IDNFinancials|Kuai.Media|QQ News|Traders Union|TradingView|www.mrjjxw.com|七禾网|上海有色金属网
-2026-12-09,ev,58.0,100.0,100.0,32.4,5.8,4.1,160.0,160,21财经|Kuai.Media|Moomoo|Shangbao Indonesia|Sohu|ThePaper.cn|上海有色金属网|东方财富网
+2026-12-09,copper,39.7,52.8,43.3,44.1,31.9,0.0,15.0,15,IDNFinancials|Kuai.Media|QQ News|Traders Union|TradingView|七禾网|上海有色金属网|东方财富网
+2026-12-09,ev,58.4,100.0,100.0,34.0,5.8,4.1,160.0,160,21财经|Kuai.Media|Moomoo|Shangbao Indonesia|Sohu|ThePaper.cn|上海有色金属网|东方财富网
 2026-12-09,film,51.9,93.9,93.3,4.3,3.9,34.5,56.0,56,Newswav|QQ News|Sin Chew Daily|Sohu|UA.NEWS|https://www.itopmarketing.com/|https://www.yuanxian1.com/|myTV SUPER
 2026-12-09,food,35.7,63.2,46.7,22.7,14.3,0.0,20.0,20,8world|QQ News|The Straits Times|vibes by 8world|www.fsonline.com.cn|中金在线|凤凰网|天气网
 2026-12-09,gold,70.0,99.8,100.0,81.3,18.8,0.0,121.0,121,21财经|CCTV节目官网|FX168财经|IndexBox|Kuai.Media|Moomoo|QQ News|Shangbao Indonesia
 2026-12-09,jd,55.6,93.6,76.7,26.3,11.0,46.8,55.0,55,36Kr|Jiemian.com|Odaily星球日报|Sohu|Traders Union|TradingView|中国海洋大学|中金在线
-2026-12-09,kuaishou,24.4,42.3,20.0,38.5,0.0,0.0,11.0,11,Moomoo|Sohu|TradingView|凤凰网|新浪网|证券之星
+2026-12-09,kuaishou,24.7,45.1,20.0,35.7,0.0,0.0,12.0,12,Moomoo|Sohu|TradingView|凤凰网|新浪网|证券之星
 2026-12-09,lithium,29.7,57.3,46.7,13.2,3.0,0.0,17.0,17,Sohu|世纪新能源网|中财网|中金在线|凤凰网|凤凰网江西|同花顺财经|四川在线
 2026-12-09,llm,58.2,99.7,100.0,38.5,1.7,2.8,115.0,115,21财经|AIBase|BBC|BlockBeats|CSDN|InfoQ.cn|Jiemian.com|Moomoo
 2026-12-09,lux,20.2,18.1,13.3,41.7,19.0,0.0,4.0,4,Hypebae|国际金融报|香港01|매일경제
@@ -20871,7 +20871,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-09,netease,46.5,87.1,73.3,23.3,1.3,7.8,41.0,41,17173|18183游戏网|36Kr|BlockBeats|QQ News|Sohu|ThePaper.cn|TradingView
 2026-12-09,oil,64.4,99.5,100.0,56.1,16.8,0.0,105.0,105,21财经|IDNFinancials|Kuai.Media|Mitrade|Moomoo|Sohu|ThePaper.cn|news.qq.com
 2026-12-09,outdoor,47.6,98.5,53.3,34.9,2.0,0.0,84.0,84,Sohu|UMY|dealmoon.ca|yeeyi|上观新闻|央广网|微博|手机网易网
-2026-12-09,pdd,27.3,50.3,43.3,15.6,1.8,0.0,14.0,14,Kuai.Media|Moomoo|Sohu|TradingView|东方财富网|中华网|全球定制网|新京报
+2026-12-09,pdd,29.6,55.1,50.0,13.9,1.6,0.0,16.0,16,AAstocks|Kuai.Media|Moomoo|QQ News|Sohu|TradingView|东方财富网|中华网
 2026-12-09,pet,52.8,94.5,100.0,16.7,5.7,0.0,58.0,58,21财经|8world|China Press|Dosya Haber|IndexBox|Sohu|ThePaper.cn|games.gg
 2026-12-09,property,59.5,97.1,100.0,27.4,20.0,9.1,71.0,71,21财经|QQ News|Sin Chew Daily|Sohu|ThePaper.cn|UA.NEWS|Vietnam.vn|https://www.mrjjxw.com/
 2026-12-09,robot,66.4,99.5,100.0,79.5,3.4,0.0,108.0,108,21财经|36Kr|36氪|BBC|CSDN|DoNews|InfoQ.cn|Jiemian.com
@@ -20884,17 +20884,17 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-09,x_115f2b3f,45.6,59.3,33.3,100.0,5.7,0.0,18.0,18,Howl.Link|Longbridge|Moomoo|TradingView|东方财富网|凤凰网|区块周刊BlockWeeks|富途牛牛
 2026-12-09,x_32c968bb,57.7,92.6,100.0,46.3,3.2,0.0,52.0,52,21财经|36Kr|3DM|AAstocks|DIGITIMES|OrcaRouter|QQ News|Sohu
 2026-12-09,x_4341dfaa,18.8,4.9,3.3,83.3,0.0,0.0,1.0,1,Moomoo
-2026-12-09,x_548fcc57,39.8,66.7,53.3,20.8,25.0,0.0,22.0,22,Bitcoin News|CoinDesk|CoinMarketCap|CryptoRank|DoNews|MEXC|Moomoo|Traders Union
+2026-12-09,x_548fcc57,43.3,72.7,60.0,17.9,29.6,0.0,26.0,26,Bitcoin News|BlockBeats|CoinDesk|CoinMarketCap|CryptoRank|DoNews|KLSE Screener|MEXC
 2026-12-09,x_62cd1036,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,Moomoo
 2026-12-09,x_63d02c36,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
 2026-12-09,x_73448a19,25.8,29.5,16.7,55.6,12.7,0.0,7.0,7,Moomoo|TradingView|news.qq.com|中金在线|新浪财经
 2026-12-09,x_90f6fffa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
-2026-12-09,x_944f2bf9,39.4,45.1,33.3,71.4,24.5,0.0,12.0,12,Traders Union|TradingView|UA.NEWS|news.qq.com|www.itsdw.cn|东方财富网|凤凰网科技|汽车之家
+2026-12-09,x_944f2bf9,39.4,45.1,33.3,71.4,24.5,0.0,12.0,12,Sohu|Traders Union|TradingView|UA.NEWS|news.qq.com|www.itsdw.cn|东方财富网|汽车之家
 2026-12-09,x_9d903ccd,34.6,33.0,23.3,100.0,0.0,0.0,8.0,8,36kr|Moomoo|Sohu|TradingKey|新浪网|新浪财经|茉莉花新闻网
 2026-12-09,x_b03c6a7a,45.0,85.8,73.3,6.1,16.7,0.0,39.0,39,BlockBeats|CoinMarketCap|CryptoRank|Cryptopolitan|InfoQ.cn|Moomoo|Odaily星球日报|PANews
 2026-12-09,x_b4588172,18.8,4.9,3.3,83.3,0.0,0.0,1.0,1,Moomoo
-2026-12-09,x_cafc7170,20.8,36.2,16.7,22.7,10.4,0.0,9.0,9,FourWeekMBA|Moomoo|TIKR.com|东方财富网|富途牛牛
-2026-12-09,x_cc61b28c,40.2,52.8,26.7,88.2,6.7,0.0,15.0,15,Moomoo|UA.NEWS|东方财富网|富途牛牛|手机网易网|新浪财经|汽车之家|디지털투데이
+2026-12-09,x_cafc7170,21.9,39.3,20.0,20.8,9.5,0.0,10.0,10,FourWeekMBA|Moomoo|TIKR.com|TradingKey|东方财富网|富途牛牛
+2026-12-09,x_cc61b28c,37.9,52.8,30.0,73.5,6.7,0.0,15.0,15,Moomoo|UA.NEWS|东方财富网|富途牛牛|手机网易网|新浪网|新浪财经|汽车之家
 2026-12-09,x_ccb60ce4,23.6,50.3,33.3,0.0,8.9,0.0,14.0,14,Moomoo|TradingView|UA.NEWS|blockchain.news|on.cc東網|加拿大新闻网|富途牛牛|新浪网
 2026-12-09,x_e1b0dd23,54.5,88.9,86.7,48.9,3.7,0.0,44.0,44,21财经|36Kr|3DM|AAstocks|DIGITIMES|OrcaRouter|Sohu|StorageReview.com
 2026-12-09,x_e9a23cbc,53.9,98.3,100.0,20.8,1.4,0.0,82.0,82,18183游戏网|36Kr|BNLData|BlockBeats|DoNews|KLSE Screener|Moomoo|Nweon
@@ -20922,7 +20922,7 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-10,lithium,47.3,76.5,66.7,40.3,14.7,0.0,29.0,29,21财经|36kr|QQ News|Sohu|TradingView|上海有色金属网|世纪新能源网|东方财富网
 2026-12-10,llm,65.8,100.0,100.0,76.5,2.8,0.0,204.0,204,21财经|36Kr|Al-Monitor|BT财经|Baidu AI Cloud|CSDN|China Daily|CryptoRank
 2026-12-10,lux,12.7,22.1,6.7,0.0,0.0,47.6,5.0,5,凤凰网|新浪网
-2026-12-10,med,38.5,50.3,30.0,78.1,8.9,0.0,14.0,14,Sohu|东方财富网|微博|手机网易网|新浪网|日本华侨报|汽车之家|证券之星
+2026-12-10,med,38.9,52.8,33.3,73.5,8.4,0.0,15.0,15,Sohu|东方财富网|微博|手机网易网|新浪网|日本华侨报|汽车之家|西部网
 2026-12-10,meituan,52.8,77.7,70.0,46.9,4.5,52.1,30.0,30,Moomoo|Sohu|Traders Union|TradingView|eu.36kr.com|news.qq.com|三易生活|中华网
 2026-12-10,minsu,34.2,77.7,30.0,23.4,0.9,0.0,30.0,30,21财经|Sohu|南京广播电视台|微博|手机网易网|新浪网|新浪财经|网易新闻客户端
 2026-12-10,netease,47.9,84.3,80.0,25.6,2.9,8.5,37.0,37,17173|DoNews|Jiemian.com|Kuai.Media|Moomoo|SmartHey|Sohu|TradingView
@@ -20939,17 +20939,17 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-10,toy,48.7,87.8,80.0,22.7,9.1,0.0,42.0,42,18183游戏网|21财经|QQ News|Sohu|https://xxsb.gz-cmc.com/|www.haveagood-holiday.com|www.misslobang.com|yeeyi
 2026-12-10,trip,55.1,100.0,100.0,17.4,5.3,5.8,170.0,170,21财经|CSDN|China Daily|QQ News|Sohu|TDM|ThePaper.cn|http://www.jingjiribao.cn/
 2026-12-10,x_115f2b3f,34.4,65.0,33.3,32.6,1.2,14.5,21.0,21,CryptoRank|FourWeekMBA|Moomoo|TIKR.com|TradingView|Unite.AI|东方财富网|新浪网
-2026-12-10,x_32c968bb,57.8,90.5,100.0,51.0,2.3,0.0,47.0,47,21财经|AAstocks|BT财经|BlockBeats|CoinGlass|CryptoRank|Dosya Haber|OSCHINA
+2026-12-10,x_32c968bb,58.8,90.9,100.0,55.0,2.9,0.0,48.0,48,21财经|AAstocks|BT财经|BlockBeats|CoinGlass|CryptoRank|Dosya Haber|OSCHINA
 2026-12-10,x_4341dfaa,9.3,22.1,13.3,0.0,0.0,0.0,5.0,5,365Scores|Forza Football|Moomoo|新浪网
 2026-12-10,x_548fcc57,11.9,18.1,13.3,0.0,19.0,0.0,4.0,4,CoinMarketCap|TradingKey|m.dealmoon.ca|币界网
 2026-12-10,x_62cd1036,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,TradingView
 2026-12-10,x_63d02c36,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
 2026-12-10,x_73448a19,43.5,61.3,20.0,100.0,5.4,0.0,19.0,19,IDNFinancials|Moomoo|TradingView|中财网|新浪财经|아시아경제
 2026-12-10,x_90f6fffa,18.8,4.9,3.3,83.3,0.0,0.0,1.0,1,新浪网
-2026-12-10,x_944f2bf9,37.6,74.1,46.7,17.2,12.8,0.0,27.0,27,36Kr|IDNFinancials|Moomoo|TradingView|凤凰网|凤凰网科技|新浪网|汽车之家
+2026-12-10,x_944f2bf9,38.2,74.1,50.0,17.2,12.8,0.0,27.0,27,36Kr|IDNFinancials|Moomoo|Sohu|TradingView|凤凰网|凤凰网科技|新浪网
 2026-12-10,x_9d903ccd,70.1,99.4,90.0,100.0,11.4,0.0,103.0,103,36Kr|Coingecko|DIGITIMES|Digg|Longbridge|Moomoo|QQ News|Sohu
 2026-12-10,x_b03c6a7a,39.2,63.2,56.7,34.1,10.4,0.0,20.0,20,CoinDesk|CryptoRank|Meteora Web|Moomoo|TIKR.com|Traders Union|TradingView|Unite.AI
-2026-12-10,x_b4588172,24.8,18.1,13.3,83.3,0.0,0.0,4.0,4,Coingecko|富途牛牛|英为财情 Investing.com|雪球
+2026-12-10,x_b4588172,24.3,22.1,16.7,71.4,0.0,0.0,5.0,5,Coingecko|Longbridge|富途牛牛|英为财情 Investing.com|雪球
 2026-12-10,x_cafc7170,23.9,29.5,16.7,55.6,3.2,0.0,7.0,7,Moomoo|QQ News|TIKR.com|TradingView|blockchain.news
 2026-12-10,x_cc61b28c,15.5,36.2,23.3,0.0,0.0,0.0,9.0,9,TIKR.com|VOI.ID|凤凰网|同花顺财经|新浪网|汽车之家|网通社
 2026-12-10,x_ccb60ce4,13.5,29.5,20.0,0.0,3.2,0.0,7.0,7,Moomoo|Sohu|TIKR.com|blockchain.news|世界新聞網|驱动之家
@@ -20959,60 +20959,117 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-10,x_ffabb877,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
 2026-12-10,xiaomi,60.1,100.0,100.0,39.4,9.6,2.8,233.0,233,36Kr|CNMO|DoNews|FX168财经|Jiemian.com|Moomoo|Notebookcheck CN|Sohu
 2026-12-10,yuan,53.5,99.0,100.0,16.0,3.0,0.0,92.0,92,36Kr|BT财经|DoNews|Moomoo|QQ News|Sohu|TVB|TradingView
-2026-12-11,aihw,55.1,92.2,100.0,23.6,10.2,6.3,51.0,51,36氪|CSDN|CSDN博客|CryptoRank|Cryptopolitan|Jiemian.com|Maison et Domotique|Moomoo
-2026-12-11,alibaba,58.0,99.6,100.0,31.5,4.4,9.0,109.0,109,36Kr|BT财经|CNMO|Moomoo|SEMI大半导体产业网|Sina Sports|SocialBeta|Sohu
-2026-12-11,ashare,72.6,99.9,100.0,100.0,13.1,0.0,142.0,142,21财经|AAstocks|FX168财经|Jiemian.com|Sohu|ThePaper.cn|TradingView|https://m.capwhale.com/
-2026-12-11,baijiu,63.1,96.7,100.0,64.3,3.7,4.8,68.0,68,21财经|Moomoo|QQ News|Sohu|ThePaper.cn|www.sdenews.cn|东方财富网|中华网
-2026-12-11,beauty,42.0,77.7,66.7,15.6,0.9,20.8,30.0,30,36氪|Industries Cosmétiques|Longbridge|Sohu|TradingView|dealmoon.ca|中妆网|凤凰网
-2026-12-11,biotech,51.7,81.7,63.3,62.5,10.3,0.0,34.0,34,36Kr|BT财经|FX168财经|Jiemian.com|OR新媒体|Sohu|TradingView|www.caiwennews.com
-2026-12-11,carmarket,57.9,90.0,90.0,46.9,17.9,0.0,46.0,46,BT财经|CCTV节目官网|DIGITIMES|DoNews|Moomoo|SmartHey|Sohu|TradingView
-2026-12-11,catl,61.5,99.5,100.0,51.4,5.3,3.1,105.0,105,DIGITIMES|FX168财经|Forbes China|Longbridge|Sohu|TradingView|https://www.itdcw.com/|上海有色金属网
-2026-12-11,chips,73.1,99.7,100.0,100.0,15.7,0.0,118.0,118,21财经|36Kr|36氪|CSDN|Longbridge|PANews|RFI|SEMI大半导体产业网
-2026-12-11,coffee,54.3,99.7,100.0,12.7,9.4,0.0,116.0,116,17173|21财经|36kr.com|36氪|4A广告网|ABEMA TIMES|China Press|IndexBox
-2026-12-11,copper,43.6,42.3,26.7,57.7,70.3,0.0,11.0,11,21财经|Sohu|TradingView|www.caiwennews.com|凤凰网|手机网易网|观点网|证券之星
-2026-12-11,ev,55.4,100.0,100.0,20.8,4.2,4.3,154.0,154,CCTV节目官网|Moomoo|Sohu|ThePaper.cn|TradingView|VanPeople|kanzhongguo.eu|上海有色金属网
-2026-12-11,film,52.7,90.9,86.7,20.0,4.0,33.3,48.0,48,36Kr|Sin Chew Daily|Sohu|VOCO News|Vietnam.vn|www.36kr.com|コラボカフェ|中华网
-2026-12-11,food,25.0,50.3,26.7,15.6,7.1,0.0,14.0,14,Sohu|东方财富网|凤凰网|微博|新浪网|网易新闻客户端|证券之星|读特
-2026-12-11,gold,74.8,99.9,100.0,70.3,53.8,0.0,151.0,151,21财经|AAstocks|CCTV节目官网|FX168财经|IndexBox|Mitrade|Moomoo|Shangbao Indonesia
-2026-12-11,jd,59.0,97.9,93.3,38.0,8.3,16.9,77.0,77,Sohu|Traders Union|www.36kr.com|东方财富网|中国家电网|中国经济网|中金在线|京报网
-2026-12-11,kuaishou,34.6,61.3,33.3,47.6,0.0,0.0,19.0,19,Sohu|TradingView|中国新闻网|微博|手机新浪网|新浪网|新浪财经|网易新闻客户端
-2026-12-11,lithium,58.2,78.8,60.0,100.0,13.0,0.0,31.0,31,AAstocks|Jiemian.com|Moomoo|Sohu|TradingView|https://www.mrjjxw.com/|东方财富网|凤凰网
-2026-12-11,llm,66.6,99.7,100.0,79.2,4.3,0.0,118.0,118,21财经|36Kr|CNMO|CSDN|Foley & Lardner LLP|Moomoo|OrcaRouter|Sohu
-2026-12-11,lux,21.3,18.1,10.0,41.7,0.0,55.6,4.0,4,Jiemian.com|微博|新浪网
-2026-12-11,med,39.3,57.3,30.0,78.9,1.5,0.0,17.0,17,Sohu|中华网|川观新闻|微博|手机新浪网|新浪网|网易新闻客户端|证券之星
-2026-12-11,meituan,54.6,82.6,80.0,33.8,3.9,63.1,35.0,35,36Kr|AAstocks|Moomoo|Sohu|Traders Union|TradingView|on.cc東網|www.36kr.com
-2026-12-11,minsu,33.6,85.8,33.3,6.1,0.0,0.0,39.0,39,中国科技网|南京广播电视台|微博|手机新浪网|新导报|新浪网|湖南红网|网易新闻客户端
-2026-12-11,netease,38.0,77.7,56.7,7.8,3.6,10.4,30.0,30,CSDN|SmartHey|Sohu|TradingView|cnBeta.COM|www.36kr.com|www.caiwennews.com|凤凰网
-2026-12-11,oil,77.2,99.8,100.0,82.0,54.2,0.0,126.0,126,21财经|Al-Monitor|BT财经|Carlist.my|IndexBox|Mitrade|Moomoo|Sohu
-2026-12-11,outdoor,44.2,98.3,66.7,0.0,4.8,4.0,82.0,82,Noticias Ambientales|Sin Chew Daily|Sohu|myTV SUPER|www.famtimes.co.kr|光华日报|光明日报|华声在线
-2026-12-11,pdd,32.1,61.3,43.3,23.8,1.4,0.0,19.0,19,Sohu|TIKR.com|https://www.mrjjxw.com/|东方财富网|富途牛牛|微博|手机网易网|新浪网
-2026-12-11,pet,50.6,97.3,86.7,16.9,3.5,0.0,72.0,72,17173|18183游戏网|Noticias Ambientales|Sin Chew Daily|Sohu|ThePaper.cn|elciudadano.com|e南洋
-2026-12-11,property,59.3,99.3,100.0,37.5,6.6,6.7,98.0,98,36Kr|36kr|BT财经|CCTV节目官网|Jiemian.com|Moomoo|Sin Chew Daily|Sohu
-2026-12-11,robot,67.0,99.8,100.0,82.0,3.5,0.0,120.0,120,21财经|36氪|CSDN|IDC | Trusted Tech Intelligence|Jiemian.com|Sohu|ThePaper.cn|TradingView
-2026-12-11,show,52.9,99.4,93.3,7.1,5.7,18.9,104.0,104,36Kr|Moomoo|Sohu|TDM|Vietnam.vn|www.36kr.com|东南网|东方财富网
-2026-12-11,silver,70.4,99.5,100.0,60.7,41.9,0.0,105.0,105,21财经|AAstocks|CCTV节目官网|FX168财经|IndexBox|Moomoo|Sohu|Traders Union
-2026-12-11,tea,53.5,97.9,96.7,12.7,5.1,12.7,77.0,77,36Kr|Sohu|ThePaper.cn|content.foshanplus.com|https://www.itopmarketing.com/|https://www.mrjjxw.com/|news.qq.com|东方财富网
-2026-12-11,tencent,56.8,99.4,100.0,28.6,4.6,3.2,103.0,103,36Kr|36kr|36氪|AAstocks|CSDN|IDNFinancials|IT之家|Jiemian.com
-2026-12-11,toy,48.5,90.9,86.7,15.0,4.6,0.0,48.0,48,21财经|36Kr|AAstocks|Sohu|TradingView|东方财富网|中国旅游新闻网|中国日报网
-2026-12-11,trip,55.1,99.7,100.0,17.1,4.4,8.5,115.0,115,21财经|CCTV节目官网|Sohu|ThePaper.cn|https://www.aksxw.com/|https://www.gzastv.cn/|https://www.tlfw.net/|https://xxsb.gz-cmc.com/
+2026-12-11,aihw,55.8,94.5,100.0,25.0,9.5,5.6,58.0,58,36氪|CSDN|CSDN博客|CryptoRank|Cryptopolitan|Jiemian.com|Maison et Domotique|Moomoo
+2026-12-11,alibaba,57.3,99.8,100.0,28.5,4.2,8.1,121.0,121,36Kr|AAstocks|BT财经|CNMO|Moomoo|SEMI大半导体产业网|Sina Sports|SocialBeta
+2026-12-11,ashare,72.3,100.0,100.0,100.0,11.6,0.0,163.0,163,21财经|AAstocks|FX168财经|Jiemian.com|Sohu|ThePaper.cn|TradingView|www.capwhale.com
+2026-12-11,baijiu,63.4,97.8,100.0,64.1,4.0,4.3,76.0,76,21财经|Moomoo|QQ News|Sohu|ThePaper.cn|www.sdenews.cn|东方财富网|中华网
+2026-12-11,beauty,41.8,80.8,63.3,14.3,0.8,19.0,33.0,33,36氪|Industries Cosmétiques|Longbridge|Sohu|TradingView|dealmoon.ca|中妆网|凤凰网
+2026-12-11,biotech,52.3,82.6,66.7,60.8,10.0,0.0,35.0,35,36Kr|BT财经|ByDrug|FX168财经|Jiemian.com|OR新媒体|Sohu|TradingView
+2026-12-11,carmarket,56.9,91.8,86.7,43.3,17.0,0.0,50.0,50,BT财经|CCTV节目官网|DIGITIMES|Moomoo|SmartHey|Sohu|TradingView|Vietnam.vn
+2026-12-11,catl,61.1,99.7,100.0,49.1,5.4,2.8,115.0,115,CNMO|DIGITIMES|FX168财经|Forbes China|Longbridge|Sohu|TradingView|https://www.itdcw.com/
+2026-12-11,chips,72.7,99.9,100.0,100.0,13.5,0.0,142.0,142,21财经|36Kr|36kr|36氪|CSDN|DW.com|Longbridge|PANews
+2026-12-11,coffee,54.1,99.8,100.0,11.5,9.0,0.0,128.0,128,17173|21财经|36kr.com|36氪|4A广告网|ABEMA TIMES|China Press|IndexBox
+2026-12-11,copper,43.2,47.8,33.3,50.0,61.0,0.0,13.0,13,21财经|QQ News|Sohu|TradingView|www.caiwennews.com|www.mrjjxw.com|凤凰网|手机网易网
+2026-12-11,ev,55.4,100.0,100.0,21.2,3.9,3.8,175.0,175,CCTV节目官网|Moomoo|Sohu|ThePaper.cn|TradingView|VanPeople|kanzhongguo.eu|上海有色金属网
+2026-12-11,film,54.3,93.6,93.3,17.5,5.5,29.2,55.0,55,36Kr|Forbes China|QQ News|Sin Chew Daily|Sohu|VOCO News|Vietnam.vn|www.36kr.com
+2026-12-11,food,26.6,57.3,26.7,13.2,7.5,0.0,17.0,17,Sohu|东方财富网|凤凰网|微博|新浪网|网易新闻客户端|证券之星|读特
+2026-12-11,gold,73.7,100.0,100.0,66.7,51.9,0.0,163.0,163,21财经|AAstocks|CCTV节目官网|FX168财经|IndexBox|Mitrade|Moomoo|Shangbao Indonesia
+2026-12-11,jd,59.6,98.4,96.7,38.2,7.7,15.7,83.0,83,Sohu|Traders Union|www.36kr.com|东方财富网|中国家电网|中国经济网|中金在线|京报网
+2026-12-11,kuaishou,37.1,66.7,33.3,52.1,0.0,0.0,22.0,22,Sohu|TradingView|中国新闻网|凤凰网|微博|手机新浪网|新浪财经|网易新闻客户端
+2026-12-11,lithium,59.1,82.6,60.0,100.0,11.6,0.0,35.0,35,AAstocks|Jiemian.com|Moomoo|Sohu|TradingView|https://www.mrjjxw.com/|东方财富网|凤凰网
+2026-12-11,llm,67.0,99.9,100.0,80.9,4.1,0.0,137.0,137,21财经|36Kr|C114通信网|CNMO|CSDN|Foley & Lardner LLP|Moomoo|OrcaRouter
+2026-12-11,lux,20.9,25.9,13.3,31.2,0.0,41.7,6.0,6,Jiemian.com|微博|手机新浪网|新浪网
+2026-12-11,med,39.6,61.3,33.3,71.4,1.4,0.0,19.0,19,Sohu|世界新聞網|中华网|川观新闻|微博|手机新浪网|新浪网|网易新闻客户端
+2026-12-11,meituan,55.8,85.0,83.3,31.2,3.6,66.7,38.0,38,36Kr|AAstocks|Longbridge|Moomoo|Sohu|Traders Union|TradingView|on.cc東網
+2026-12-11,minsu,34.9,88.4,36.7,5.6,0.0,0.0,43.0,43,CCTV节目官网|中国科技网|南京广播电视台|微博|手机新浪网|新导报|新浪网|湖南红网
+2026-12-11,netease,41.2,83.5,66.7,6.6,3.0,8.8,36.0,36,17173|AAstocks|CSDN|SmartHey|Sohu|TradingView|cnBeta.COM|www.36kr.com
+2026-12-11,oil,76.0,99.9,100.0,77.3,52.6,0.0,137.0,137,21财经|Al-Monitor|BT财经|Carlist.my|IndexBox|Mitrade|Moomoo|Sohu
+2026-12-11,outdoor,44.3,98.8,66.7,0.0,4.8,3.7,88.0,88,Noticias Ambientales|Sin Chew|Sohu|myTV SUPER|www.famtimes.co.kr|光华日报|光明日报|华声在线
+2026-12-11,pdd,34.7,63.2,43.3,34.1,1.3,0.0,20.0,20,Sohu|TIKR.com|https://www.mrjjxw.com/|东方财富网|凤凰网|富途牛牛|微博|手机网易网
+2026-12-11,pet,50.5,97.9,86.7,15.8,3.3,0.0,77.0,77,17173|18183游戏网|Noticias Ambientales|Sin Chew|Sohu|ThePaper.cn|elciudadano.com|e南洋
+2026-12-11,property,59.4,99.6,100.0,38.3,6.2,6.0,109.0,109,36Kr|36kr|AAstocks|BT财经|CCTV节目官网|Jiemian.com|Moomoo|Sin Chew Daily
+2026-12-11,robot,66.4,99.9,100.0,79.2,3.0,0.0,140.0,140,21财经|36氪|CSDN|IDC | Trusted Tech Intelligence|Jiemian.com|SEMI大半导体产业网|Sohu|ThePaper.cn
+2026-12-11,show,54.4,99.8,100.0,8.1,6.2,16.1,122.0,122,36Kr|CCTV节目官网|Moomoo|QQ News|Sohu|TDM|Vietnam.vn|www.36kr.com
+2026-12-11,silver,70.5,99.5,100.0,61.4,41.8,0.0,108.0,108,21财经|AAstocks|CCTV节目官网|FX168财经|IndexBox|Moomoo|Sohu|Traders Union
+2026-12-11,tea,54.0,99.1,96.7,13.0,4.8,13.9,94.0,94,36Kr|Sohu|ThePaper.cn|content.foshanplus.com|https://www.itopmarketing.com/|https://www.mrjjxw.com/|东方财富网|中华网
+2026-12-11,tencent,56.3,99.6,100.0,26.1,4.5,2.9,113.0,113,36Kr|36kr|36氪|AAstocks|CSDN|IDNFinancials|IT之家|Jiemian.com
+2026-12-11,toy,50.3,94.2,93.3,12.7,4.4,0.0,57.0,57,21财经|36Kr|AAstocks|Sohu|TradingView|www.hafoo.com.hk|东方财富网|中国旅游新闻网
+2026-12-11,trip,55.6,99.8,100.0,19.8,4.5,7.9,124.0,124,21财经|CCTV节目官网|Sohu|ThePaper.cn|https://www.aksxw.com/|https://www.gzastv.cn/|https://www.tlfw.net/|https://xxsb.gz-cmc.com/
 2026-12-11,x_115f2b3f,33.0,50.3,26.7,46.9,16.1,0.0,14.0,14,Moomoo|TIKR.com|中金在线|凤凰网|富途牛牛|新浪财经|深潮TechFlow|英为财情 Investing.com
-2026-12-11,x_32c968bb,61.4,93.3,83.3,75.9,7.7,0.0,54.0,54,21财经|AAstocks|C114通信网|CryptoRank|DoNews|Longbridge|Moomoo|OrcaRouter
-2026-12-11,x_4341dfaa,18.0,25.9,20.0,31.2,0.0,0.0,6.0,6,Moomoo|Sohu|StorageReview.com|东方财富网|大紀元|手机新浪网
-2026-12-11,x_548fcc57,29.1,36.2,26.7,22.7,41.6,0.0,9.0,9,BlockBeats|Moomoo|TIKR.com|TradingView|东方财富网|富途牛牛|手机网易网|星島頭條
+2026-12-11,x_32c968bb,61.6,93.9,86.7,73.3,7.4,0.0,56.0,56,21财经|AAstocks|C114通信网|CryptoRank|DoNews|Longbridge|Moomoo|OrcaRouter
+2026-12-11,x_4341dfaa,20.2,33.0,26.7,25.0,0.0,0.0,8.0,8,Moomoo|QQ News|Sohu|StorageReview.com|东方财富网|大紀元|微博|手机新浪网
+2026-12-11,x_548fcc57,28.9,39.3,26.7,20.8,38.1,0.0,10.0,10,BlockBeats|Moomoo|TIKR.com|TradingView|东方财富网|富途牛牛|手机网易网|星島頭條
 2026-12-11,x_62cd1036,9.7,4.9,3.3,0.0,38.1,0.0,1.0,1,CoinDesk
 2026-12-11,x_63d02c36,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
-2026-12-11,x_73448a19,32.9,29.5,20.0,100.0,0.0,0.0,7.0,7,Shangbao Indonesia|TradingView|中国金融信息网|中金在线|新浪网|新浪财经
+2026-12-11,x_73448a19,36.2,36.2,26.7,100.0,0.0,0.0,9.0,9,Moomoo|Shangbao Indonesia|TradingView|中国金融信息网|中金在线|新浪网|新浪财经|雪球
 2026-12-11,x_90f6fffa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
-2026-12-11,x_944f2bf9,36.3,74.1,53.3,17.2,0.0,0.0,27.0,27,IndexBox|Sohu|VanPeople|yeeyi|东方财富网|中金在线|手机新浪网|新浪网
+2026-12-11,x_944f2bf9,37.3,75.3,56.7,16.7,0.0,0.0,28.0,28,IndexBox|Sohu|VanPeople|yeeyi|东方财富网|中金在线|凤凰网|手机新浪网
 2026-12-11,x_9d903ccd,47.3,77.7,26.7,85.9,7.1,0.0,30.0,30,Moomoo|TIKR.com|TradingView|Unite.AI|东方财富网|凤凰网|富途牛牛|第一财经
 2026-12-11,x_b03c6a7a,51.9,74.1,53.3,94.8,0.0,0.0,27.0,27,AAstocks|Cloudflare Blog|Meteora Web|Moomoo|Pasquale Pillitteri|TIKR.com|TradingView|Unite.AI
 2026-12-11,x_b4588172,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
 2026-12-11,x_cafc7170,24.4,45.1,20.0,17.9,16.3,0.0,12.0,12,Moomoo|TIKR.com|TradingKey|TradingView|blockchain.news|富途牛牛
-2026-12-11,x_cc61b28c,34.9,50.3,36.7,62.5,0.0,0.0,14.0,14,36Kr|Moomoo|TIKR.com|TradingView|www.36kr.com|东方财富网|富途牛牛|微博
-2026-12-11,x_ccb60ce4,19.2,33.0,26.7,0.0,20.0,0.0,8.0,8,TradingKey|blockchain.news|世界新聞網|凤凰网|加拿大新闻网|富途牛牛|手机新浪网|驱动之家
-2026-12-11,x_e1b0dd23,61.4,93.3,83.3,75.9,7.7,0.0,54.0,54,21财经|AAstocks|C114通信网|CryptoRank|DoNews|Longbridge|Moomoo|OrcaRouter
-2026-12-11,x_e9a23cbc,55.8,98.8,100.0,27.5,3.5,0.0,89.0,89,36Kr|3Druck.com|BT财经|BlockBeats|CSDN博客|CoinDesk|CryptoRank|Cryptopolitan
+2026-12-11,x_cc61b28c,34.9,52.8,36.7,58.8,0.0,0.0,15.0,15,36Kr|Moomoo|TIKR.com|TradingView|www.36kr.com|东方财富网|富途牛牛|微博
+2026-12-11,x_ccb60ce4,18.6,33.0,23.3,0.0,20.0,0.0,8.0,8,TradingKey|blockchain.news|世界新聞網|凤凰网|加拿大新闻网|富途牛牛|手机新浪网
+2026-12-11,x_e1b0dd23,61.6,93.9,86.7,73.3,7.4,0.0,56.0,56,21财经|AAstocks|C114通信网|CryptoRank|DoNews|Longbridge|Moomoo|OrcaRouter
+2026-12-11,x_e9a23cbc,55.7,99.0,100.0,26.6,3.3,0.0,92.0,92,36Kr|3Druck.com|BT财经|BlockBeats|CSDN博客|CoinDesk|CryptoRank|Cryptopolitan
 2026-12-11,x_f89affb3,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,CoinMarketCap
 2026-12-11,x_ffabb877,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,Moomoo
-2026-12-11,xiaomi,59.6,99.6,100.0,33.2,15.2,0.0,111.0,111,36氪|CNMO|IT之家|Jiemian.com|Nweon|Sohu|ThePaper.cn|上海有色金属网
-2026-12-11,yuan,55.5,98.6,100.0,22.7,6.8,0.0,86.0,86,21财经|36Kr|MEXC|Moomoo|QQ News|Sohu|TDM|TVB
+2026-12-11,xiaomi,59.0,99.9,100.0,29.4,14.5,2.5,134.0,134,36氪|AAstocks|CNMO|IT之家|Jiemian.com|Nweon|Sohu|ThePaper.cn
+2026-12-11,yuan,56.2,99.1,100.0,25.8,6.5,0.0,95.0,95,21财经|36Kr|MEXC|Moomoo|QQ News|Sohu|TDM|TVB
+2026-12-12,aihw,32.0,59.3,43.3,25.0,2.9,0.0,18.0,18,Sohu|TDM|中国经营网|京报网|加拿大省钱快报|微博|手机新浪网|新京报
+2026-12-12,alibaba,51.1,95.0,90.0,16.1,4.1,5.4,60.0,60,CSDN博客|Moomoo|QQ News|Sina Sports|Sohu|TIKR.com|ThePaper.cn|TradingView
+2026-12-12,ashare,66.4,97.4,73.3,96.7,16.0,0.0,73.0,73,21财经|AAstocks|Moomoo|Sohu|ThePaper.cn|东方财富网|中财网|京报网
+2026-12-12,baijiu,44.7,74.1,50.0,60.3,2.0,0.0,27.0,27,Sohu|东方财富网|中华网|中访网|凤凰网|微博|手机新浪网|手机网易网
+2026-12-12,beauty,23.9,45.1,30.0,17.9,4.1,0.0,12.0,12,Sohu|ThePaper.cn|www.famtimes.co.kr|东方财富网|加拿大省钱快报|微博|手机新浪网|时尚COSMO
+2026-12-12,biotech,40.9,61.3,43.3,59.5,9.5,0.0,19.0,19,36Kr|ByDrug|Sohu|东方财富网|中华网|中访网|中财网|天津日报
+2026-12-12,carmarket,39.2,71.3,46.7,37.0,5.3,0.0,25.0,25,China Daily|DoNews|Sohu|东方财富网|中金在线|凤凰网|大众网|手机新浪网
+2026-12-12,catl,50.4,93.3,63.3,44.6,4.1,0.0,54.0,54,MyWheels 车天地|Sohu|东方财富网|凤凰网|北京日报|手机新浪网|新华网|新浪网
+2026-12-12,chips,73.2,99.7,100.0,100.0,15.0,2.9,114.0,114,21财经|Baidu AI Cloud|DW.com|Jiemian.com|RFI|Sohu|ThePaper.cn|TradingView
+2026-12-12,coffee,52.0,98.8,100.0,2.8,7.3,3.7,88.0,88,36氪|CBNData-第一财经商业数据中心|IndexBox|Sin Chew Daily|Sohu|UMY|VanPeople|Vietnam.vn
+2026-12-12,copper,13.2,22.1,16.7,0.0,16.3,0.0,5.0,5,IDNFinancials|NAI500|TradingView|上海有色金属网|证券之星
+2026-12-12,ev,54.4,100.0,100.0,17.4,4.7,0.0,170.0,170,AAstocks|DoNews|IDNFinancials|Sohu|ThePaper.cn|rceo.cn|东方财富网|中华网
+2026-12-12,film,45.9,90.0,63.3,15.6,1.8,27.8,46.0,46,360娱乐|Forbes China|MNewsTV|Sohu|TradingView|UA.NEWS|世界新聞網|东方财富网
+2026-12-12,food,6.2,13.9,10.0,0.0,0.0,0.0,3.0,3,微博|紫牛新闻|虎扑体育网
+2026-12-12,gold,75.4,99.9,100.0,81.6,38.5,14.2,139.0,139,21财经|CCTV节目官网|FX168财经|Media Selangor|Mitrade|Moomoo|NAI500|QQ News
+2026-12-12,jd,44.7,86.5,56.7,29.8,3.4,7.9,40.0,40,Longbridge|Sohu|www.icloudnews.net|东方财富网|凤凰网|凤凰网科技|四川新闻|微博
+2026-12-12,kuaishou,17.4,25.9,16.7,31.2,0.0,0.0,6.0,6,36Kr|InfoQ.cn|Sohu|微博|新浪财经
+2026-12-12,lithium,17.4,39.3,23.3,0.0,4.8,0.0,10.0,10,AAstocks|Brave New Coin|Sohu|手机新浪网|汽车之家|电子工程专辑EE Times China|证券之星
+2026-12-12,llm,61.2,99.0,100.0,53.2,4.3,0.0,92.0,92,21财经|36Kr|Baidu AI Cloud|CSDN|China Daily|IT之家|InfoQ.cn|Jiemian.com
+2026-12-12,lux,5.0,9.5,3.3,0.0,7.1,0.0,2.0,2,手机新浪网
+2026-12-12,med,24.4,42.3,20.0,38.5,0.0,0.0,11.0,11,Sohu|TOM|VanPeople|东方财富网|凤凰网|微博
+2026-12-12,meituan,22.6,33.0,13.3,0.0,0.0,100.0,8.0,8,微博|手机新浪网|新浪网|香港電台
+2026-12-12,minsu,39.4,92.6,30.0,23.1,4.8,0.0,52.0,52,huacheng.gz-cmc.com|凤凰网|微博|手机新浪网|新浪网|新浪财经|泉州新闻|美南新聞
+2026-12-12,netease,15.1,39.3,16.7,0.0,0.0,0.0,10.0,10,AAstocks|Sohu|中华网|微博|手机新浪网
+2026-12-12,oil,74.5,99.7,100.0,69.0,54.2,0.0,114.0,114,21财经|AAstocks|BlockBeats|CCTV节目官网|Moomoo|QQ News|Sohu|ThePaper.cn
+2026-12-12,outdoor,43.1,98.9,63.3,2.7,0.9,0.0,91.0,91,8world|L'Unione Sarda|Sin Chew|Sohu|http://www.jingjiribao.cn/|وكالة الأنباء السعودية|光明日报|凤凰网
+2026-12-12,pdd,25.5,42.3,23.3,38.5,2.2,0.0,11.0,11,Kuai.Media|东方财富网|微博|新浪网|电子工程专辑EE Times China|虎扑|证券之星
+2026-12-12,pet,45.3,92.9,66.7,18.2,2.1,0.0,53.0,53,21财经|Avi-Go|IndexBox|Noticias Ambientales|QQ News|Sina Sports|Sohu|TDM
+2026-12-12,property,49.0,88.4,73.3,27.8,11.4,0.0,43.0,43,21财经|QQ News|Sohu|TVB|ThePaper.cn|VanPeople|Vietnam.vn|东方财富网
+2026-12-12,robot,60.5,99.8,100.0,48.4,4.6,0.0,122.0,122,21财经|36Kr|36氪出海|AgeClub|CCTV节目官网|Sohu|ThePaper.cn|cnBeta.COM
+2026-12-12,show,55.7,99.9,100.0,18.3,6.9,6.7,148.0,148,21财经|36氪|BT财经|CCTV节目官网|Sina Sports|Sohu|TDM|ThePaper.cn
+2026-12-12,silver,71.1,88.9,70.0,100.0,52.2,0.0,44.0,44,21财经|FX168财经|Moomoo|QQ News|Sin Chew Daily|Sohu|Traders Union|www.tmgm.com
+2026-12-12,tea,41.5,90.5,60.0,10.2,1.7,0.0,47.0,47,Jiemian.com|QQ News|Sohu|ThePaper.cn|VanPeople|on.cc東網|www.misslobang.com|中国宁波网
+2026-12-12,tencent,49.3,94.2,83.3,12.7,3.4,11.3,57.0,57,21财经|Sohu|ThePaper.cn|www.chinapress.com.my|东方财富网|中华网|中国石油大学（华东）|亿邦动力
+2026-12-12,toy,28.4,52.8,26.7,14.7,1.7,39.2,15.0,15,Sohu|ThePaper.cn|中访网|微博|懂球帝|手机新浪网|新浪网|雪球
+2026-12-12,trip,56.0,99.8,100.0,25.4,4.7,0.0,126.0,126,21财经|CCTV节目官网|China Daily|Jiemian.com|QQ News|Sohu|TDM|ThePaper.cn
+2026-12-12,x_115f2b3f,25.7,61.3,36.7,0.0,0.0,0.0,19.0,19,Kuai.Media|Moomoo|QQ News|Sohu|TIKR.com|TradingView|凤凰网|富途牛牛
+2026-12-12,x_32c968bb,27.1,39.3,30.0,41.7,4.8,0.0,10.0,10,36Kr|OrcaRouter|Sohu|yeeyi|东方财富网|华盛通|微博|新浪网
+2026-12-12,x_4341dfaa,8.1,18.1,13.3,0.0,0.0,0.0,4.0,4,Meteora Web|SmartHey|TIKR.com|news.lavx.hu
+2026-12-12,x_548fcc57,16.2,13.9,10.0,50.0,0.0,0.0,3.0,3,Moomoo|TradingView|汇通财经
+2026-12-12,x_62cd1036,4.2,9.5,6.7,0.0,0.0,0.0,2.0,2,TradingView|英为财情 Investing.com
+2026-12-12,x_63d02c36,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
+2026-12-12,x_73448a19,18.8,4.9,3.3,83.3,0.0,0.0,1.0,1,新浪财经
+2026-12-12,x_90f6fffa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
+2026-12-12,x_944f2bf9,22.2,36.2,23.3,22.7,10.4,0.0,9.0,9,Moomoo|东方财富网|富途牛牛|币界网|手机新浪网|汽车之家|英为财情 Investing.com
+2026-12-12,x_9d903ccd,30.7,42.3,23.3,57.7,8.8,0.0,11.0,11,Digg|Moomoo|TIKR.com|TradingView|remio|区块周刊BlockWeeks|富途牛牛
+2026-12-12,x_b03c6a7a,16.7,25.9,13.3,31.2,0.0,0.0,6.0,6,Meteora Web|Moomoo|TradingView|富途牛牛
+2026-12-12,x_b4588172,2.1,4.9,3.3,0.0,0.0,0.0,1.0,1,TIKR.com
+2026-12-12,x_cafc7170,12.6,33.0,13.3,0.0,0.0,0.0,8.0,8,Moomoo|TIKR.com|TradingKey|TradingView
+2026-12-12,x_cc61b28c,18.8,4.9,3.3,83.3,0.0,0.0,1.0,1,东方财富网
+2026-12-12,x_ccb60ce4,4.2,9.5,6.7,0.0,0.0,0.0,2.0,2,世界新聞網|网易新闻客户端
+2026-12-12,x_e1b0dd23,21.4,33.0,26.7,25.0,5.7,0.0,8.0,8,36Kr|OrcaRouter|Sohu|yeeyi|东方财富网|华盛通|微博|新浪网
+2026-12-12,x_e9a23cbc,50.0,92.9,90.0,13.6,6.8,0.0,53.0,53,36Kr|BlockBeats|CryptoRank|Kuai.Media|Moomoo|Nweon|Pasquale Pillitteri|SWI swissinfo.ch
+2026-12-12,x_f89affb3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
+2026-12-12,x_ffabb877,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
+2026-12-12,xiaomi,50.1,99.5,73.3,16.1,10.5,3.1,107.0,107,Food and Agriculture Organization|Sohu|https://xxsb.gz-cmc.com/|www.icloudnews.net|xxsb.gz-cmc.com|中华网|凤凰网|凤凰网科技
+2026-12-12,yuan,43.2,75.3,73.3,16.7,7.6,11.1,28.0,28,Bitget|Moomoo|Sohu|TDM|TVB|VOCO News|on.cc東網|www.tmgm.com
