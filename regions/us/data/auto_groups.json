@@ -138,5 +138,55 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-12"
+ },
+ "x_e9a23cbc": {
+  "id": "x_e9a23cbc",
+  "name": "Meta",
+  "keywords": [
+   "Meta"
+  ],
+  "aliases": [
+   "Meta"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.META",
+    "name": "Meta Platforms, Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-14"
+ },
+ "x_fee43618": {
+  "id": "x_fee43618",
+  "name": "Miami",
+  "keywords": [
+   "Miami"
+  ],
+  "aliases": [
+   "Miami"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MIAX",
+    "name": "Miami International Holdings, I",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.U42.F",
+    "name": "Miami International Hldgs Inc.R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.U42.MU",
+    "name": "Miami International Hldgs Inc.R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-14"
  }
 }

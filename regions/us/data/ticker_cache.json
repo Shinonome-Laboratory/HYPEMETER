@@ -869,5 +869,47 @@
  "lisa cook": {
   "t": 1797197070.8566787,
   "tickers": []
+ },
+ "meta": {
+  "t": 1797256532.7003527,
+  "tickers": [
+   {
+    "secid": "yf.META",
+    "name": "Meta Platforms, Inc.",
+    "market": "美股"
+   }
+  ]
+ },
+ "miami": {
+  "t": 1797256537.8472543,
+  "tickers": [
+   {
+    "secid": "yf.MIAX",
+    "name": "Miami International Holdings, I",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.U42.F",
+    "name": "Miami International Hldgs Inc.R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.U42.MU",
+    "name": "Miami International Hldgs Inc.R",
+    "market": "美股"
+   }
+  ]
+ },
+ "democratic": {
+  "t": 1797256540.165539,
+  "tickers": []
+ },
+ "history says": {
+  "t": 1797256542.6204057,
+  "tickers": []
+ },
+ "know about": {
+  "t": 1797256543.8513174,
+  "tickers": []
  }
 }
