@@ -886,5 +886,24 @@
  "furia": {
   "t": 1797196816.1221962,
   "tickers": []
+ },
+ "workbuddy": {
+  "t": 1797335875.0627167,
+  "tickers": []
+ },
+ "innotek": {
+  "t": 1797335883.0991244,
+  "tickers": [
+   {
+    "secid": "yf.M14.SI",
+    "name": "InnoTek",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.L9H.F",
+    "name": "InnoTek Ltd.                  R",
+    "market": "美股"
+   }
+  ]
  }
 }

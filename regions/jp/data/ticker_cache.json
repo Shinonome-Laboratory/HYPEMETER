@@ -302,5 +302,19 @@
  "Astra": {
   "t": 1797256421.4258296,
   "tickers": []
+ },
+ "Meta": {
+  "t": 1797336007.6547472,
+  "tickers": [
+   {
+    "secid": "yf.META",
+    "name": "Meta Platforms, Inc.",
+    "market": "美股"
+   }
+  ]
+ },
+ "ONLINE": {
+  "t": 1797336008.2170386,
+  "tickers": []
  }
 }

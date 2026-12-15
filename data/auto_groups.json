@@ -513,5 +513,30 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-12"
+ },
+ "x_4630de2a": {
+  "id": "x_4630de2a",
+  "name": "Innotek",
+  "keywords": [
+   "Innotek"
+  ],
+  "aliases": [
+   "Innotek"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.M14.SI",
+    "name": "InnoTek",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.L9H.F",
+    "name": "InnoTek Ltd.                  R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-15"
  }
 }
