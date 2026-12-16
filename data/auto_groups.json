@@ -558,5 +558,65 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-16"
+ },
+ "x_1f3870be": {
+  "id": "x_1f3870be",
+  "name": "Apple",
+  "keywords": [
+   "Apple"
+  ],
+  "aliases": [
+   "Apple"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.AAPL",
+    "name": "Apple Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.AAPL.TO",
+    "name": "APPLE CDR (CAD HEDGED)",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.APC.DE",
+    "name": "Apple Inc.                    R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-17"
+ },
+ "x_e3a4601f": {
+  "id": "x_e3a4601f",
+  "name": "Roblox",
+  "keywords": [
+   "Roblox"
+  ],
+  "aliases": [
+   "Roblox"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.RBLX",
+    "name": "Roblox Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RBLX.BA",
+    "name": "ROBLOX CORPORATION CEDEAR EACH",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RBLX.MX",
+    "name": "ROBLOX CORPORATION",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-17"
  }
 }

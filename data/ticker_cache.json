@@ -923,5 +923,53 @@
     "market": "美股"
    }
   ]
+ },
+ "apple": {
+  "t": 1797457146.0210166,
+  "tickers": [
+   {
+    "secid": "yf.AAPL",
+    "name": "Apple Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.AAPL.TO",
+    "name": "APPLE CDR (CAD HEDGED)",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.APC.DE",
+    "name": "Apple Inc.                    R",
+    "market": "美股"
+   }
+  ]
+ },
+ "nemotron": {
+  "t": 1797457149.1343586,
+  "tickers": []
+ },
+ "seed3d": {
+  "t": 1797457150.4883633,
+  "tickers": []
+ },
+ "roblox": {
+  "t": 1797457153.5706632,
+  "tickers": [
+   {
+    "secid": "yf.RBLX",
+    "name": "Roblox Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RBLX.BA",
+    "name": "ROBLOX CORPORATION CEDEAR EACH",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.RBLX.MX",
+    "name": "ROBLOX CORPORATION",
+    "market": "美股"
+   }
+  ]
  }
 }
