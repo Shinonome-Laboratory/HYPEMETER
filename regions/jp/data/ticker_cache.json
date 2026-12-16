@@ -316,5 +316,20 @@
  "ONLINE": {
   "t": 1797336008.2170386,
   "tickers": []
+ },
+ "Orange": {
+  "t": 1797402637.2934892,
+  "tickers": [
+   {
+    "secid": "yf.ORA.PA",
+    "name": "ORANGE",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ORANY",
+    "name": "Orange",
+    "market": "美股"
+   }
+  ]
  }
 }

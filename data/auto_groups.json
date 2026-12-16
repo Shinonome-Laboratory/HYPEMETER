@@ -538,5 +538,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-15"
+ },
+ "x_af3f8117": {
+  "id": "x_af3f8117",
+  "name": "Millennium",
+  "keywords": [
+   "Millennium"
+  ],
+  "aliases": [
+   "Millennium"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MGIH",
+    "name": "Millennium Group International",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-16"
  }
 }
