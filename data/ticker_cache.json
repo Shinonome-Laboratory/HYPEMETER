@@ -971,5 +971,19 @@
     "market": "美股"
    }
   ]
+ },
+ "omdia": {
+  "t": 1797485949.7704735,
+  "tickers": []
+ },
+ "cache": {
+  "t": 1797485954.8050196,
+  "tickers": [
+   {
+    "secid": "yf.CACH",
+    "name": "CACHE INC",
+    "market": "美股"
+   }
+  ]
  }
 }

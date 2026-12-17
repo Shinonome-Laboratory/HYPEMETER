@@ -618,5 +618,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-17"
+ },
+ "x_0fea6a13": {
+  "id": "x_0fea6a13",
+  "name": "Cache",
+  "keywords": [
+   "Cache"
+  ],
+  "aliases": [
+   "Cache"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.CACH",
+    "name": "CACHE INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-17"
  }
 }
