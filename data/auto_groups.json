@@ -638,5 +638,125 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-17"
+ },
+ "x_5e9cf940": {
+  "id": "x_5e9cf940",
+  "name": "Moderna",
+  "keywords": [
+   "Moderna"
+  ],
+  "aliases": [
+   "Moderna"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MRNA",
+    "name": "Moderna, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MRNA.VI",
+    "name": "MODERNA INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MRNA.MX",
+    "name": "MODERNA INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-18"
+ },
+ "x_bfb2c6a1": {
+  "id": "x_bfb2c6a1",
+  "name": "Eneos",
+  "keywords": [
+   "Eneos"
+  ],
+  "aliases": [
+   "Eneos"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.JXHLY",
+    "name": "Eneos Holdings Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.JXHGF",
+    "name": "Eneos Holdings Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.5020.T",
+    "name": "ENEOS HOLDINGS INC",
+    "market": "日股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-18"
+ },
+ "x_5f532a3f": {
+  "id": "x_5f532a3f",
+  "name": "Microsoft",
+  "keywords": [
+   "Microsoft"
+  ],
+  "aliases": [
+   "Microsoft"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MSFT",
+    "name": "Microsoft Corporation",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MSFT.TO",
+    "name": "MICROSOFT CDR (CAD HEDGED)",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MSF.DE",
+    "name": "MICROSOFT CORP.               R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-18"
+ },
+ "x_a8ff6c95": {
+  "id": "x_a8ff6c95",
+  "name": "Salesforce",
+  "keywords": [
+   "Salesforce"
+  ],
+  "aliases": [
+   "Salesforce"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.CRM",
+    "name": "Salesforce, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.CRM.TO",
+    "name": "SALESFORCE CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   },
+   {
+    "secid": "yf.CRM.MX",
+    "name": "SALESFORCE INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-18"
  }
 }

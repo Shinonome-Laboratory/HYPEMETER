@@ -218,5 +218,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-17"
+ },
+ "x_5e9cf940": {
+  "id": "x_5e9cf940",
+  "name": "Moderna",
+  "keywords": [
+   "Moderna"
+  ],
+  "aliases": [
+   "Moderna"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MRNA",
+    "name": "Moderna, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MRNA.VI",
+    "name": "MODERNA INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.MRNA.MX",
+    "name": "MODERNA INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-18"
  }
 }
