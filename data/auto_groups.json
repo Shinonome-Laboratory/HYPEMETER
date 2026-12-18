@@ -758,5 +758,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-18"
+ },
+ "x_e3cc92c1": {
+  "id": "x_e3cc92c1",
+  "name": "MATCH",
+  "keywords": [
+   "MATCH"
+  ],
+  "aliases": [
+   "MATCH"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.MTCH",
+    "name": "Match Group, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.4MGN.DU",
+    "name": "Match Group Inc.              R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.US57667L1070.SG",
+    "name": "Match Group Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-18"
  }
 }

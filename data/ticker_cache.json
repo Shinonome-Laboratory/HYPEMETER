@@ -1113,5 +1113,49 @@
  "tarzan": {
   "t": 1797531595.9443474,
   "tickers": []
+ },
+ "aietf": {
+  "t": 1797570190.2079067,
+  "tickers": []
+ },
+ "stco": {
+  "t": 1797570190.6574304,
+  "tickers": []
+ },
+ "match": {
+  "t": 1797570196.9317734,
+  "tickers": [
+   {
+    "secid": "yf.MTCH",
+    "name": "Match Group, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.4MGN.DU",
+    "name": "Match Group Inc.              R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.US57667L1070.SG",
+    "name": "Match Group Inc.",
+    "market": "美股"
+   }
+  ]
+ },
+ "ndaa": {
+  "t": 1797570197.381782,
+  "tickers": []
+ },
+ "tian": {
+  "t": 1797570198.7715914,
+  "tickers": []
+ },
+ "copilot": {
+  "t": 1797570199.6780407,
+  "tickers": []
+ },
+ "mlcc": {
+  "t": 1797570200.1305456,
+  "tickers": []
  }
 }
