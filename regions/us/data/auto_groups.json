@@ -248,5 +248,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-18"
+ },
+ "x_57f84228": {
+  "id": "x_57f84228",
+  "name": "Halo",
+  "keywords": [
+   "Halo"
+  ],
+  "aliases": [
+   "Halo"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.HALO.L",
+    "name": "HALO MINERALS PLC ORD GBP0.001",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-20"
  }
 }

@@ -863,5 +863,30 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-19"
+ },
+ "x_b4ba5c10": {
+  "id": "x_b4ba5c10",
+  "name": "LifeMD",
+  "keywords": [
+   "LifeMD"
+  ],
+  "aliases": [
+   "LifeMD"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.LFMD",
+    "name": "LifeMD, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.LFMDP",
+    "name": "LifeMD, Inc. - 8.875% Series A",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-20"
  }
 }
