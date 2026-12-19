@@ -838,5 +838,30 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-19"
+ },
+ "x_8f543231": {
+  "id": "x_8f543231",
+  "name": "GUMI",
+  "keywords": [
+   "GUMI"
+  ],
+  "aliases": [
+   "GUMI"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.GUMIF",
+    "name": "gumi Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.1G9.F",
+    "name": "Gumi Inc.                     R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-19"
  }
 }
