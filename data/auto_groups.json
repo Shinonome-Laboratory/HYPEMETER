@@ -619,26 +619,6 @@
   "origin": "yahoo",
   "created": "2026-12-17"
  },
- "x_0fea6a13": {
-  "id": "x_0fea6a13",
-  "name": "Cache",
-  "keywords": [
-   "Cache"
-  ],
-  "aliases": [
-   "Cache"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.CACH",
-    "name": "CACHE INC",
-    "market": "美股"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-17"
- },
  "x_5e9cf940": {
   "id": "x_5e9cf940",
   "name": "Moderna",
@@ -882,6 +862,66 @@
    {
     "secid": "yf.LFMDP",
     "name": "LifeMD, Inc. - 8.875% Series A",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-20"
+ },
+ "x_dd8d1f20": {
+  "id": "x_dd8d1f20",
+  "name": "Opus",
+  "keywords": [
+   "Opus"
+  ],
+  "aliases": [
+   "Opus"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.OPUS",
+    "name": "OPUS MAGNUM AMERIS, INC.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.CATV",
+    "name": "4Cable TV International, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.OPUS.BD",
+    "name": "OPUS",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-20"
+ },
+ "x_43b89769": {
+  "id": "x_43b89769",
+  "name": "Vistra",
+  "keywords": [
+   "Vistra"
+  ],
+  "aliases": [
+   "Vistra"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.VST",
+    "name": "Vistra Corp.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.0V6.SG",
+    "name": "Vistra Energy Corp.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ZVST.NE",
+    "name": "VISTRA (VST) BMO CDR (CAD HEDGE",
     "market": "美股"
    }
   ],

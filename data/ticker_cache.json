@@ -25,7 +25,7 @@
   "rejected": "symbol"
  },
  "qwen4": {
-  "t": 1796377887.1439424,
+  "t": 1797741923.0150552,
   "tickers": []
  },
  "anthropic": {
@@ -206,7 +206,7 @@
   "tickers": []
  },
  "cftc": {
-  "t": 1796505287.412081,
+  "t": 1797741907.0644867,
   "tickers": []
  },
  "modexus": {
@@ -977,14 +977,9 @@
   "tickers": []
  },
  "cache": {
-  "t": 1797485954.8050196,
-  "tickers": [
-   {
-    "secid": "yf.CACH",
-    "name": "CACHE INC",
-    "market": "美股"
-   }
-  ]
+  "t": 1797741890.2065172,
+  "tickers": [],
+  "rejected": "common"
  },
  "fpso": {
   "t": 1797511853.0780537,
@@ -1345,5 +1340,57 @@
  "mythos": {
   "t": 1797701578.5406415,
   "tickers": []
+ },
+ "opus": {
+  "t": 1797741909.9572651,
+  "tickers": [
+   {
+    "secid": "yf.OPUS",
+    "name": "OPUS MAGNUM AMERIS, INC.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.CATV",
+    "name": "4Cable TV International, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.OPUS.BD",
+    "name": "OPUS",
+    "market": "美股"
+   }
+  ]
+ },
+ "ooredoo": {
+  "t": 1797741922.0836349,
+  "tickers": []
+ },
+ "saas": {
+  "t": 1797741923.4801521,
+  "tickers": []
+ },
+ "spdr": {
+  "t": 1797741924.418648,
+  "tickers": []
+ },
+ "vistra": {
+  "t": 1797741925.359284,
+  "tickers": [
+   {
+    "secid": "yf.VST",
+    "name": "Vistra Corp.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.0V6.SG",
+    "name": "Vistra Energy Corp.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.ZVST.NE",
+    "name": "VISTRA (VST) BMO CDR (CAD HEDGE",
+    "market": "美股"
+   }
+  ]
  }
 }
