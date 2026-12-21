@@ -2518,5 +2518,68 @@
     "secs": 0.2
    }
   ]
+ },
+ {
+  "at": "2026-12-21T13:19:19+08:00",
+  "ok": true,
+  "items": 2435,
+  "sources": [
+   {
+    "id": "trends",
+    "name": "Google 急上昇",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.6
+   },
+   {
+    "id": "hatena",
+    "name": "はてブ 人気",
+    "count": 40,
+    "ok": true,
+    "error": null,
+    "secs": 0.5
+   },
+   {
+    "id": "gnews_top",
+    "name": "Google ニュース",
+    "count": 30,
+    "ok": true,
+    "error": null,
+    "secs": 0.7
+   },
+   {
+    "id": "yahoo_top",
+    "name": "Yahoo!ニュース",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 1.1
+   },
+   {
+    "id": "nhk",
+    "name": "NHK 主要",
+    "count": 7,
+    "ok": true,
+    "error": null,
+    "secs": 1.5
+   },
+   {
+    "id": "yahoo_biz",
+    "name": "Yahoo!ニュース 経済",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 0.2
+   },
+   {
+    "id": "nhk_biz",
+    "name": "NHK 経済",
+    "count": 60,
+    "ok": true,
+    "error": null,
+    "secs": 0.2
+   }
+  ]
  }
 ]

@@ -1422,5 +1422,15 @@
  "xiaohu": {
   "t": 1797788479.7130225,
   "tickers": []
+ },
+ "epic": {
+  "t": 1797830212.0177343,
+  "tickers": [
+   {
+    "secid": "yf.EPOR",
+    "name": "EPIC CORPORATION COLO",
+    "market": "美股"
+   }
+  ]
  }
 }

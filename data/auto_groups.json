@@ -948,5 +948,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-21"
+ },
+ "x_020be165": {
+  "id": "x_020be165",
+  "name": "Epic",
+  "keywords": [
+   "Epic"
+  ],
+  "aliases": [
+   "Epic"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.EPOR",
+    "name": "EPIC CORPORATION COLO",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-21"
  }
 }
