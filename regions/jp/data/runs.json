@@ -2707,5 +2707,68 @@
     "secs": 0.3
    }
   ]
+ },
+ {
+  "at": "2026-12-22T14:35:17+08:00",
+  "ok": true,
+  "items": 2663,
+  "sources": [
+   {
+    "id": "trends",
+    "name": "Google 急上昇",
+    "count": 10,
+    "ok": true,
+    "error": null,
+    "secs": 0.1
+   },
+   {
+    "id": "hatena",
+    "name": "はてブ 人気",
+    "count": 39,
+    "ok": true,
+    "error": null,
+    "secs": 0.5
+   },
+   {
+    "id": "gnews_top",
+    "name": "Google ニュース",
+    "count": 30,
+    "ok": true,
+    "error": null,
+    "secs": 0.3
+   },
+   {
+    "id": "yahoo_top",
+    "name": "Yahoo!ニュース",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 0.7
+   },
+   {
+    "id": "nhk",
+    "name": "NHK 主要",
+    "count": 0,
+    "ok": false,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www3.nhk.or.jp/rss/news/cat0.xml",
+    "secs": 4.8
+   },
+   {
+    "id": "yahoo_biz",
+    "name": "Yahoo!ニュース 経済",
+    "count": 8,
+    "ok": true,
+    "error": null,
+    "secs": 0.2
+   },
+   {
+    "id": "nhk_biz",
+    "name": "NHK 経済",
+    "count": 0,
+    "ok": false,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www3.nhk.or.jp/rss/news/cat5.xml",
+    "secs": 4.6
+   }
+  ]
  }
 ]
