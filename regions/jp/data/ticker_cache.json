@@ -103,24 +103,9 @@
   "tickers": []
  },
  "NEWS": {
-  "t": 1797969413.7536843,
-  "tickers": [
-   {
-    "secid": "yf.NWSA",
-    "name": "News Corporation",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.NWS",
-    "name": "News Corporation",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.NWS.AX",
-    "name": "NEWS CORP B VOTING [NWS]",
-    "market": "美股"
-   }
-  ]
+  "t": 1798005084.8238168,
+  "tickers": [],
+  "rejected": "common"
  },
  "piyolog": {
   "t": 1796591654.9378018,
