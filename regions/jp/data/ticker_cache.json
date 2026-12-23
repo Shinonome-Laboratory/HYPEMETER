@@ -248,7 +248,7 @@
   "tickers": []
  },
  "INMU": {
-  "t": 1796814281.4852161,
+  "t": 1798058249.5622563,
   "tickers": []
  },
  "KING": {
@@ -420,6 +420,38 @@
  },
  "Codex": {
   "t": 1797969423.0609384,
+  "tickers": []
+ },
+ "Cloudflare": {
+  "t": 1798058249.0730283,
+  "tickers": [
+   {
+    "secid": "yf.NET",
+    "name": "Cloudflare, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NET.MX",
+    "name": "CLOUDFLARE INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.8CF.F",
+    "name": "Cloudflare Inc.               R",
+    "market": "美股"
+   }
+  ]
+ },
+ "GENSHI": {
+  "t": 1798058250.9662044,
+  "tickers": []
+ },
+ "DIGITAL": {
+  "t": 1798058251.4528675,
+  "tickers": []
+ },
+ "PRIME": {
+  "t": 1798058251.94624,
   "tickers": []
  }
 }

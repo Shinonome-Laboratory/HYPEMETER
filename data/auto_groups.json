@@ -1053,5 +1053,30 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-22"
+ },
+ "x_1f2b9e8d": {
+  "id": "x_1f2b9e8d",
+  "name": "CURVES",
+  "keywords": [
+   "CURVES"
+  ],
+  "aliases": [
+   "CURVES"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.CURHF",
+    "name": "CURVES HOLDINGS CO LTD",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.7085.T",
+    "name": "CURVES HOLDINGS CO LTD",
+    "market": "日股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-24"
  }
 }

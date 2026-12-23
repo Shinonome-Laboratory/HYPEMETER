@@ -228,5 +228,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-16"
+ },
+ "x_3f07179a": {
+  "id": "x_3f07179a",
+  "name": "Cloudflare",
+  "keywords": [
+   "Cloudflare"
+  ],
+  "aliases": [
+   "Cloudflare"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.NET",
+    "name": "Cloudflare, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.NET.MX",
+    "name": "CLOUDFLARE INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.8CF.F",
+    "name": "Cloudflare Inc.               R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-24"
  }
 }
