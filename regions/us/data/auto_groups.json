@@ -268,5 +268,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-20"
+ },
+ "x_f5e975aa": {
+  "id": "x_f5e975aa",
+  "name": "SNAP",
+  "keywords": [
+   "SNAP"
+  ],
+  "aliases": [
+   "SNAP"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.SNAP",
+    "name": "Snap Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.1SI.DE",
+    "name": "Snap Inc.                     R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.S2NA34.SA",
+    "name": "SNAP INC    DRN",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-24"
  }
 }

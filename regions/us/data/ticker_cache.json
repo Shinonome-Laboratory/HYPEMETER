@@ -336,7 +336,7 @@
   "tickers": []
  },
  "schumer": {
-  "t": 1796591694.337441,
+  "t": 1798091930.4810011,
   "tickers": []
  },
  "advent": {
@@ -697,11 +697,11 @@
   "tickers": []
  },
  "doomsday": {
-  "t": 1796875912.1655064,
+  "t": 1798091902.2998667,
   "tickers": []
  },
  "epstein": {
-  "t": 1796875915.1501725,
+  "t": 1798091905.685424,
   "tickers": []
  },
  "abc news": {
@@ -1383,6 +1383,42 @@
  },
  "air traffic duties": {
   "t": 1798058398.366201,
+  "tickers": []
+ },
+ "clint eastwood": {
+  "t": 1798091918.4681494,
+  "tickers": []
+ },
+ "snap": {
+  "t": 1798091927.1205132,
+  "tickers": [
+   {
+    "secid": "yf.SNAP",
+    "name": "Snap Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.1SI.DE",
+    "name": "Snap Inc.                     R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.S2NA34.SA",
+    "name": "SNAP INC    DRN",
+    "market": "美股"
+   }
+  ]
+ },
+ "japan": {
+  "t": 1798091929.490177,
+  "tickers": []
+ },
+ "mavericks": {
+  "t": 1798091931.4279234,
+  "tickers": []
+ },
+ "christmas eve": {
+  "t": 1798091934.706861,
   "tickers": []
  }
 }

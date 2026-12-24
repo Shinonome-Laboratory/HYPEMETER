@@ -648,7 +648,7 @@
   ]
  },
  "nscale": {
-  "t": 1796875381.9177818,
+  "t": 1798091580.1497362,
   "tickers": []
  },
  "casper": {
@@ -1596,5 +1596,29 @@
  "stoxx": {
   "t": 1798058084.2019308,
   "tickers": []
+ },
+ "neuralink": {
+  "t": 1798091571.434172,
+  "tickers": []
+ },
+ "wolfspeed": {
+  "t": 1798091578.358472,
+  "tickers": [
+   {
+    "secid": "yf.WOLF",
+    "name": "Wolfspeed, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.WOLF1.MX",
+    "name": "WOLFSPEED INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.CR6.DU",
+    "name": "Wolfspeed Inc.                R",
+    "market": "美股"
+   }
+  ]
  }
 }

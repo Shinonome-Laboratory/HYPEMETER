@@ -453,5 +453,29 @@
  "PRIME": {
   "t": 1798058251.94624,
   "tickers": []
+ },
+ "VTuber": {
+  "t": 1798091745.107887,
+  "tickers": []
+ },
+ "Apple": {
+  "t": 1798091746.0454206,
+  "tickers": [
+   {
+    "secid": "yf.AAPL",
+    "name": "Apple Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.AAPL.TO",
+    "name": "APPLE CDR (CAD HEDGED)",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.APC.DE",
+    "name": "Apple Inc.                    R",
+    "market": "美股"
+   }
+  ]
  }
 }

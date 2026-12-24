@@ -258,5 +258,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-24"
+ },
+ "x_9f6290f4": {
+  "id": "x_9f6290f4",
+  "name": "Apple",
+  "keywords": [
+   "Apple"
+  ],
+  "aliases": [
+   "Apple"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.AAPL",
+    "name": "Apple Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.AAPL.TO",
+    "name": "APPLE CDR (CAD HEDGED)",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.APC.DE",
+    "name": "Apple Inc.                    R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-24"
  }
 }
