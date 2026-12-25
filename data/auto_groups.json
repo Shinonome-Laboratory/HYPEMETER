@@ -1108,5 +1108,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-24"
+ },
+ "x_1a9c91f6": {
+  "id": "x_1a9c91f6",
+  "name": "Nova",
+  "keywords": [
+   "Nova"
+  ],
+  "aliases": [
+   "Nova"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.NVMI",
+    "name": "Nova Ltd.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-25"
  }
 }
