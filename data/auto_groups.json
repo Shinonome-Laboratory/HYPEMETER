@@ -1108,5 +1108,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-26"
+ },
+ "x_b2f7d28f": {
+  "id": "x_b2f7d28f",
+  "name": "Kerry",
+  "keywords": [
+   "Kerry"
+  ],
+  "aliases": [
+   "Kerry"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.KRYAF",
+    "name": "Kerry Group plc",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.KRYAY",
+    "name": "Kerry Group plc",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.KRZ.IR",
+    "name": "KERRY GROUP PLC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-27"
  }
 }
