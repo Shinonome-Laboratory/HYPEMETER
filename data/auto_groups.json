@@ -949,26 +949,6 @@
   "origin": "yahoo",
   "created": "2026-12-21"
  },
- "x_020be165": {
-  "id": "x_020be165",
-  "name": "Epic",
-  "keywords": [
-   "Epic"
-  ],
-  "aliases": [
-   "Epic"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.EPOR",
-    "name": "EPIC CORPORATION COLO",
-    "market": "美股"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-21"
- },
  "x_8ba82e93": {
   "id": "x_8ba82e93",
   "name": "AbbVie",
@@ -1109,24 +1089,24 @@
   "origin": "yahoo",
   "created": "2026-12-24"
  },
- "x_1a9c91f6": {
-  "id": "x_1a9c91f6",
-  "name": "Nova",
+ "x_1c8a2a7c": {
+  "id": "x_1c8a2a7c",
+  "name": "Universal",
   "keywords": [
-   "Nova"
+   "Universal"
   ],
   "aliases": [
-   "Nova"
+   "Universal"
   ],
   "tickers": [
    {
-    "secid": "yf.NVMI",
-    "name": "Nova Ltd.",
+    "secid": "yf.UVV",
+    "name": "Universal Corporation",
     "market": "美股"
    }
   ],
   "category": "自动",
   "origin": "yahoo",
-  "created": "2026-12-25"
+  "created": "2026-12-26"
  }
 }

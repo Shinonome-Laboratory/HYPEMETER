@@ -1421,14 +1421,9 @@
   "tickers": []
  },
  "epic": {
-  "t": 1797830212.0177343,
-  "tickers": [
-   {
-    "secid": "yf.EPOR",
-    "name": "EPIC CORPORATION COLO",
-    "market": "美股"
-   }
-  ]
+  "t": 1798263549.380311,
+  "tickers": [],
+  "rejected": "common"
  },
  "hbm4e": {
   "t": 1797892219.9502563,
@@ -1677,14 +1672,9 @@
   "tickers": []
  },
  "nova": {
-  "t": 1798177444.6846194,
-  "tickers": [
-   {
-    "secid": "yf.NVMI",
-    "name": "Nova Ltd.",
-    "market": "美股"
-   }
-  ]
+  "t": 1798263551.6173677,
+  "tickers": [],
+  "rejected": "common"
  },
  "braintoken": {
   "t": 1798230614.3657923,
@@ -1741,5 +1731,27 @@
  "perturbseek": {
   "t": 1798230631.0790982,
   "tickers": []
+ },
+ "rasonque": {
+  "t": 1798263577.2586532,
+  "tickers": []
+ },
+ "seko": {
+  "t": 1798263578.3113523,
+  "tickers": []
+ },
+ "starmind": {
+  "t": 1798263579.913088,
+  "tickers": []
+ },
+ "universal": {
+  "t": 1798263581.5084043,
+  "tickers": [
+   {
+    "secid": "yf.UVV",
+    "name": "Universal Corporation",
+    "market": "美股"
+   }
+  ]
  }
 }
