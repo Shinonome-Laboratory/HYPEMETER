@@ -20,7 +20,7 @@
   "tickers": []
  },
  "huang": {
-  "t": 1796395330.1190636,
+  "t": 1798396185.9081533,
   "tickers": []
  },
  "russian": {
@@ -742,7 +742,7 @@
   "tickers": []
  },
  "canada's": {
-  "t": 1796942070.0102634,
+  "t": 1798396175.4359803,
   "tickers": []
  },
  "sonic": {
@@ -1587,6 +1587,42 @@
  },
  "weather atlanta": {
   "t": 1798376771.8173802,
+  "tickers": []
+ },
+ "east coast": {
+  "t": 1798396173.132058,
+  "tickers": []
+ },
+ "polish": {
+  "t": 1798396174.5374246,
+  "tickers": []
+ },
+ "carney": {
+  "t": 1798396176.3630989,
+  "tickers": []
+ },
+ "super micro": {
+  "t": 1798396184.524467,
+  "tickers": []
+ },
+ "brian roberts": {
+  "t": 1798396184.973173,
+  "tickers": []
+ },
+ "carbon monoxide leak": {
+  "t": 1798396187.3429646,
+  "tickers": []
+ },
+ "commodity": {
+  "t": 1798396188.746625,
+  "tickers": []
+ },
+ "deaths linked": {
+  "t": 1798396189.196042,
+  "tickers": []
+ },
+ "ford sued": {
+  "t": 1798396190.1332693,
   "tickers": []
  }
 }
