@@ -869,36 +869,6 @@
   "origin": "yahoo",
   "created": "2026-12-20"
  },
- "x_dd8d1f20": {
-  "id": "x_dd8d1f20",
-  "name": "Opus",
-  "keywords": [
-   "Opus"
-  ],
-  "aliases": [
-   "Opus"
-  ],
-  "tickers": [
-   {
-    "secid": "yf.OPUS",
-    "name": "OPUS MAGNUM AMERIS, INC.",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.CATV",
-    "name": "4Cable TV International, Inc.",
-    "market": "美股"
-   },
-   {
-    "secid": "yf.OPUS.BD",
-    "name": "OPUS",
-    "market": "美股"
-   }
-  ],
-  "category": "自动",
-  "origin": "yahoo",
-  "created": "2026-12-20"
- },
  "x_43b89769": {
   "id": "x_43b89769",
   "name": "Vistra",
