@@ -20276,56 +20276,109 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-27,x_9f6290f4,50.1,91.8,97.5,0.0,8.8,13.1,100.0,100,AppBank|Apple|CoRRiENTE|DXマガジン|Dig-it [ディグ・イット]|Excite エキサイト|GIGAZINE|Gizmodo
 2026-12-27,x_b6755d21,27.2,47.8,37.5,26.8,0.0,0.0,26.0,26,BigGo ファイナンス|Excite エキサイト|FinanceFeeds|Howl.link|ITmedia|Meta-Defense|Moomoo|Simply Wall St
 2026-12-27,yen,46.4,65.0,50.0,62.5,18.2,7.6,42.0,42,Laodong.vn|OANDA証券|Reuters|Vietnam.vn|Yahoo!ニュース|Yahoo!ファイナンス|とれまがニュース|ゴリミー
-2026-12-28,anime,55.6,99.3,100.0,0.0,16.7,24.6,201.0,201,@DIME アットダイム|ABEMA TIMES|AGARA 紀伊民報|AV Watch|Aniplex|BANGER!!!（バンガー!!!）映画評論・情報サイト|BARKS|BS12
-2026-12-28,asics,23.0,39.3,25.0,11.4,12.1,15.2,20.0,20,FUNQ|Fashionsnap.com|Howl.Link|PAP Magazine|Runners Pulse|Yahoo!ニュース|Yahoo!ファイナンス|ウォーカープラス
-2026-12-28,auto,55.5,98.9,100.0,9.5,12.3,14.5,182.0,182,36Kr Japan|ABEMA|AUTOCAR JAPAN|Auto Prove|BigGo ファイナンス|Billboard JAPAN|Bloomberg.com|Business Insider Japan
-2026-12-28,beer,54.3,92.2,90.0,14.4,12.8,32.1,102.0,102,ASCII.jp|CAMPFIRE (キャンプファイヤー)|Dellows News|JAF Mate|PR TIMES|THE FIRST TIMES|TRILL|UQライフ
-2026-12-28,boj,62.2,97.0,100.0,35.2,30.5,0.0,140.0,140,47NEWS|ABEMA|ABEMA TIMES|AERA DIGITAL|All About（オールアバウト）|BigGo ファイナンス|Bloomberg.com|EBC Financial Group
-2026-12-28,brand,18.0,29.5,25.0,0.0,10.4,20.8,14.0,14,Howl.Link|MAQUIA|SNKRDUNK|au Webポータル|ライブドアニュース|リユース経済新聞|京都新聞デジタル|千葉テレビ放送株式会社
-2026-12-28,btc,58.6,98.6,100.0,20.2,24.7,0.0,171.0,171,47NEWS|BeInCrypto|BigGo ファイナンス|Bitcoin News|Bloomberg.com|CRYPTO TIMES|Chosunbiz|CoinDesk
-2026-12-28,conbini,41.4,58.3,50.0,0.0,19.8,99.1,35.0,35,Ameba News [アメーバニュース]|Dellows News|Infoseek|TBS NEWS DIG|TRILL|Yahoo!ニュース|いたばしTIMES|もぐナビ
-2026-12-28,cosme,54.5,92.4,100.0,4.8,14.9,28.6,103.0,103,AFPBB News|CanCam.jp|Dellows News|Dosya Haber|Excite エキサイト|Funliday|Infoseek|LIMO | くらしとお金の経済メディア
-2026-12-28,defense,53.8,95.0,100.0,22.5,3.8,0.0,120.0,120,47NEWS|ABEMA|Ameba News [アメーバニュース]|Bloomberg.com|Goal.com|Howl.Link|Infoseek|J ディフェンス ニュース
-2026-12-28,disney,43.5,96.9,40.0,1.8,22.2,16.5,139.0,139,Disney.jp|Excite エキサイト|J-CAST ニュース|PASH! PLUS|Sortir à Paris|Yahoo!ニュース|Yahoo!ファイナンス|https://thainow.jp/
+2026-12-28,anime,55.6,99.4,100.0,0.0,16.9,23.9,207.0,207,@DIME アットダイム|ABEMA TIMES|AGARA 紀伊民報|AV Watch|Aniplex|BANGER!!!（バンガー!!!）映画評論・情報サイト|BARKS|BS12
+2026-12-28,asics,23.4,42.3,25.0,10.4,11.1,13.9,22.0,22,FUNQ|Fashionsnap.com|Howl.Link|PAP Magazine|Runners Pulse|Yahoo!ニュース|Yahoo!ファイナンス|ウォーカープラス
+2026-12-28,auto,55.5,99.0,100.0,9.5,12.4,14.4,183.0,183,36Kr Japan|ABEMA|AUTOCAR JAPAN|Auto Prove|BigGo ファイナンス|Billboard JAPAN|Bloomberg.com|Business Insider Japan
+2026-12-28,beer,54.3,93.1,90.0,13.8,12.5,30.6,107.0,107,ASCII.jp|CAMPFIRE (キャンプファイヤー)|Dellows News|JAF Mate|PR TIMES|THE FIRST TIMES|TRILL|UQライフ
+2026-12-28,boj,62.5,97.1,100.0,36.7,30.3,0.0,141.0,141,47NEWS|ABEMA|ABEMA TIMES|AERA DIGITAL|All About（オールアバウト）|BigGo ファイナンス|Bloomberg.com|EBC Financial Group
+2026-12-28,brand,20.2,37.8,25.0,0.0,11.1,15.9,19.0,19,Howl.Link|MAQUIA|SNKRDUNK|au Webポータル|ウォーカープラス|ライブドアニュース|リユース経済新聞|京都新聞デジタル
+2026-12-28,btc,58.3,98.8,100.0,19.4,23.7,0.0,178.0,178,47NEWS|BeInCrypto|BigGo ファイナンス|Bitcoin News|CRYPTO TIMES|Chosunbiz|CoinDesk|CoinPartner
+2026-12-28,conbini,41.7,59.3,50.0,0.0,19.3,100.0,36.0,36,Ameba News [アメーバニュース]|Dellows News|Excite エキサイト|Infoseek|TBS NEWS DIG|TRILL|Yahoo!ニュース|いたばしTIMES
+2026-12-28,cosme,54.7,93.1,100.0,4.6,15.3,27.5,107.0,107,AFPBB News|CanCam.jp|Dellows News|Dosya Haber|Excite エキサイト|Funliday|Infoseek|LIMO | くらしとお金の経済メディア
+2026-12-28,defense,53.8,95.3,100.0,22.2,3.8,0.0,122.0,122,47NEWS|ABEMA|Ameba News [アメーバニュース]|Bloomberg.com|Goal.com|Infoseek|J ディフェンス ニュース|LOGISTICS TODAY
+2026-12-28,disney,43.2,97.5,37.5,1.7,22.6,15.7,147.0,147,Disney.jp|J-CAST ニュース|PASH! PLUS|Sortir à Paris|Yahoo!ニュース|Yahoo!ファイナンス|au Webポータル|https://thainow.jp/
 2026-12-28,donki,30.4,57.3,37.5,0.0,19.4,18.5,34.0,34,Excite エキサイト|Infoseek|Yahoo!ニュース|games.gg|とれまがニュース|にじめん|ウォーカープラス|ニコニコニュース
 2026-12-28,games,6.7,7.2,2.5,0.0,20.0,0.0,3.0,3,ウォーカープラス
-2026-12-28,genai,57.7,99.8,100.0,21.5,14.7,5.2,254.0,254,36Kr Japan|@DIME アットダイム|AIsmiley|ASCII.jp|AppBank|Auto Prove|BBC|BigGo ファイナンス
-2026-12-28,glp1,6.5,11.8,10.0,0.0,4.8,0.0,5.0,5,GemMed|TBS NEWS DIG|山陽新聞|日経メディカル
-2026-12-28,gold,55.0,84.3,50.0,16.4,82.0,0.0,74.0,74,47NEWS|BigGo ファイナンス|DXマガジン|Dellows News|Dosya Haber|Excite エキサイト|Howl.Link|Howl.link
-2026-12-28,inbound,43.7,83.5,77.5,3.4,8.1,9.0,72.0,72,Dellows News|ECのミカタ|HotelBank|Informat.ro|Laodong.vn|NNAアジア|PR TIMES|RBB TODAY
+2026-12-28,genai,57.9,99.8,100.0,22.1,15.3,5.1,258.0,258,36Kr Japan|@DIME アットダイム|AIsmiley|ASCII.jp|AppBank|Auto Prove|BBC|BigGo ファイナンス
+2026-12-28,glp1,7.5,13.9,12.5,0.0,4.2,0.0,6.0,6,Futuro Prossimo|GemMed|TBS NEWS DIG|山陽新聞|日経メディカル
+2026-12-28,gold,54.8,84.7,50.0,16.2,81.0,0.0,75.0,75,47NEWS|BigGo ファイナンス|DXマガジン|Dellows News|Dosya Haber|Excite エキサイト|Howl.Link|Howl.link
+2026-12-28,inbound,45.0,84.7,82.5,3.2,7.8,8.7,75.0,75,Dellows News|ECのミカタ|HotelBank|Informat.ro|Laodong.vn|NNAアジア|PR TIMES|RBB TODAY
 2026-12-28,labubu,5.2,13.9,5.0,0.0,0.0,0.0,6.0,6,Excite エキサイト|ライブドアニュース
-2026-12-28,mcd,38.7,86.5,35.0,0.0,14.6,28.5,80.0,80,BigGo ファイナンス|Moomoo|Simply Wall St|Yahoo!ニュース|https://foodfighter.jp/|ウォーカープラス|オリコンニュース|ベースボール北海道ストライク
-2026-12-28,nikkei,74.2,99.6,100.0,100.0,20.7,1.5,222.0,222,- 神戸経済ニュース|47NEWS|BigGo ファイナンス|Business Insider Japan|FDN フードリンクニュース|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|Moomoo|NHK ONE
-2026-12-28,nintendo,48.7,69.9,57.5,5.0,29.3,93.3,48.0,48,ASCII.jp|AUTOMATON|DAMONGE|Dellows News|EnterJam？-エンタジャム|Gamer|Howl.link|Infoseek
-2026-12-28,nisa,57.3,94.1,85.0,47.8,9.6,5.8,113.0,113,@DIME アットダイム|AdverTimes.（アドタイ） by 宣伝会議|BigGo ファイナンス|Bloomberg.com|Business Insider Japan|Dellows News|Howl.Link|Howl.link
-2026-12-28,oil,61.6,90.5,100.0,31.2,41.0,0.0,94.0,94,47NEWS|ABEMA|BigGo ファイナンス|CAR CARE PLUS|Chosunbiz|GameWith|IDNFinancials|Infoseek
-2026-12-28,oshi,60.6,99.4,100.0,1.2,21.0,63.1,204.0,204,4Gamer.net|AGARA 紀伊民報|ANYCOLOR株式会社|ASCII.jp|Agenda note (アジェンダノート)|All About ニュース|Brand New Creativity|CLASSY.[クラッシィ]
-2026-12-28,outdoor,51.2,90.5,97.5,5.2,10.4,13.9,94.0,94,- 鹿島アントラーズ原理主義|AppMedia|Dellows News|Excite エキサイト|FUNQ|LEE|MotoMegane(モトメガネ)|NHKニュース
-2026-12-28,pharma,29.0,43.7,42.5,30.0,6.7,0.0,23.0,23,BigGo ファイナンス|Chosunbiz|Dellows News|InterFM|PR TIMES|Yahoo!ニュース|Yahoo!ファイナンス|ai.freelance-job.com
-2026-12-28,pokecard,46.5,99.2,62.5,0.0,7.6,27.5,192.0,192,4Gamer.net|AppMedia|GameWith|Howl.Link|NHK|Pokemon-France.com|SNKRDUNK|WEBザテレビジョン
-2026-12-28,rakuten,54.6,93.8,100.0,11.1,6.8,29.5,111.0,111,AppBank|Business Insider Japan|DXマガジン|Dellows News|Dosya Haber|ECのミカタ|Excite エキサイト|FNNプライムオンライン
-2026-12-28,realestate,61.0,93.9,100.0,28.5,32.7,5.8,112.0,112,ABEMA TIMES|AFPBB News|BigGo ファイナンス|Business Insider Japan|Dellows News|ENCOUNT|Excite エキサイト|Glocal Mission Times
-2026-12-28,reuse,32.2,55.1,55.0,0.0,13.7,19.6,32.0,32,Dellows News|FashionNetwork France|Howl.Link|Howl.link|NOVAIST|PR TIMES|SNKRDUNK|Vietnam.vn
-2026-12-28,rice,54.7,96.0,92.5,9.5,24.9,5.1,129.0,129,CAMPFIRE (キャンプファイヤー)|CINEMAS＋ -|DXマガジン|Disney+|Infoseek|Moomoo|PASH! PLUS|Smart Mag Web
-2026-12-28,sanrio,53.3,95.8,65.0,0.0,21.7,72.4,127.0,127,Excite エキサイト|Fashionsnap.com|Infoseek|Oui Speak Fashion|Precious.jp|Yahoo!ニュース|au Webポータル|https://kabu-ir.com/
-2026-12-28,semis,65.0,99.3,100.0,48.0,27.1,1.6,201.0,201,36Kr Japan|47NEWS|ABEMA|AFPBB News|BBC|BigGo ファイナンス|Bloomberg.com|CGTN Japanese
-2026-12-28,silver,37.0,57.3,47.5,20.8,30.6,0.0,34.0,34,AppMedia|Dellows News|EBC Financial Group|Howl.link|Laodong.vn|Sustainable Japan|Traders Union|Vietnam.vn
-2026-12-28,softbank,53.8,95.5,95.0,13.9,10.1,13.2,124.0,124,AERA DIGITAL|ASCII.jp|BigGo ファイナンス|CRYPTO TIMES|DAZN|Gizmodo|Howl.Link|LIMO | くらしとお金の経済メディア
-2026-12-28,sony,52.4,77.7,97.5,16.1,4.8,53.8,60.0,60,4Gamer.net|ASCII.jp|AppBank|AppMedia|BAILA（バイラ）|BCN Retail|BigGo ファイナンス|CGinterest
-2026-12-28,sushi,34.0,69.9,25.0,10.0,26.7,6.7,48.0,48,GourmetBiz|STRAIGHT PRESS|TRILL|Yahoo!ニュース|ウォーカープラス|ハフポスト|ママリ|ライブドアニュース
-2026-12-28,tcg,45.8,75.9,57.5,4.2,7.9,90.4,57.0,57,Agenda note (アジェンダノート)|All About ニュース|AppMedia|BBMスポーツ|DAZN|Dellows News|Excite エキサイト|Howl.Link
-2026-12-28,travel,56.4,98.9,100.0,15.0,10.6,16.4,181.0,181,47NEWS|ABEMA TIMES|AUTOMATON|Aviation Wire|BAILA（バイラ）|BigGo ファイナンス|CAMPFIRE (キャンプファイヤー)|Chosunbiz
+2026-12-28,mcd,39.5,87.4,37.5,0.0,14.9,27.5,83.0,83,BigGo ファイナンス|Moomoo|Simply Wall St|Yahoo!ニュース|https://foodfighter.jp/|ウォーカープラス|オトナンサー|オリコンニュース
+2026-12-28,nikkei,74.2,99.7,100.0,100.0,20.8,1.4,229.0,229,- 神戸経済ニュース|47NEWS|BigGo ファイナンス|Business Insider Japan|FDN フードリンクニュース|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|Moomoo|NHK ONE
+2026-12-28,nintendo,49.2,70.6,60.0,4.9,29.4,91.5,49.0,49,ASCII.jp|AUTOMATON|DAMONGE|Dellows News|EnterJam？-エンタジャム|Gamer|Howl.link|Infoseek
+2026-12-28,nisa,58.5,94.6,90.0,48.3,9.2,5.6,117.0,117,@DIME アットダイム|AdverTimes.（アドタイ） by 宣伝会議|BigGo ファイナンス|Bloomberg.com|Business Insider Japan|Dellows News|Howl.Link|Howl.link
+2026-12-28,oil,61.9,91.2,100.0,30.3,42.4,0.0,97.0,97,47NEWS|ABEMA|BigGo ファイナンス|CAR CARE PLUS|Chosunbiz|GameWith|IDNFinancials|Infoseek
+2026-12-28,oshi,60.3,99.5,100.0,1.2,20.8,61.0,211.0,211,4Gamer.net|AGARA 紀伊民報|ANYCOLOR株式会社|ASCII.jp|Agenda note (アジェンダノート)|All About ニュース|Brand New Creativity|CLASSY.[クラッシィ]
+2026-12-28,outdoor,51.4,91.6,97.5,5.0,10.6,13.2,99.0,99,- 鹿島アントラーズ原理主義|AppMedia|Dellows News|Excite エキサイト|FUNQ|LEE|MotoMegane(モトメガネ)|NHKニュース
+2026-12-28,pharma,30.2,46.5,47.5,27.8,6.2,0.0,25.0,25,BigGo ファイナンス|Chosunbiz|Dellows News|InterFM|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|PR TIMES|Yahoo!ニュース|Yahoo!ファイナンス
+2026-12-28,pokecard,47.2,99.3,65.0,0.0,8.6,26.4,200.0,200,4Gamer.net|AppMedia|GameWith|Howl.Link|NCC長崎文化放送|NHK|Pokemon-France.com|SNKRDUNK
+2026-12-28,rakuten,55.1,94.4,100.0,12.8,6.8,28.5,115.0,115,ASCII.jp|AppBank|Business Insider Japan|DXマガジン|Dellows News|Dosya Haber|ECのミカタ|FNNプライムオンライン
+2026-12-28,realestate,62.1,94.9,100.0,31.0,33.1,8.3,119.0,119,ABEMA TIMES|AFPBB News|BigGo ファイナンス|Business Insider Japan|Dellows News|ENCOUNT|Excite エキサイト|Glocal Mission Times
+2026-12-28,reuse,32.8,57.3,55.0,0.0,13.9,18.5,34.0,34,Dellows News|Excite エキサイト|FashionNetwork France|Howl.Link|Howl.link|NOVAIST|SNKRDUNK|Vietnam.vn
+2026-12-28,rice,55.0,96.9,92.5,8.9,26.0,4.7,139.0,139,CAMPFIRE (キャンプファイヤー)|CINEMAS＋ -|DXマガジン|Disney+|Excite エキサイト|Moomoo|PASH! PLUS|Vietnam.vn
+2026-12-28,sanrio,53.9,96.3,67.5,0.0,21.6,72.1,132.0,132,Excite エキサイト|Fashionsnap.com|Infoseek|Oui Speak Fashion|Precious.jp|Yahoo!ニュース|au Webポータル|https://kabu-ir.com/
+2026-12-28,semis,64.9,99.4,100.0,47.8,27.0,1.6,202.0,202,36Kr Japan|47NEWS|ABEMA|AFPBB News|BBC|BigGo ファイナンス|Bloomberg.com|CGTN Japanese
+2026-12-28,silver,37.8,61.3,50.0,18.8,28.3,0.0,38.0,38,AppMedia|Dellows News|EBC Financial Group|Howl.link|Laodong.vn|Sustainable Japan|Traders Union|Vietnam.vn
+2026-12-28,softbank,54.2,95.7,97.5,13.7,9.9,13.0,126.0,126,AERA DIGITAL|ASCII.jp|BigGo ファイナンス|CRYPTO TIMES|DAZN|Dosya Haber|Gizmodo|Howl.Link
+2026-12-28,sony,54.0,82.2,100.0,14.1,4.7,56.3,69.0,69,4Gamer.net|ASCII.jp|AppBank|AppMedia|BAILA（バイラ）|BCN Retail|BigGo ファイナンス|CGinterest
+2026-12-28,sushi,37.0,77.1,25.0,8.2,27.9,16.4,59.0,59,GourmetBiz|STRAIGHT PRESS|TRILL|Yahoo!ニュース|ウォーカープラス|ハフポスト|ママリ|ライブドアニュース
+2026-12-28,tcg,45.3,78.2,55.0,4.0,7.9,84.7,61.0,61,Agenda note (アジェンダノート)|All About ニュース|AppMedia|BBMスポーツ|DAZN|Dellows News|Excite エキサイト|Howl.Link
+2026-12-28,travel,56.6,99.0,100.0,14.9,10.6,18.0,183.0,183,47NEWS|ABEMA TIMES|AUTOMATON|Aviation Wire|BAILA（バイラ）|BigGo ファイナンス|CAMPFIRE (キャンプファイヤー)|Chosunbiz
 2026-12-28,uniqlo,43.8,90.7,42.5,5.2,17.9,34.4,95.0,95,All About ニュース|BAILA（バイラ）|Excite エキサイト|LEE|OTONA SALONE|TRILL|Yahoo!ニュース|au Webポータル
-2026-12-28,workman,25.9,43.7,30.0,10.0,24.0,0.0,23.0,23,BuzzFeed|LIMO | くらしとお金の経済メディア|MonoMax web|Yahoo!ニュース|au Webポータル|ねとらぼ|ウォーカープラス|ニコニコニュース
+2026-12-28,workman,26.3,45.1,30.0,9.6,24.4,0.0,24.0,24,BuzzFeed|LIMO | くらしとお金の経済メディア|MonoMax web|Yahoo!ニュース|au Webポータル|ねとらぼ|ウォーカープラス|ニコニコニュース
 2026-12-28,x_073b7e4f,24.8,24.0,20.0,0.0,17.9,100.0,11.0,11,AUTOMATON|Dellows News|Nintendo|TVer|ウォーカープラス|ガジェット通信|デイリーガジェット|山陽新聞
 2026-12-28,x_170b1d36,51.5,92.2,100.0,2.4,15.4,3.2,102.0,102,BANGER!!!（バンガー!!!）映画評論・情報サイト|CDJournal.com|DAZN|FinanceFeeds|Goal.com|Howl.Link|LIMO | くらしとお金の経済メディア|Martin Cid Magazine
 2026-12-28,x_2b94b91e,2.5,4.9,5.0,0.0,0.0,0.0,2.0,2,Yahoo!ニュース|au Webポータル
 2026-12-28,x_3f07179a,9.0,7.2,7.5,0.0,26.7,0.0,3.0,3,ITmedia|eSecurity Planet|ライブドアニュース
-2026-12-28,x_4f17fa15,19.9,25.9,25.0,35.7,0.0,0.0,12.0,12,Car Watch|Dellows News|Dosya Haber|Plus Web3|Yahoo!ニュース|coki|innovaTopia|ケータイ Watch
+2026-12-28,x_4f17fa15,20.0,27.7,25.0,33.3,0.0,0.0,13.0,13,Car Watch|Dellows News|Dosya Haber|Plus Web3|Yahoo!ニュース|coki|innovaTopia|ケータイ Watch
 2026-12-28,x_588ce82e,1.2,2.5,2.5,0.0,0.0,0.0,1.0,1,Dellows News
 2026-12-28,x_66a5d5c7,15.0,7.2,7.5,0.0,6.7,100.0,3.0,3,Dellows News|www.lovelive-anime.jp|ウォーカープラス
-2026-12-28,x_909cea0c,11.7,7.2,7.5,0.0,6.7,66.7,3.0,3,SNKRDUNK|TVer|山陽新聞
-2026-12-28,x_986c3748,10.8,4.9,5.0,0.0,0.0,83.3,2.0,2,SNKRDUNK|窓の杜
-2026-12-28,x_9f6290f4,53.8,95.5,100.0,0.0,10.1,31.7,124.0,124,AppBank|BARKS|BigGo ファイナンス|Dellows News|Digg|Excite エキサイト|Gizmodo|ITmedia
-2026-12-28,x_b6755d21,34.0,66.7,60.0,5.4,0.7,7.2,44.0,44,AIsmiley|BigGo ファイナンス|Dellows News|Dosya Haber|Gadget Gate|Mogura VR|OCEANS オーシャンズ|Oui Speak Fashion
-2026-12-28,yen,66.4,99.0,100.0,65.2,18.1,0.0,186.0,186,47NEWS|BigGo ファイナンス|EBC Financial Group|Excite エキサイト|FNNプライムオンライン|Forex.com|Laodong.vn|Moomoo
+2026-12-28,x_909cea0c,11.5,9.5,10.0,0.0,5.6,55.6,4.0,4,SNKRDUNK|TVer|もとりょこblog -|山陽新聞
+2026-12-28,x_986c3748,9.8,7.2,5.0,0.0,0.0,66.7,3.0,3,SNKRDUNK|窓の杜
+2026-12-28,x_9f6290f4,54.0,96.3,100.0,0.0,9.5,32.3,132.0,132,AppBank|BARKS|BigGo ファイナンス|Billboard JAPAN|Dellows News|Digg|Excite エキサイト|Gizmodo
+2026-12-28,x_b6755d21,38.6,71.3,65.0,14.4,3.2,6.4,50.0,50,AIsmiley|BigGo ファイナンス|Dellows News|Dosya Haber|Gadget Gate|Meta-Defense|Mogura VR|OCEANS オーシャンズ
+2026-12-28,yen,66.7,99.1,100.0,67.1,17.9,0.0,188.0,188,47NEWS|BigGo ファイナンス|EBC Financial Group|FNNプライムオンライン|Forex.com|Laodong.vn|Moomoo|NHKニュース
+2026-12-29,anime,55.1,98.3,100.0,1.5,16.6,20.2,163.0,163,AppBank|Billboard JAPAN|Dtimes|EDITORS SAGA|GAME Watch|Game*Spark|GameBusiness.jp|Goal.com
+2026-12-29,asics,29.9,29.5,17.5,31.2,14.6,83.3,14.0,14,Dellows News|FashionNetwork France|ウォーカープラス|スニーカーウォーズ|今治経済新聞|千葉テレビ放送株式会社|日本経済新聞
+2026-12-29,auto,54.7,97.7,100.0,11.4,7.8,15.3,151.0,151,ABA青森朝日放送|BigGo ファイナンス|Business Insider Japan|CAR CARE PLUS|DXマガジン|F1-Gate.com|FNNプライムオンライン|Formula1-Data
+2026-12-29,beer,49.4,94.6,67.5,4.2,15.1,36.4,117.0,117,ABEMA TIMES|Excite エキサイト|PRESIDENT Online（プレジデントオンライン）|UQライフ|Vietnam.vn|Vinetur|Yahoo!ニュース|Yahoo!ファイナンス
+2026-12-29,boj,62.1,95.9,100.0,23.1,43.6,0.0,128.0,128,47NEWS|ASCII.jp|All About（オールアバウト）|BigGo ファイナンス|Dellows News|Excite エキサイト|Infoseek|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース
+2026-12-29,brand,14.3,27.7,27.5,0.0,2.2,0.0,13.0,13,Laodong.vn|SNKRDUNK|TRILL|UOMO|アットプレス|ウォーカープラス|ファッションプレス|ライブドアニュース
+2026-12-29,btc,56.9,96.7,100.0,16.2,23.0,0.0,137.0,137,BigGo ファイナンス|Bitcoin News|Bloomberg.com|CRYPTO TIMES|CoinDesk|CoinPost|Cryptopolitan|FinanceFeeds
+2026-12-29,conbini,36.0,57.3,27.5,0.0,20.4,92.6,34.0,34,PRESIDENT Online（プレジデントオンライン）|TBSラジオ|Yahoo!ニュース|えん食べ [グルメニュース]|ぴあエンタメ情報|もぐナビ|ウォーカープラス|ライブドアニュース
+2026-12-29,cosme,49.1,91.4,87.5,2.5,15.0,6.7,98.0,98,BAILA（バイラ）|BigGo ファイナンス|Dtimes|ELLE|Fashionsnap.com|LEE|MAQUIA|NET-IB NEWS
+2026-12-29,defense,52.7,90.0,100.0,21.3,7.1,0.0,92.0,92,ABEMA|AppMedia|BOUTREVIEW|BigGo ファイナンス|Excite エキサイト|FNNプライムオンライン|GameWith|Howl.Link
+2026-12-29,disney,39.9,96.2,25.0,0.0,22.8,15.0,131.0,131,Ameba News [アメーバニュース]|Howl.Link|MSN|Yahoo!ニュース|ぴあエンタメ情報|ウォーカープラス|千葉テレビ放送株式会社|山陽新聞
+2026-12-29,donki,25.2,42.3,22.5,0.0,19.4,41.7,22.0,22,DXマガジン|Dellows News|Infoseek|au Webポータル|もぐナビ|ウォーカープラス|日経クロストレンド|朝日新聞
+2026-12-29,games,8.8,16.1,12.5,0.0,7.4,0.0,7.0,7,Excite エキサイト|GameWith|Yahoo!ニュース|ウォーカープラス|게임메카
+2026-12-29,genai,58.9,99.3,100.0,26.2,17.0,5.0,198.0,198,@DIME アットダイム|ASCII.jp|Agenda note (アジェンダノート)|AppBank|BigGo ファイナンス|Bloomberg.com|Business Insider Japan|CRYPTO TIMES
+2026-12-29,glp1,7.5,13.9,12.5,0.0,4.2,0.0,6.0,6,Excite エキサイト|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|www.famtimes.co.kr|ナゾロジー|山陽新聞
+2026-12-29,gold,63.0,90.9,65.0,28.1,82.0,6.8,96.0,96,BigGo ファイナンス|Dellows News|IDNFinancials|Infoseek|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|Laodong.vn|Moomoo|OANDA証券
+2026-12-29,inbound,46.5,81.3,75.0,18.1,15.0,4.8,67.0,67,AFPBB News|Agenda note (アジェンダノート)|Excite エキサイト|HotelBank|Howl.Link|JAPAN Forward|TBS NEWS DIG|TRILL
+2026-12-29,labubu,2.5,4.9,5.0,0.0,0.0,0.0,2.0,2,Yahoo!ニュース|ライブドアニュース
+2026-12-29,mcd,42.1,93.4,35.0,0.0,17.1,36.0,109.0,109,Howl.Link|Martin Cid Magazine|TRILL|UQライフ|Yahoo!ニュース|ウォーカープラス|オリコンニュース|ガジェット通信
+2026-12-29,nikkei,73.1,98.3,87.5,100.0,30.7,0.0,164.0,164,47NEWS|BigGo ファイナンス|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|Moomoo|NHKニュース|QAB 琉球朝日放送|Reuters|TradingView
+2026-12-29,nintendo,39.5,64.1,57.5,5.8,22.5,31.0,41.0,41,ASCII.jp|AppBank|BigGo ファイナンス|DAMONGE|Game*Spark|Howl.Link|Mix Vale|Pokemon-France.com
+2026-12-29,nisa,44.7,78.2,60.0,19.8,26.5,0.0,61.0,61,Ameba News [アメーバニュース]|Business Insider Japan|Dellows News|Forbes JAPAN|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|JBpress|LIMO | くらしとお金の経済メディア|PRESIDENT Online（プレジデントオンライン）
+2026-12-29,oil,60.7,95.1,97.5,24.4,37.4,2.7,121.0,121,BigGo ファイナンス|EBC Financial Group|Informat.ro|Infoseek|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|LIMO | くらしとお金の経済メディア|Laodong.vn|Moomoo
+2026-12-29,oshi,57.9,99.2,100.0,1.3,19.6,39.5,192.0,192,AGARA 紀伊民報|All About ニュース|Dressy(ドレシー)|Dtimes|Excite エキサイト|FM COCOLO|Full-Count|GAME Watch
+2026-12-29,outdoor,46.9,85.8,85.0,3.1,7.5,20.8,78.0,78,ABEMA|ABEMA TIMES|BigGo ファイナンス|Lemino|ROOMIE（ルーミー）|SmartNews|TVer|WEBザテレビジョン
+2026-12-29,pharma,25.5,37.8,37.5,23.8,1.6,15.9,19.0,19,47NEWS|BigGo ファイナンス|Excite エキサイト|HackerNoon|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|LIMO | くらしとお金の経済メディア|Simply Wall St|Yahoo!ファイナンス
+2026-12-29,pokecard,46.8,98.3,65.0,0.0,9.5,24.2,163.0,163,AppMedia|Excite エキサイト|GameWith|Howl.Link|Infoseek|NCC長崎文化放送|Nintendo DREAM WEB|Pokemon-France.com
+2026-12-29,rakuten,52.4,88.4,90.0,17.0,20.5,3.8,86.0,86,BigGo ファイナンス|CoRRiENTE|DAZN|Full-Count|Jetstream|LIMO | くらしとお金の経済メディア|PR TIMES|STRAIGHT PRESS
+2026-12-29,realestate,58.9,93.9,100.0,17.5,33.0,5.8,112.0,112,AFPBB News|All About（オールアバウト）|BigGo ファイナンス|Dellows News|Excite エキサイト|Informat.ro|Infoseek|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース
+2026-12-29,reuse,24.6,40.8,32.5,0.0,14.5,29.0,21.0,21,Circular Economy Hub|GQ Japan|GameBusiness.jp|Howl.Link|Infoseek|Kiss PRESS(キッスプレス)|WEBザテレビジョン|Yahoo!ニュース
+2026-12-29,rice,51.4,87.1,82.5,11.9,30.2,4.0,82.0,82,Howl.Link|Kiss PRESS(キッスプレス)|MOVIE WALKER PRESS|TBS NEWS DIG|Vietnam.vn|WEBザテレビジョン|Yahoo!ニュース|Yahoo!ファイナンス
+2026-12-29,sanrio,50.3,95.4,65.0,6.0,21.3,32.0,123.0,123,AERA DIGITAL|Dellows News|Koubo|LIMO | くらしとお金の経済メディア|TRILL|Yahoo!ニュース|au Webポータル|えんウチ
+2026-12-29,semis,61.7,98.2,100.0,39.9,21.3,0.0,161.0,161,AFPBB News|BigGo ファイナンス|Bloomberg.com|Business Insider Japan|CoinDesk|Howl.Link|ITmedia|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース
+2026-12-29,silver,34.3,52.8,40.0,7.8,44.8,0.0,30.0,30,AppMedia|BigGo ファイナンス|Howl.Link|Laodong.vn|Traders Union|UMATOKU | 馬トク|Vietnam.vn|WEBザテレビジョン
+2026-12-29,softbank,44.8,90.0,62.5,13.3,9.9,7.1,92.0,92,@DIME アットダイム|ABEMA|BASEBALL KING|BigGo ファイナンス|CRYPTO TIMES|ITmedia|Moomoo|TradingView
+2026-12-29,sony,58.3,77.7,92.5,36.3,24.7,43.0,60.0,60,AppBank|AppMedia|BCN Retail|DXマガジン|Dellows News|Excite エキサイト|Game*Spark|Goal.com
+2026-12-29,sushi,40.8,87.1,35.0,3.0,27.4,15.9,82.0,82,BANGER!!!（バンガー!!!）映画評論・情報サイト|UHB 北海道文化放送|WEBザテレビジョン|Yahoo!ニュース|ねとらぼ|ほんみや宮崎|ウォーカープラス|ゲームドライブ
+2026-12-29,tcg,32.8,56.2,35.0,0.0,11.4,66.7,33.0,33,AppMedia|BBMスポーツ|Excite エキサイト|Goal.com|Howl.Link|Infoseek|SNKRDUNK|c-labo.jp
+2026-12-29,travel,54.0,97.9,100.0,6.4,10.2,12.7,155.0,155,AFPBB News|AGARA 紀伊民報|AIRLINE web|BAILA（バイラ）|BigGo ファイナンス|Business Insider Japan|CNN.co.jp|DXマガジン
+2026-12-29,uniqlo,54.0,94.9,67.5,6.2,30.3,46.8,119.0,119,BAILA（バイラ）|BuzzFeed|LEE|LIMO | くらしとお金の経済メディア|STORY|TRILL|Yahoo!ニュース|au Webポータル
+2026-12-29,workman,23.2,36.2,25.0,25.0,11.7,0.0,18.0,18,All About ニュース|LIMO | くらしとお金の経済メディア|MonoMax web|Yahoo!ニュース|ねとらぼ|ウォーカープラス|ダイヤモンド・オンライン|ライブドアニュース
+2026-12-29,x_073b7e4f,25.9,33.0,30.0,0.0,0.0,100.0,16.0,16,AUTOMATON|AppBank|Dellows News|J-CAST ニュース|Mix Vale|doope!|games.gg|news.lavx.hu
+2026-12-29,x_170b1d36,45.6,89.2,85.0,0.0,9.2,0.0,89.0,89,All About（オールアバウト）|AppBank|CDJournal.com|Infoseek|K-POP、韓国エンタメニュース、取材レポートならコレポ！|MEDIAMIXI|Martin Cid Magazine|SmartNews
+2026-12-29,x_2b94b91e,2.5,4.9,5.0,0.0,0.0,0.0,2.0,2,Dellows News|MarkeZine
+2026-12-29,x_3f07179a,9.0,7.2,7.5,0.0,26.7,0.0,3.0,3,BigGo ファイナンス|Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース|TIKR.com
+2026-12-29,x_4f17fa15,20.9,24.0,25.0,38.5,5.1,0.0,11.0,11,BigGo ファイナンス|DXマガジン|Excite エキサイト|ITmedia|LIMO | くらしとお金の経済メディア|Ledge.ai|Yahoo!ニュース|ウォーカープラス
+2026-12-29,x_588ce82e,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
+2026-12-29,x_66a5d5c7,3.5,2.5,2.5,0.0,11.1,0.0,1.0,1,ウォーカープラス
+2026-12-29,x_909cea0c,7.4,11.8,5.0,0.0,14.3,0.0,5.0,5,ウォーカープラス|山陽新聞
+2026-12-29,x_986c3748,7.8,16.1,15.0,0.0,0.0,0.0,7.0,7,3Druck.com|Korben|PR TIMES|ゴリミー|サライ.jp|窓の杜
+2026-12-29,x_9f6290f4,51.8,94.2,100.0,0.0,4.9,25.9,114.0,114,4Gamer.net|AppBank|BigGo ファイナンス|Billboard JAPAN|ENCOUNT|Gizmodo|MANTAN WEB|Mrs. GREEN APPLE OFFICIAL SITE
+2026-12-29,x_b6755d21,31.4,50.3,45.0,16.7,8.9,22.2,28.0,28,AppBank|BigGo ファイナンス|CME Group|GIGAZINE|Meta-Defense|Mogura VR|Moomoo|NewsPicks
+2026-12-29,yen,64.4,97.7,87.5,71.9,15.9,0.0,151.0,151,47NEWS|BigGo ファイナンス|Bloomberg.com|LIMO | くらしとお金の経済メディア|Laodong.vn|NCC長崎文化放送|NNAアジア|QAB 琉球朝日放送
