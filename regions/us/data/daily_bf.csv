@@ -20170,13 +20170,13 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-27,x_f5e975aa,43.4,81.7,77.5,7.2,5.1,9.6,102.0,102,101 WIXX|247Sports|AOL.com|Anadolu Ajansı|Ashe Post & Times|Athlon Sports|BVM Sports|Baltimore Ravens
 2026-12-27,x_fa44835d,11.5,34.1,6.2,0.0,0.0,0.0,25.0,25,Avi Loeb – Medium|Curiosmos|IMDb|Simply Wall St|Yahoo! Finance Canada
 2026-12-27,x_fee43618,44.6,87.5,82.5,2.0,6.0,2.6,125.0,125,247Sports|A to Z Sports|Athlon Sports|Aviation Nepal|BasketNews.com|Bloomberg.com|CBS News|Canes Warning
-2026-12-28,ai,66.3,100.0,100.0,61.0,16.9,7.3,502.0,502,"2 Minute Medicine|24/7 Wall St.|36Kr|9News|9to5Mac|ABC News - Breaking News, Latest News and Videos|ABS-CBN|ADWEEK"
-2026-12-28,airbnb,37.3,51.2,48.8,38.9,14.8,14.8,43.0,43,Beebom|ChartMill|Click2Houston|ColombiaOne.com|Dexerto|Digital Music News|Gold Coast Bulletin|Hoodline
+2026-12-28,ai,66.4,100.0,100.0,61.1,17.4,7.2,505.0,505,"2 Minute Medicine|24/7 Wall St.|36Kr|9News|9to5Mac|ABC News - Breaking News, Latest News and Videos|ABS-CBN|ADWEEK"
+2026-12-28,airbnb,40.0,56.5,52.5,43.3,12.8,12.8,50.0,50,Beebom|CEOWORLD magazine|ChartMill|Click2Houston|ColombiaOne.com|Dexerto|FOX19 | Cincinnati|Gold Coast Bulletin
 2026-12-28,amazon,66.1,95.5,100.0,33.2,17.7,72.7,186.0,186,9to5Toys|AOL.co.uk|AOL.com|AllEars.Net|Amazon Web Services|AskTraders.com|Barron's|Bend Bulletin
 2026-12-28,apple,56.5,96.2,100.0,21.5,4.0,25.3,196.0,196,24/7 Wall St.|36Kr|91Mobiles|9to5Google|9to5Mac|9to5Toys|All About Cookies|Andro-News
 2026-12-28,beauty,32.2,55.8,50.0,14.7,5.9,13.1,49.0,49,AOL.co.uk|AfroTech|Akron Beacon Journal|Atlanta Black Star|BuzzFeed|City Lifestyle|Coles|EIN News
 2026-12-28,betting,33.9,66.2,42.5,14.9,10.4,5.0,65.0,65,Action Network|Benzinga|CBS Sports|Chiefs Wire|Cleveland.com|Dolphins Wire|DraftKings Network|Elite Sports NY
-2026-12-28,btc,68.5,97.8,100.0,55.0,37.1,7.2,230.0,230,24/7 Wall St.|88.5 WFDD|ABC7 Chicago|American Banker|Anadolu Ajansı|Analytics Insight|AzerNews|Barron's
+2026-12-28,btc,68.4,97.9,100.0,54.7,36.9,7.2,231.0,231,24/7 Wall St.|88.5 WFDD|ABC7 Chicago|American Banker|Anadolu Ajansı|Analytics Insight|AzerNews|Barron's
 2026-12-28,chips,61.9,91.7,100.0,38.1,30.5,6.6,149.0,149,24/7 Wall St.|ABS-CBN|AL Circle|AOL.com|Adafruit|Anadolu Ajansı|Analytics India Magazine|Analytics Insight
 2026-12-28,cocoa,45.8,74.1,82.5,3.0,28.1,8.0,81.0,81,3News|604 Now|AOL.com|BM.GE|Balkanweb.com|Barchart.com|Block Club Chicago|Business News Nigeria
 2026-12-28,coffee,51.9,92.4,100.0,14.3,5.5,2.1,155.0,155,247Sports|36Kr|AL.com|ANI News|Action News 5|Adgully|Asbury Park Press|Attack of the Fanboy
@@ -20189,90 +20189,143 @@ date,theme,idx,c_mention,c_spread,c_expert,c_emotion,c_commerce,mentions,matched
 2026-12-28,ev,52.4,89.3,100.0,18.4,5.9,7.4,134.0,134,24/7 Wall St.|ACKO Drive|Ajuntament de Barcelona|Asia Times|Auto Spies|Autoblog|Autocar India|Automotive News
 2026-12-28,fastfood,36.6,56.5,51.2,24.0,19.9,6.4,50.0,50,AD HOC NEWS|AOL.ca|AOL.co.uk|AOL.com|BBC|BM Outdoor|Chipotle|CoStar
 2026-12-28,fed,55.4,79.1,100.0,44.3,8.7,10.4,94.0,94,"ABC News - Breaking News, Latest News and Videos|AOL.ca|AOL.co.uk|AOL.com|ArmBanks.am|Azat TV|Barron's|BeritaJejaring.co.id"
-2026-12-28,gaming,52.5,91.4,100.0,11.7,7.2,13.4,147.0,147,Anime News Network|BBC|Beebom|Big News Network.com|BigGo Finance|Bloomberg.com|Comic Book Resources|ComicBook.com
+2026-12-28,gaming,52.7,91.8,100.0,11.5,7.9,13.2,150.0,150,Anime News Network|BBC|Beebom|Big News Network.com|BigGo Finance|Bloomberg.com|Comic Book Resources|ComicBook.com
 2026-12-28,glp1,42.7,70.9,82.5,9.9,1.8,26.3,74.0,74,"9to5Google|ABC News - Breaking News, Latest News and Videos|AOL.ca|AOL.co.uk|AOL.com|AllSci|B2B News|BeritaJejaring.co.id"
 2026-12-28,gold,67.5,97.9,100.0,47.0,41.7,4.3,232.0,232,24/7 Wall St.|36Kr|ABC4 Utah|AOL.com|APAC Media|ASHARQ AL-AWSAT English|Adgully|Anadolu Ajansı
 2026-12-28,holiday,45.3,66.7,51.2,14.7,10.3,100.0,66.0,66,9to5Toys|BigGo Finance|Bloomberg.com|CBS News|CNBC|Chain Store Age|Cybernews|Daily Mail
 2026-12-28,housing,57.8,87.5,100.0,39.4,18.4,0.0,125.0,125,1News|24/7 Wall St.|5 EYEWITNESS NEWS|AOL.com|Aju Press|BigGo Finance|Birmingham Live|Block Club Chicago
 2026-12-28,labubu,17.3,9.5,7.5,31.2,33.3,0.0,6.0,6,1News|365 Retail|AASTOCKS.com|DemandSage|Retail News Asia|巴士的報
-2026-12-28,lulu,36.9,34.1,22.5,74.1,30.9,12.3,25.0,25,AOL.co.uk|Castanet|Global News|GlobeNewswire|GuruFocus|InStyle|MarketWatch|Monroe News
+2026-12-28,lulu,38.0,38.3,27.5,72.6,26.9,10.8,29.0,29,AOL.co.uk|AOL.com|Castanet|Global News|GlobeNewswire|GuruFocus|InStyle|MarketWatch
 2026-12-28,luxury,52.7,91.9,100.0,14.7,7.8,6.5,151.0,151,10 Magazine|Adgully|Arabian Business|Arizona Foothills Magazine|Arrowhead Addict|Bradenton Herald|Breaking Travel News|BuzzFeed
 2026-12-28,meme,49.7,68.9,62.5,76.4,6.5,0.0,70.0,70,AOL.co.uk|Boxoffice Pro|Business Upturn|CAclubindia|DVIDS|Deadline|Demokratis.co.id|Digg
 2026-12-28,nuclear,53.7,90.9,100.0,13.7,5.7,25.1,144.0,144,1Lurer|Aju Press|Al-Monitor|Anadolu Ajansı|Arise News|Armenpress|Auto Spies|AzerNews
-2026-12-28,nvidia,69.4,96.4,100.0,85.8,15.9,1.7,199.0,199,"11Alive.com|24/7 Wall St.|A 90s Kid|ABC News - Breaking News, Latest News and Videos|AI Insider|AI Weekly|AOL.com|Adafruit"
+2026-12-28,nvidia,69.6,96.4,100.0,85.4,17.2,1.7,200.0,200,"11Alive.com|24/7 Wall St.|A 90s Kid|ABC News - Breaking News, Latest News and Videos|AI Insider|AI Weekly|AOL.com|Adafruit"
 2026-12-28,oil,61.3,93.9,100.0,26.5,38.0,2.0,168.0,168,"97.5 Glory FM|ABC News - Breaking News, Latest News and Videos|ABC4 Utah|AOL.com|Armenpress|Azərtac|Bangladesh Post|Barchart.com"
-2026-12-28,palantir,40.2,41.3,32.5,80.9,15.7,19.6,32.0,32,24/7 Wall St.|AOL.co.uk|Barron's|Benzinga|BigGo Finance|Blockchain News|Foreign Policy Journal|FourWeekMBA
+2026-12-28,palantir,42.0,46.9,36.2,75.0,20.0,16.7,38.0,38,24/7 Wall St.|AOL.com|Barchart.com|Barron's|Benzinga|BigGo Finance|Blockchain News|Foreign Policy Journal
 2026-12-28,pokemon,42.3,76.1,73.8,2.8,7.2,26.5,86.0,86,Beebom|Bournemouth Echo|Broken Joysticks|Chicago Tribune|Comic Book Resources|ComicBook.com|Deadspin|Digg
 2026-12-28,quantum,34.9,42.3,36.2,50.0,15.2,19.0,33.0,33,BeritaJejaring.co.id|BizWest|Bloomberg.com|Bota Sot|CXO Digitalpulse|CoinGape|Crypto News|Decrypt
-2026-12-28,runshoes,19.5,23.4,16.2,27.8,0.0,37.0,16.0,16,EatingWell|Esquire Singapore|FashionUnited|Gear Patrol|Highsnobiety|IMDb|MarketWatch|NFL.com
+2026-12-28,runshoes,19.9,24.7,18.8,26.3,0.0,35.1,17.0,17,EatingWell|Esquire Singapore|FashionUnited|Gear Patrol|Highsnobiety|MarketWatch|NFL.com|OregonLive.com
 2026-12-28,silver,58.5,94.2,100.0,26.0,21.2,7.7,171.0,171,APAC Media|AmateurGolf.com|AzerNews|Basketball Network|BigGo Finance|British Heritage Travel|Business Today|CBS News
 2026-12-28,sneakers,47.5,91.2,77.5,8.4,10.1,9.0,146.0,146,24/7 Wall St.|AOL.com|Athlon Sports|AugustMan Singapore|Basketball Network|Borsatek|Business Insider|CBS News
 2026-12-28,streaming,51.6,95.8,100.0,9.1,1.7,6.9,190.0,190,12News|ABC4 Utah|Arizona Desert Swarm|Auburn Wire|Awful Announcing|BGR|Backstage Country|Benzinga
 2026-12-28,tariffs,55.8,90.6,100.0,27.8,6.3,18.5,142.0,142,24/7 Wall St.|AL Circle|Action Forex|Adafruit|Armenpress|Auto Spies|Automotive News|Autoweek
 2026-12-28,tesla,63.6,93.7,100.0,58.0,13.7,11.9,166.0,166,24/7 Wall St.|36Kr|AOL.com|Autoblog|Automotive World|BASENOR|Barchart.com|Barron's
-2026-12-28,travel,56.8,95.6,100.0,27.8,8.5,8.8,187.0,187,11Alive.com|AP News|AVweb|AZ Family|Air Data News|Al Jazeera|American Airlines|Anadolu Ajansı
+2026-12-28,travel,56.8,95.6,100.0,27.6,8.4,8.8,188.0,188,11Alive.com|AP News|AVweb|AZ Family|Air Data News|Al Jazeera|American Airlines|Anadolu Ajansı
 2026-12-28,walmart,56.3,85.5,100.0,36.0,11.3,11.3,116.0,116,AOL.co.uk|Athlon Sports|Bend Bulletin|Benzinga|Better Homes & Gardens|BigGo Finance|Bloomberg Law News|Business Model Analyst
 2026-12-28,x_4e8192d5,68.9,84.5,81.2,83.3,48.5,8.8,112.0,112,AASTOCKS.com|AD HOC NEWS|AktienCheck.de|Barchart.com|BigGo Finance|Binance|Blockchain News|Borsatek
-2026-12-28,x_57f84228,19.0,30.7,27.5,10.4,11.1,0.0,22.0,22,BigGo Finance|CarScoops|EJS Computers|Gosunoob.com|HiTech.Expert|KarloBag.eu|MakeUseOf|NeoTeo
+2026-12-28,x_57f84228,21.6,36.2,31.2,8.6,13.8,0.0,27.0,27,BigGo Finance|CarScoops|Dot Esports|EJS Computers|Gaming Age|Gosunoob.com|HiTech.Expert|KarloBag.eu
 2026-12-28,x_5e9cf940,48.7,57.3,48.8,56.6,49.1,6.3,51.0,51,AD HOC NEWS|Barron's|Benzinga|BigGo Finance|BioPharm International|Business Upturn|EBC Financial Group|FourWeekMBA
 2026-12-28,x_5f532a3f,53.9,87.8,100.0,27.3,5.2,10.4,126.0,126,24/7 Wall St.|36Kr|9to5Toys|Barchart.com|Benzinga|BigGo Finance|BleepingComputer|Blockchain News
-2026-12-28,x_77727fa0,24.5,30.7,22.5,41.7,5.6,13.9,22.0,22,24/7 Wall St.|AD HOC NEWS|AOL.co.uk|AOL.com|Benzinga|BeritaJejaring.co.id|Borsatek|City Lifestyle
+2026-12-28,x_77727fa0,25.1,34.1,26.2,37.0,4.9,12.3,25.0,25,24/7 Wall St.|AD HOC NEWS|AOL.co.uk|AOL.com|BeritaJejaring.co.id|BigGo Finance|Borsatek|City Lifestyle
 2026-12-28,x_a189c633,49.4,63.2,56.2,40.3,47.3,16.1,60.0,60,AD HOC NEWS|BW Businessworld|Benzinga|BigGo Finance|Blockchain News|Borsatek|CXO Digitalpulse|Daily Herald
 2026-12-28,x_e9a23cbc,53.5,95.0,100.0,16.5,3.7,9.2,180.0,180,ABP Live English|Alabama Political Reporter|App Developer Magazine|AskTraders.com|BMI|BW Businessworld|Balochistan Pulse|Barchart.com
 2026-12-28,x_f51b111c,37.3,77.3,61.2,5.5,0.0,7.3,89.0,89,AOL.ca|AOL.co.uk|AOL.com|BBC|Burnham-On-Sea.com|Bylines Network|Cambridge News|Channel 4
 2026-12-28,x_f5e975aa,52.5,87.1,100.0,16.0,13.3,5.3,123.0,123,247Sports|49ers Webzone|Acme Packing Company|American Enterprise Institute - AEI|Arizona Cardinals|Arrowhead Pride|Athlon Sports|BVM Sports
-2026-12-28,x_fa44835d,13.2,38.3,8.8,0.0,0.0,0.0,29.0,29,Astrobiology Web|ESA|IMDb|TechnoSports Media Group|What's on Netflix|Yahoo! Finance Canada|stupidDOPE
+2026-12-28,x_fa44835d,13.8,39.3,10.0,0.0,0.0,0.0,30.0,30,Astrobiology Web|ESA|IMDb|TechnoSports Media Group|Webull|What's on Netflix|Yahoo! Finance Canada|stupidDOPE
 2026-12-28,x_fee43618,49.8,92.8,100.0,4.7,3.1,4.2,158.0,158,ABC7 Los Angeles|ABC7 WWSB|Al Jazeera|Artforum|Axios|BBC|Bloomberg.com|Boston 25 News
-2026-12-29,ai,65.5,99.6,100.0,60.5,13.6,7.9,337.0,337,"24/7 Wall St.|36Kr|6abc Philadelphia|ABC News - Breaking News, Latest News and Videos|ACROFAN USA|AMBCrypto|AboutLawsuits.com|Above the Law"
-2026-12-29,airbnb,14.4,25.9,20.0,0.0,13.3,0.0,18.0,18,BM Outdoor|CTV News|Double Bay Today|Edmonton Journal|Euronews.com|FOX19 | Cincinnati|IndexBox|Khel Now
-2026-12-29,amazon,59.2,85.8,98.8,31.5,10.6,53.2,117.0,117,24/7 Wall St.|9to5Toys|ABC15 Arizona|Advisor Perspectives|All About Cookies|AllEars.Net|Amazon Web Services|AskTraders.com
-2026-12-29,apple,54.4,87.1,90.0,26.0,7.7,34.7,123.0,123,24/7 Wall St.|828 News Now|9to5Mac|9to5Toys|Android Headlines|Apple World Today|AppleInsider|Benzinga
-2026-12-29,beauty,27.9,47.8,45.0,12.2,6.5,8.1,39.0,39,Chosunbiz|EIN Presswire|Fashion Times UK|HOLR Magazine|Haute Living|Hypebae|Indian Retailer|InsightTrendsWorld
-2026-12-29,betting,37.1,67.3,51.2,21.7,9.2,4.8,67.0,67,AL.com|AboutLawsuits.com|Action Network|AffPapa|Bitcoin Magazine|Bloomberg Law News|CBS Sports|CDC Gaming
-2026-12-29,btc,57.5,89.3,67.5,53.3,30.4,4.9,134.0,134,24/7 Wall St.|AdvisorHub|Barron's|BeInCrypto|Benzinga|BigGo Finance|BitKE|Bitbo
-2026-12-29,chips,54.8,79.8,88.8,43.4,18.7,6.8,96.0,96,24-7PressRelease.com|36Kr|AASTOCKS.com|AOL.co.uk|Anadolu Ajansı|Analytics India Magazine|Barchart.com|BigGo Finance
-2026-12-29,cocoa,39.5,66.7,70.0,0.0,20.1,14.7,66.0,66,92.5 XTU|AD HOC NEWS|Al Jazeera|Arizona Daily Sun|Asbury Park Press|BLLNR.asia|Barchart.com|Bota Sot
-2026-12-29,coffee,50.9,82.9,100.0,18.5,9.9,3.1,106.0,106,107.7 WGNA|10TV|ABC10|AL.com|AOL.com|Alachua Chronicle|Bake Magazine|Barchart.com
-2026-12-29,costco,26.0,52.8,40.0,5.3,5.7,0.0,45.0,45,828 News Now|AOL.com|BigGo Finance|BroBible|Clarksville Now|Community Impact|Daily Meal|East Idaho News
-2026-12-29,crocs,8.9,4.9,3.8,0.0,0.0,66.7,3.0,3,FourWeekMBA|Simply Wall St|Yorkshire Live
-2026-12-29,datacenter,53.6,84.3,100.0,24.3,7.1,20.6,111.0,111,14 News|24/7 Wall St.|91.7 WVXU|95.5 WSB|ABC15 Arizona|Atlanta News First|BNamericas|Bleeding Heartland
-2026-12-29,disney,39.3,80.1,53.8,12.6,8.1,3.4,97.0,97,ABC7 Los Angeles|AL.com|AllEars.Net|Barchart.com|BlogMickey.com|Comic Book Resources|Consequence of Sound|Daps Magic
-2026-12-29,eggs,26.8,51.2,47.5,0.0,5.9,7.4,43.0,43,AOL.co.uk|Anadolu Ajansı|Ars Technica|Asianet Newsable|Bleeding Cool News|Daijiworld|Daily Observer|Female First
-2026-12-29,eth,45.9,80.5,57.5,35.0,14.7,3.3,98.0,98,24/7 Wall St.|AMBCrypto|BigGo Finance|Brave New Coin|CCN.com|CoinCodex|CoinDesk|CoinMarketCap
-2026-12-29,ev,46.9,81.7,77.5,9.6,15.4,19.2,102.0,102,AFR|AL Circle|Assembly Magazine|Austin American-Statesman|Auto Finance News|Auto Recycling World|Auto Spies|AutoSpies
-2026-12-29,fastfood,41.6,59.3,56.2,22.3,31.5,17.9,54.0,54,AD HOC NEWS|Attack of the Fanboy|Benzinga|Bluffton Icon|Exchange4Media|Finance Monthly|FinanceFeeds|Florida Today
-2026-12-29,fed,42.2,58.0,55.0,60.2,5.6,6.2,52.0,52,24/7 Wall St.|AD HOC NEWS|AOL.com|BNN Bloomberg|Benzinga|BigGo Finance|Bol News|CBS News
-2026-12-29,gaming,44.2,77.3,91.2,0.0,6.2,14.7,89.0,89,25YearsLaterSite.com|A 90s Kid|CNET|ComingSoon.net|Derbyshire Live|Dosya Haber|ExtremeTech|Final Weapon
-2026-12-29,glp1,27.1,47.8,46.2,6.1,3.3,16.3,39.0,39,24-7PressRelease.com|Bioengineer.org|BusinessLine|Chronicle Live|CivicScience|Commercial Baking|Cureus|Digital Journal
-2026-12-29,gold,61.3,90.6,100.0,50.3,18.1,4.6,142.0,142,"24/7 Wall St.|ABC News - Breaking News, Latest News and Videos|Advisor Perspectives|Africa Defense Forum|African Mining Market|Alton Telegraph|Barchart.com|Benzinga"
-2026-12-29,holiday,23.3,31.8,18.8,0.0,0.0,100.0,23.0,23,"9to5Google|ABC News - Breaking News, Latest News and Videos|Atlanta Black Star|Briefs Finance|Cybernews|Demócrata|IOL|KMTR"
-2026-12-29,housing,56.8,74.1,70.0,81.3,21.7,0.0,81.0,81,24/7 Wall St.|Audacy|BigGo Finance|Biz New Orleans|Briefs Finance|CEO Magazyn|Consumer Finance Monitor|Daily Inter Lake
-2026-12-29,labubu,0.7,1.7,1.2,0.0,0.0,0.0,1.0,1,1News
-2026-12-29,lulu,26.6,29.5,20.0,32.6,29.0,14.5,21.0,21,24/7 Wall St.|AOL.co.uk|Asianet Newsable|BigGo Finance|Global News|GlobeNewswire|Investing.com Nigeria|Investing.com South Africa
-2026-12-29,luxury,46.9,77.3,96.2,22.0,0.4,0.0,89.0,89,A Girls Guide to Cars|AOL.com|Arabian Business|Aspen Times|Audacy|Autoblog|Autoweek|Birr Metrics
-2026-12-29,meme,33.4,45.1,40.0,59.2,0.0,0.0,36.0,36,24/7 Wall St.|Barchart.com|Benzinga|Bhaskar English|BigGo Finance|Dark Horizons|DeshGujarat|Fightful
-2026-12-29,nuclear,51.8,81.4,100.0,21.8,5.2,19.4,101.0,101,(Re)in Asia|24/7 Wall St.|Alma Research and Education Center|Arise News|Auto Spies|Autonocion.com|Baird Maritime|BigGo Finance
-2026-12-29,nvidia,62.4,85.5,77.5,82.6,11.0,25.4,116.0,116,24/7 Wall St.|6abc Philadelphia|Arageek|Barchart.com|Barron's|BeInCrypto|Benzinga|BigGo Finance
-2026-12-29,oil,54.8,79.8,95.0,33.2,26.2,0.0,96.0,96,9and10News.com|AL Circle|Anadolu Ajansı|Arab News|Audacy|BNamericas|Barchart.com|BigGo Finance
-2026-12-29,palantir,35.1,37.3,27.5,83.3,8.9,0.0,28.0,28,24/7 Wall St.|36Kr|AD HOC NEWS|AOL.co.uk|Blockchain News|FinanceBuzz|FourWeekMBA|GV Wire
-2026-12-29,pokemon,42.4,72.7,87.5,3.1,7.9,8.3,78.0,78,Action Network|AsiaOne.com|Big News Network.com|Bleeding Cool News|CTV News|Comic Book Resources|ComicBook.com|Daily Star
-2026-12-29,quantum,44.7,58.7,57.5,36.4,14.5,54.5,53.0,53,24/7 Wall St.|AOL.co.uk|AZoQuantum|Analytics India Magazine|BigGo Finance|Brandsynario|Breitbart|Business Upturn
-2026-12-29,runshoes,35.8,12.5,8.8,75.0,26.7,100.0,8.0,8,BuzzFeed|Nasdaq|Pluang|Simply Wall St|Yahoo|Zacks Investment Research|stupidDOPE
-2026-12-29,silver,57.9,83.5,100.0,45.5,18.8,0.0,108.0,108,24/7 Wall St.|AD HOC NEWS|Aspen Daily News|Athlon Sports|Barchart.com|Bethesda Magazine|BigGo Finance|Breakingthenews.net
-2026-12-29,sneakers,41.9,82.0,66.2,9.5,7.6,6.3,103.0,103,AOL.ca|AOL.co.uk|AOL.com|Athlon Sports|Barchart.com|Barron's|Basketball Network|BigGo Finance
-2026-12-29,streaming,41.4,84.8,72.5,4.3,1.7,2.9,113.0,113,12News|4for4|Aju Press|AzBilliards|Chicago Star Media|Cleveland.com|Collider|Comic Book Resources
-2026-12-29,tariffs,47.7,76.5,98.8,14.0,3.4,15.0,87.0,87,AL Circle|AM 800 CKLW|Ammon News|Arab News PK|AutoSpies|Autoblog|Baltic News Network|Bona Magazine
-2026-12-29,tesla,56.2,85.8,80.0,54.6,7.8,19.6,117.0,117,24/7 Wall St.|Al Jazeera|Anadolu Ajansı|AutoSpies|BASENOR|Barchart.com|Barron's|BeInCrypto
-2026-12-29,travel,49.9,83.7,100.0,18.0,6.0,0.0,109.0,109,24/7 Wall St.|95.5 WSB|ALPA|Aerospace Global News|Anchorage Daily News|Austin Kocher | Substack|BTN Business Travel News|Bangkok Post
-2026-12-29,walmart,45.2,74.9,71.2,26.5,7.8,15.7,83.0,83,36Kr|AL.com|AOL.co.uk|Android Authority|Athlon Sports|Attack of the Fanboy|Autoblog|BBN Times
-2026-12-29,x_4e8192d5,61.6,74.1,58.8,84.3,45.8,16.1,81.0,81,24/7 Wall St.|AD HOC NEWS|AOL.co.uk|Barchart.com|Barron's|Benzinga|BigGo Finance|Blockchain News
-2026-12-29,x_57f84228,14.7,30.7,27.5,0.0,0.0,0.0,22.0,22,25YearsLaterSite.com|CCX Media -|ChemAnalyst|CyberSecurityNews|DualShockers|DysruptionHub|Gadget Pilipinas|GameRiv
-2026-12-29,x_5e9cf940,51.2,70.9,58.8,49.3,39.5,4.4,74.0,74,Asianet Newsable|Barron's|BigGo Finance|Bloomberg Law News|Breakingthenews.net|Business Upturn|CNBC|Corsicana Daily Sun
-2026-12-29,x_5f532a3f,45.1,78.8,77.5,18.4,4.6,14.0,93.0,93,24/7 Wall St.|Anadolu Ajansı|Android Headlines|Arageek|Barchart.com|Barron's|BetaNews|BigGo Finance
-2026-12-29,x_77727fa0,24.7,11.0,8.8,83.3,14.8,0.0,7.0,7,Aktualita.co|FourWeekMBA|Investor's Business Daily|Recycling Today|The Motley Fool|Yahoo Finance|재경일보
-2026-12-29,x_a189c633,44.6,62.6,56.2,41.0,26.2,10.9,59.0,59,24/7 Wall St.|AD HOC NEWS|AOL.co.uk|Benzinga|BigGo Finance|Bleap|Blockchain News|Business News Nigeria
-2026-12-29,x_e9a23cbc,53.0,82.9,93.8,30.1,15.1,3.1,106.0,106,12News|24/7 Wall St.|36Kr|AI Weekly|Barron's|BigGo Finance|Business Today|CASRAI
-2026-12-29,x_f51b111c,42.3,79.5,80.0,7.7,3.1,3.4,95.0,95,AOL.com|Anadolu Ajansı|Bloomberg.com|Breakingthenews.net|Bristol Live|Burnham & Highbridge Weekly News|Bylines Network|Channels Television
-2026-12-29,x_f5e975aa,44.8,77.7,87.5,10.9,7.2,3.6,90.0,90,"ABC News - Breaking News, Latest News and Videos|ABC7 WWSB|Arrowhead Addict|Association of Professional Rental Organizations|Audacy|BVM Sports|Buffalo Rumblings|CBS Sports"
-2026-12-29,x_fa44835d,8.4,24.7,5.0,0.0,0.0,0.0,17.0,17,ARYnews.tv|Gadget Review|Transfermarkt|Yahoo! Finance Canada
-2026-12-29,x_fee43618,40.3,74.5,71.2,0.0,14.3,7.9,82.0,82,247Sports|95.5 WSB|AP News|Al Jazeera|Audacy|BBC|BasketNews.com|Black Enterprise
+2026-12-29,ai,64.1,100.0,100.0,55.8,10.2,9.0,477.0,477,"24/7 Wall St.|36Kr|6abc Philadelphia|ABC News - Breaking News, Latest News and Videos|ACROFAN USA|AI Weekly|AMBCrypto|AP News"
+2026-12-29,airbnb,22.3,43.3,32.5,6.9,7.4,0.0,34.0,34,620 CKRM|AZ Family|BM Outdoor|CTV News|Cleaning & Maintenance Management|Community Impact|Double Bay Today|Edmonton Journal
+2026-12-29,amazon,62.4,92.2,100.0,37.1,10.8,51.6,153.0,153,"24/7 Wall St.|9to5Toys|ABC News - Breaking News, Latest News and Videos|ABC15 Arizona|Advisor Perspectives|All About Cookies|AllEars.Net|Amazon Web Services"
+2026-12-29,apple,57.1,93.3,100.0,22.9,7.5,30.5,162.0,162,24/7 Wall St.|828 News Now|9to5Mac|9to5Toys|Android Headlines|Apple World Today|AppleInsider|AppleValleyNewsNow.com
+2026-12-29,beauty,36.7,58.7,57.5,22.7,12.1,6.1,53.0,53,Bioengineer.org|Chosunbiz|Community Impact|Cool Mom Picks|CryptoRank|EIN Presswire|Fashion Times UK|GuruFocus
+2026-12-29,betting,47.1,79.1,70.0,28.6,9.4,17.4,94.0,94,AL.com|ATD (Association for Talent Development)|AboutLawsuits.com|Action Network|AffPapa|Bitcoin Magazine|Bloomberg|Bloomberg Law News
+2026-12-29,btc,62.9,94.5,92.5,49.7,26.7,7.6,174.0,174,24/7 Wall St.|ABC11 News|AdvisorHub|Arkham|Barron's|BeInCrypto|Benzinga|BigGo Finance
+2026-12-29,chips,63.1,91.9,100.0,52.3,19.8,10.9,151.0,151,24-7PressRelease.com|24/7 Wall St.|AASTOCKS.com|AI Weekly|AOL.com|Anadolu Ajansı|Analytics India Magazine|Asia Business Outlook
+2026-12-29,cocoa,47.7,76.9,95.0,2.8,20.0,11.1,88.0,88,92.5 XTU|AD HOC NEWS|AOL.com|Al Jazeera|Arizona Daily Sun|Around Prague|Asbury Park Press|BLLNR.asia
+2026-12-29,coffee,54.6,92.6,100.0,19.0,11.0,8.4,156.0,156,"107.7 WGNA|10TV|ABC News - Breaking News, Latest News and Videos|ABC10|AOL.co.uk|AOL.com|Alachua Chronicle|Around Prague"
+2026-12-29,costco,36.7,68.9,56.2,6.9,14.8,4.6,70.0,70,24/7 Wall St.|828 News Now|AOL.co.uk|AOL.com|Atlanta Black Star|BigGo Finance|BroBible|CISO Mag
+2026-12-29,crocs,8.5,9.5,7.5,0.0,0.0,41.7,6.0,6,Bloomberg Law News|FourWeekMBA|Simply Wall St|The Inventory|TradingView|Yorkshire Live
+2026-12-29,datacenter,55.4,93.7,100.0,16.4,7.9,23.8,166.0,166,14 News|24/7 Wall St.|95.5 WSB|ABC13 Houston|ABC15 Arizona|Albuquerque Journal|Atlanta News First|BNamericas
+2026-12-29,disney,44.1,89.5,65.0,10.9,9.0,2.4,135.0,135,ABC7 Bay Area|ABC7 Los Angeles|AL.com|AllEars.Net|Barchart.com|BigGo Finance|BlogMickey.com|Boing Boing
+2026-12-29,eggs,41.3,71.3,81.2,6.5,7.4,8.7,75.0,75,AOL.ca|AOL.com|Anadolu Ajansı|Ars Technica|AsiaOne.com|Asianet Newsable|Azat TV|BBC
+2026-12-29,eth,51.8,88.9,67.5,42.9,13.9,2.5,132.0,132,24/7 Wall St.|AMBCrypto|BeInCrypto|BigGo Finance|Bioengineer.org|Brave New Coin|Briefs Finance|CCN.com
+2026-12-29,ev,53.6,90.0,100.0,12.5,12.4,16.7,138.0,138,AFR|AL Circle|Assembly Magazine|Austin American-Statesman|Auto Finance News|Auto Recycling World|Auto Spies|AutoSpies
+2026-12-29,fastfood,50.6,72.7,78.8,21.9,32.9,20.8,78.0,78,95.3 and 101.1 FM The Eagle|9News|ABC13 Houston|AD HOC NEWS|AOL.com|Attack of the Fanboy|Bluffton Icon|CBC
+2026-12-29,fed,50.0,71.3,76.2,51.9,12.6,4.3,75.0,75,24/7 Wall St.|ABC7 New York|AD HOC NEWS|AOL.co.uk|AOL.com|Aviamost|BNN Bloomberg|Benzinga
+2026-12-29,gaming,48.3,86.9,100.0,0.0,4.6,13.4,122.0,122,25YearsLaterSite.com|A 90s Kid|BBC|CNET|ComingSoon.net|Complex|Deadline|Derbyshire Live
+2026-12-29,glp1,33.0,60.0,55.0,8.8,2.3,17.5,55.0,55,24-7PressRelease.com|AOL.ca|AOL.com|Bioengineer.org|BusinessLine|Chronicle Live|CivicScience|Commercial Baking
+2026-12-29,gold,63.5,96.1,100.0,49.5,22.2,3.4,195.0,195,"24/7 Wall St.|ABC News - Breaking News, Latest News and Videos|Advisor Perspectives|Africa Defense Forum|African Mining Market|Alton Telegraph|Barchart.com|Benzinga"
+2026-12-29,holiday,32.3,48.7,28.8,0.0,9.5,100.0,40.0,40,"9to5Google|ABC News - Breaking News, Latest News and Videos|Atlanta Black Star|Briefs Finance|Cybernews|Demócrata|IGN|IOL"
+2026-12-29,housing,62.3,86.5,91.2,73.8,16.9,0.0,120.0,120,24/7 Wall St.|88.5 WFDD|AlphaStreet|Asset Securitization Report|Audacy|BigGo Finance|Biz New Orleans|Briefs Finance
+2026-12-29,labubu,12.2,4.9,3.8,50.0,0.0,0.0,3.0,3,1News|AASTOCKS.com|The Malaysian Reserve
+2026-12-29,lulu,29.3,40.3,28.8,22.7,24.2,20.2,31.0,31,24/7 Wall St.|AOL.co.uk|Asianet Newsable|BigGo Finance|Brisbane Times|Global News|GlobeNewswire|Investing.com India
+2026-12-29,luxury,49.2,85.5,100.0,16.9,0.6,0.0,116.0,116,9to5Mac|A Girls Guide to Cars|AOL.com|Arabian Business|AspenTimes.com|Audacy|Autoblog|Autoweek
+2026-12-29,meme,47.9,74.9,62.5,64.7,0.0,0.0,83.0,83,411MANIA|AD HOC NEWS|AOL.co.uk|Benzinga|Bhaskar English|BigGo Finance|Bleap|Cafemutual
+2026-12-29,nuclear,53.9,91.7,100.0,19.9,4.4,15.5,149.0,149,(Re)in Asia|24/7 Wall St.|ANI News|Alma Research and Education Center|Arise News|Auto Spies|Autonocion.com|Baird Maritime
+2026-12-29,nvidia,69.7,91.5,88.8,96.7,12.4,26.7,148.0,148,24/7 Wall St.|36Kr|6abc Philadelphia|Arageek|Barchart.com|Barron's|BeInCrypto|Benzinga
+2026-12-29,oil,60.7,87.8,100.0,41.0,28.4,5.2,126.0,126,9and10News.com|AL Circle|Anadolu Ajansı|Arab News|Audacy|BIC Magazine|BNamericas|Baird Maritime
+2026-12-29,palantir,38.4,45.1,35.0,78.9,10.5,0.0,36.0,36,36Kr|AD HOC NEWS|AOL.ca|Barchart.com|Benzinga|Blockchain News|Crypto Briefing|FinanceBuzz
+2026-12-29,pokemon,48.5,84.5,100.0,2.2,6.4,14.6,112.0,112,Action Network|AsiaOne.com|Big News Network.com|Bleeding Cool News|CBC|CTV News|Cambridge News|Cardlines
+2026-12-29,quantum,46.3,65.6,67.5,26.5,16.2,45.5,64.0,64,24/7 Wall St.|AOL.ca|AOL.co.uk|AZoQuantum|Analytics India Magazine|Arkham|Barchart.com|BigGo Finance
+2026-12-29,runshoes,27.0,16.8,12.5,38.5,20.5,76.9,11.0,11,9News|AOL.com|BuzzFeed|Nasdaq|Pluang|Simply Wall St|TradingView|Yahoo
+2026-12-29,silver,60.4,90.1,100.0,44.3,20.3,4.7,139.0,139,24/7 Wall St.|AD HOC NEWS|Action News 5|AmateurGolf.com|Artsy|Aspen Daily News|Athlon Sports|Barchart.com
+2026-12-29,sneakers,45.2,87.5,72.5,11.8,6.3,7.9,125.0,125,24/7 Wall St.|AOL.ca|AOL.co.uk|AOL.com|Athlon Sports|Barron's|BigGo Finance|Billboard
+2026-12-29,streaming,50.7,93.7,100.0,6.0,3.0,7.9,166.0,166,12News|4for4|AL.com|Aju Press|AzBilliards|Billboard|CBS News|Chain Store Age
+2026-12-29,tariffs,53.4,85.8,100.0,23.1,7.0,16.8,117.0,117,AL Circle|AM 800 CKLW|AOL.ca|Ammon News|Arab News PK|Auto Spies|Autoblog|Baltic News Network
+2026-12-29,tesla,63.0,91.5,100.0,60.0,8.9,17.8,148.0,148,24/7 Wall St.|Al Jazeera|Anadolu Ajansı|Austin American-Statesman|AutoSpies|BASENOR|Barchart.com|Barron's
+2026-12-29,travel,53.9,93.4,100.0,18.2,9.3,4.0,163.0,163,"24/7 Wall St.|95.5 WSB|ABC News - Breaking News, Latest News and Videos|ABC15 Arizona|ABC7 Chicago|ABC7 New York|ABC7 WWSB|ALPA"
+2026-12-29,walmart,52.6,86.7,88.8,26.4,9.8,16.3,121.0,121,24/7 Wall St.|36Kr|98.5 KYGO|AL.com|AOL.com|Android Authority|Athlon Sports|Attack of the Fanboy
+2026-12-29,x_4e8192d5,68.9,84.5,68.8,87.7,50.9,20.5,112.0,112,24/7 Wall St.|AD HOC NEWS|AOL.com|Barron's|Benzinga|BigGo Finance|Blockchain News|Boise Dev
+2026-12-29,x_57f84228,16.8,35.2,31.2,0.0,0.0,0.0,26.0,26,25YearsLaterSite.com|CCX Media -|ChemAnalyst|CyberSecurityNews|DualShockers|DysruptionHub|ESA|Gadget Pilipinas
+2026-12-29,x_5e9cf940,54.8,84.5,77.5,37.3,31.0,2.9,112.0,112,Axios|Barron's|BigGo Finance|BioWorld News|Bloomberg Government News|Bloomberg Law News|Breakingthenews.net|Briefs Finance
+2026-12-29,x_5f532a3f,51.4,88.9,97.5,16.8,3.2,12.4,132.0,132,24/7 Wall St.|Anadolu Ajansı|Android Headlines|Arageek|Barron's|BetaNews|BigGo Finance|BleepingComputer
+2026-12-29,x_77727fa0,21.1,24.7,15.0,39.5,14.0,0.0,17.0,17,Aktualita.co|Bleap|Borsatek|FourWeekMBA|GuruFocus|Investor's Business Daily|Recycling Today|The Motley Fool
+2026-12-29,x_a189c633,54.9,84.0,93.8,33.5,16.7,8.9,110.0,110,24/7 Wall St.|AD HOC NEWS|AI Weekly|BW People|Benzinga|BigGo Finance|Bleap|Blockchain News
+2026-12-29,x_e9a23cbc,57.0,93.2,100.0,29.1,14.9,2.0,161.0,161,12News|24/7 Wall St.|36Kr|AI Weekly|BW People|Barron's|BigGo Finance|Bioengineer.org
+2026-12-29,x_f51b111c,45.2,86.0,88.8,4.2,2.5,2.8,118.0,118,AOL.com|Anadolu Ajansı|BBC|Bloomberg.com|Breakingthenews.net|Bristol Live|Burnham & Highbridge Weekly News|Bylines Network
+2026-12-29,x_f5e975aa,50.3,87.8,100.0,9.8,7.3,5.2,126.0,126,"ABC News - Breaking News, Latest News and Videos|ABC7 WWSB|AFRO News|AL.com|Arrowhead Addict|Association of Professional Rental Organizations|Audacy|BVM Sports"
+2026-12-29,x_fa44835d,14.4,41.3,10.0,0.0,0.0,0.0,32.0,32,ARYnews.tv|Bleap|ESA|NewsBreak: Local News & Alerts|The Royal Astronomical Society|TradingView|Transfermarkt|Yahoo! Finance Canada
+2026-12-29,x_fee43618,48.9,89.3,90.0,0.0,16.7,7.4,134.0,134,13newsnow.com|247Sports|95.5 WSB|AP News|Al Jazeera|Audacy|Awful Announcing|BBC
+2026-12-30,ai,65.9,99.9,100.0,65.8,7.3,12.7,393.0,393,"10/12 Industry Report|24/7 Wall St.|2oceansvibe News|9to5Toys|ABC News & Headlines – Australian Broadcasting Corporation|ABC News - Breaking News, Latest News and Videos|AOL.co.uk|AOL.com"
+2026-12-30,airbnb,12.6,27.1,22.5,0.0,0.0,0.0,19.0,19,Attack of the Fanboy|CelebrityAccess|Gridiron Heroics|Hawaii News Now|Investing.com Canada|NewsBreak: Local News & Alerts|North Wales Live|Penticton Herald
+2026-12-30,amazon,56.4,80.1,72.5,35.4,13.5,80.8,97.0,97,24/7 Wall St.|Allrecipes|Amazon Web Services|BNamericas|Barron's|Benzinga|Bloomberg|CNN
+2026-12-30,apple,49.0,82.6,73.8,30.4,7.5,18.7,105.0,105,9to5Mac|9to5Toys|All Things Gear|Android Headlines|Apple World Today|AppleInsider|Appleosophy|Arageek
+2026-12-30,beauty,34.7,53.5,47.5,26.0,9.0,20.8,46.0,46,AOL.com|Attack of the Fanboy|BuzzFeed|CBS News|ChartMill|ComingSoon.net|Community Impact|Daily American
+2026-12-30,betting,37.7,68.3,48.8,21.1,13.6,4.7,69.0,69,Action Network|BeInCrypto|Benzinga|CBS Sports|CNBC|Crossing Broad|CryptoRank|Detroit Free Press
+2026-12-30,btc,60.0,89.3,82.5,58.8,22.1,4.9,134.0,134,24/7 Wall St.|Al Jazeera|Barchart.com|BeInCrypto|Benzinga|BigGo Finance|Biometric Update|BitKE
+2026-12-30,chips,62.0,90.3,100.0,51.1,9.6,28.2,140.0,140,24/7 Wall St.|AOL.com|Aju Press|Arise News|AskTraders.com|Barron's|Benzinga|BigGo Finance
+2026-12-30,cocoa,40.7,67.3,72.5,10.9,19.3,0.0,67.0,67,100.1 BayFM|1News|AOL.co.uk|Africanews|Around Prague|Barchart.com|Bioengineer.org|Business Day
+2026-12-30,coffee,52.2,85.5,100.0,23.3,6.8,5.6,116.0,116,"AlphaStreet|Atlanta News First|Bake Magazine|Baking Business|Barchart.com|BigGo Finance|Bloomberg Law News|Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit"
+2026-12-30,costco,37.1,54.3,51.2,25.5,17.0,20.4,47.0,47,24/7 Wall St.|AD HOC NEWS|AOL.com|AboutLawsuits.com|Around Prague|Benzinga|BigGo Finance|Cool Mom Picks
+2026-12-30,crocs,14.6,8.0,6.2,35.7,19.0,0.0,5.0,5,BizWest|Hashtag Legend|MarketBeat|Nasdaq|Nett Magazine Online
+2026-12-30,datacenter,51.1,82.0,100.0,16.7,6.3,19.0,103.0,103,10/12 Industry Report|95.3 MNC|AppleValleyNewsNow.com|BNamericas|Barchart.com|Barron's|Benzinga|Broadband Breakfast
+2026-12-30,disney,36.9,81.7,37.5,12.0,9.3,6.4,102.0,102,AllEars.Net|BlogMickey.com|CNET|Daps Magic|Disney Food Blog|Disney Tourist Blog|Inside the Magic|KSHB 41 Kansas City
+2026-12-30,eggs,36.7,66.7,68.8,3.7,8.3,4.9,66.0,66,12News|AZ Family|AsiaOne.com|Belfast Live|Belfast News Letter|Belfast Telegraph|Bhaskar English|Birmingham Live
+2026-12-30,eth,51.1,76.5,53.8,59.0,20.6,15.0,87.0,87,24/7 Wall St.|AMBCrypto|Benzinga|BigGo Finance|Bitcoin News|Blockworks|Breakingthenews.net|Business Insider
+2026-12-30,ev,45.3,84.8,66.2,19.6,10.4,5.8,113.0,113,AUTOJOSH|Atlanta News First|Autoblog|Automotive World|Belleville News-Democrat|Briefs Finance|CBC|Car and Driver
+2026-12-30,fastfood,38.7,59.3,53.8,40.2,4.8,11.9,54.0,54,9to5Toys|AOL.com|Allrecipes|Attack of the Fanboy|BroadwayWorld|CryptoRank|Daily Mail|Decorah Leader
+2026-12-30,fed,50.1,63.2,55.0,84.7,16.1,0.0,60.0,60,24/7 Wall St.|Albany Democrat-Herald|BeInCrypto|BigGo Finance|CNA|CNBC|Crypto Briefing|Demócrata
+2026-12-30,gaming,49.6,80.8,100.0,19.8,5.3,3.3,99.0,99,AOL.co.uk|BBC|BeritaJejaring.co.id|Bloody Disgusting|Bozeman Daily Chronicle|BurlingtonToday.com|CNET|Casting Networks
+2026-12-30,glp1,25.2,43.3,41.2,6.9,3.7,18.5,34.0,34,Clinical Advisor|Fox News|KED Global|Korea Biomedical Review|MadameNoire|Medical Daily|Medical Design & Outsourcing|Medical Xpress
+2026-12-30,gold,62.7,86.7,100.0,50.8,31.4,2.7,121.0,121,24/7 Wall St.|ABC15 Arizona|AOL.com|Apache Junction Independent|Bloomberg|Bradenton Herald|Brave New Coin|BullionVault
+2026-12-30,holiday,23.7,28.3,20.0,0.0,6.1,100.0,20.0,20,Athlon Sports|CNET|Cincinnati Enquirer|Cybernews|Fidel Post|KOMO|Kalkine|Mesabi Tribune
+2026-12-30,housing,57.1,74.1,65.0,96.4,12.9,0.0,81.0,81,ABC27|ARLnow|AgroLatam|BadCredit.org|BigGo Finance|CE Pro|Credit Union Daily|FauquierNow
+2026-12-30,labubu,2.2,4.9,3.8,0.0,0.0,0.0,3.0,3,AASTOCKS.com|GirlStyle 女生日常|Nikkei Asia
+2026-12-30,lulu,34.6,22.1,12.5,100.0,7.8,39.2,15.0,15,GlobeNewswire|HOLR Magazine|Morningstar|PR Newswire|Pluang|The Globe and Mail|The Motley Fool|Trefis
+2026-12-30,luxury,54.7,83.7,100.0,40.5,6.0,3.0,109.0,109,AOL.com|AlleyWatch|Anadolu Ajansı|Arabian Business|Autoblog|Axios|Barron's|BigGo Finance
+2026-12-30,meme,37.7,58.0,42.5,55.6,3.7,0.0,52.0,52,ALT 98.7|AOL.com|Blockworks|Business Model Analyst|FourWeekMBA|Gallinews|Gujarat Samachar|India's News.Net
+2026-12-30,nuclear,48.5,80.8,100.0,17.3,4.0,0.0,99.0,99,11Alive.com|1News.az|24/7 Wall St.|AOL.com|Anadolu Ajansı|Around Prague|Bioengineer.org|Business Today
+2026-12-30,nvidia,65.3,85.3,78.8,100.0,11.4,17.1,115.0,115,24/7 Wall St.|AI Weekly|AOL.com|App Developer Magazine|Automotive World|Barron's|Beinsure|Benzinga
+2026-12-30,oil,54.4,77.7,80.0,32.6,42.8,0.0,90.0,90,Al-Monitor|Anadolu Ajansı|Armenpress|Barchart.com|Benzinga|CBS News|CMB News|Clearwater Tribune
+2026-12-30,palantir,47.1,52.8,47.5,90.4,18.4,0.0,45.0,45,Barchart.com|Benzinga|BeritaJejaring.co.id|Blockchain News|Breakingthenews.net|CNBC TV18|ChartMill|FXLeaders
+2026-12-30,pokemon,32.3,63.2,58.8,0.0,0.0,16.1,60.0,60,980 CJME|AL.com|Action Network|CityNews Vancouver|Comic Book Resources|ComicBook.com|Daily Hive|Dexerto
+2026-12-30,quantum,35.3,52.8,52.5,21.3,5.7,35.5,45.0,45,AOL.co.uk|Adda247|AiThority|Analytics India Magazine|Binance|Blockonomi|Business Upturn|Business Wire
+2026-12-30,runshoes,6.4,13.9,11.2,0.0,0.0,0.0,9.0,9,24/7 Wall St.|Chosunbiz|EatingWell|Kompas.com|Men's Journal|SMEStreet|Simply Wall St|Suffolk News
+2026-12-30,silver,54.1,79.5,83.8,41.2,26.5,0.0,95.0,95,Advisor Perspectives|Arizona Silver Belt|BigGo Finance|Bioengineer.org|Brantford Expositor|BullionVault|Business Standard|CBS News
+2026-12-30,sneakers,41.7,77.3,61.2,16.5,7.3,14.7,89.0,89,AOL.co.uk|AOL.com|Athlon Sports|Bleacher Report|CNBC|Complex|CryptoRank|CyberInsider
+2026-12-30,streaming,43.0,80.1,76.2,12.6,6.1,0.0,97.0,97,24/7 Wall St.|AOL.com|BeInCrypto|Book and Film Globe|BroadwayWorld|Buttondown|CNET|CableTV.com
+2026-12-30,tariffs,51.7,78.1,100.0,24.2,10.0,14.3,91.0,91,964media|AL Circle|ANTARA News|Al Jazeera|AlphaStreet|Anadolu Ajansı|Auto Spies|BM.GE
+2026-12-30,tesla,60.5,86.5,81.2,67.6,7.7,32.8,120.0,120,24/7 Wall St.|Auto Spies|Automotive World|Barron's|Beinsure|Benzinga|Bloomberg|Briefs Finance
+2026-12-30,travel,53.4,88.2,100.0,23.1,9.2,5.1,128.0,128,24/7 Wall St.|ABC15 Arizona|AOL.co.uk|Airline Ratings|Al Jazeera|Arizona Daily Sun|BTN Business Travel News|Beat of Hawaii
+2026-12-30,walmart,41.5,74.9,66.2,17.6,3.1,15.7,83.0,83,24/7 Wall St.|AOL.co.uk|AOL.com|AZ Family|Arizona Daily Star|Autoblog|Bloomberg Law News|BuzzFeed
+2026-12-30,x_4e8192d5,55.4,67.3,48.8,100.0,15.5,24.2,67.0,67,24/7 Wall St.|AD HOC NEWS|AOL.ca|AOL.co.uk|AOL.com|Barchart.com|Barron's|Benzinga
+2026-12-30,x_57f84228,18.6,25.9,20.0,12.5,13.3,16.7,18.0,18,DVIDS|DualShockers|ESA|Gadget Pilipinas|Howl.Link|JournalArta|NewsBreak: Local News & Alerts|NoobFeed
+2026-12-30,x_5e9cf940,46.7,69.9,61.2,43.9,23.4,0.0,72.0,72,AASTOCKS.com|AD HOC NEWS|Artforum|Barron's|Benzinga|BigGo Finance|Borneo Bulletin|Business Insider
+2026-12-30,x_5f532a3f,50.2,80.5,71.2,52.5,6.7,0.0,98.0,98,AOL.com|BMI|Barron's|Benzinga|BigGo Finance|Business Insider|Business Today|CNBC
+2026-12-30,x_77727fa0,27.8,27.1,15.0,83.3,0.0,0.0,19.0,19,AD HOC NEWS|CNBC|GuruFocus|JournalArta|NAI500|OKX|Pluang|PrimeXBT
+2026-12-30,x_a189c633,57.8,84.0,88.8,53.6,6.0,29.8,110.0,110,24/7 Wall St.|AOL.com|Arise News|AskTraders.com|Athletech News|Barron's|Benzinga|BigGo Finance
+2026-12-30,x_e9a23cbc,53.3,83.7,100.0,33.8,7.2,0.0,109.0,109,"24/7 Wall St.|2oceansvibe News|ABC News & Headlines – Australian Broadcasting Corporation|ABC News - Breaking News, Latest News and Videos|Around Prague|AsAmNews|Asia Times|Audacy"
+2026-12-30,x_f51b111c,28.7,62.0,43.8,0.0,6.7,0.0,58.0,58,AOL.co.uk|AOL.com|Agenzia Nova|ClashReport|Conservative Home|Conservative Post|Daily Express|Daily Star
+2026-12-30,x_f5e975aa,52.0,81.1,100.0,19.6,10.8,16.3,100.0,100,"247Sports|A.V. Club|ABC News - Breaking News, Latest News and Videos|AOL.com|AP News|Al Jazeera|Anadolu Ajansı|Axios"
+2026-12-30,x_fa44835d,14.2,20.8,8.8,31.2,0.0,0.0,14.0,14,Dealroom|ESA|Investing.com|Investing.com India|Portugal Resident|StockTitan|Yahoo! Finance Canada
+2026-12-30,x_fee43618,46.1,86.5,85.0,2.0,12.6,2.7,120.0,120,"12News|247Sports|98.1 The Sports Animal|ABC News - Breaking News, Latest News and Videos|ACC Sports Journal|Action Network|Atlanta United FC|CBS News"
