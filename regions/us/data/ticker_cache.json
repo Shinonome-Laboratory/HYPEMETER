@@ -968,7 +968,7 @@
   "tickers": []
  },
  "mexico": {
-  "t": 1797402781.8205266,
+  "t": 1798752374.380152,
   "tickers": []
  },
  "tumult": {
@@ -1764,5 +1764,29 @@
  "trump's iran": {
   "t": 1798727038.5097911,
   "tickers": []
+ },
+ "qatar": {
+  "t": 1798752368.5079966,
+  "tickers": []
+ },
+ "kering": {
+  "t": 1798752380.8753006,
+  "tickers": [
+   {
+    "secid": "yf.PPRUY",
+    "name": "Kering SA",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.PPRUF",
+    "name": "Kering SA",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.KER.PA",
+    "name": "KERING",
+    "market": "美股"
+   }
+  ]
  }
 }

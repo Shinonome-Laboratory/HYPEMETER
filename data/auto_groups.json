@@ -1168,5 +1168,25 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-31"
+ },
+ "x_7abdb062": {
+  "id": "x_7abdb062",
+  "name": "AIOS",
+  "keywords": [
+   "AIOS"
+  ],
+  "aliases": [
+   "AIOS"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.AIOS",
+    "name": "AIOS Tech Inc.",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2027-01-01"
  }
 }

@@ -298,5 +298,35 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-24"
+ },
+ "x_ac275c13": {
+  "id": "x_ac275c13",
+  "name": "Kering",
+  "keywords": [
+   "Kering"
+  ],
+  "aliases": [
+   "Kering"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.PPRUY",
+    "name": "Kering SA",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.PPRUF",
+    "name": "Kering SA",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.KER.PA",
+    "name": "KERING",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2027-01-01"
  }
 }
