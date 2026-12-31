@@ -1108,5 +1108,65 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2026-12-27"
+ },
+ "x_4fa333d6": {
+  "id": "x_4fa333d6",
+  "name": "Wayfair",
+  "keywords": [
+   "Wayfair"
+  ],
+  "aliases": [
+   "Wayfair"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.W",
+    "name": "Wayfair Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.W.MX",
+    "name": "WAYFAIR INC",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.1WF.F",
+    "name": "Wayfair Inc.                  R",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-31"
+ },
+ "x_37d9e2e1": {
+  "id": "x_37d9e2e1",
+  "name": "Xometry",
+  "keywords": [
+   "Xometry"
+  ],
+  "aliases": [
+   "Xometry"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.XMTR",
+    "name": "Xometry, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.0N5.F",
+    "name": "Xometry Inc.                  R",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.0N5.SG",
+    "name": "Xometry Inc",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2026-12-31"
  }
 }
