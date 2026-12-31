@@ -16586,7 +16586,7 @@ date,term,disp,c,n,nsrc
 2026-12-31,agent did,Agent Did,0.5,1,1
 2026-12-31,agents,Agents,0.5,1,1
 2026-12-31,ags,AGs,1.0,2,2
-2026-12-31,ahead,Ahead,0.5,1,1
+2026-12-31,ahead,Ahead,1.0,2,1
 2026-12-31,ai glasses,AI Glasses,0.5,1,1
 2026-12-31,ai infrastructure,AI Infrastructure,0.5,1,1
 2026-12-31,ai stocks crushing,AI Stocks Crushing,0.5,1,1
@@ -16595,6 +16595,7 @@ date,term,disp,c,n,nsrc
 2026-12-31,alex laferriere,alex laferriere,1.96,1,1
 2026-12-31,alexandr wang,Alexandr Wang,1.88,1,1
 2026-12-31,alexandr wang reportedly,Alexandr Wang Reportedly,0.5,1,1
+2026-12-31,all,All,0.5,1,1
 2026-12-31,allen county,Allen County,0.5,1,1
 2026-12-31,altman,Altman,1.0,2,2
 2026-12-31,ambitions,Ambitions,0.5,1,1
@@ -16609,7 +16610,10 @@ date,term,disp,c,n,nsrc
 2026-12-31,anthropic ai,Anthropic AI,1.9,1,1
 2026-12-31,apologizes,Apologizes,0.5,1,1
 2026-12-31,arrest,Arrest,0.5,1,1
+2026-12-31,art,Art,1.68,1,1
 2026-12-31,artificial,Artificial,0.5,1,1
+2026-12-31,artist,Artist,1.68,1,1
+2026-12-31,as much as,As Much As,0.5,1,1
 2026-12-31,asian,Asian,1.0,2,1
 2026-12-31,asian stocks decline,Asian Stocks Decline,0.5,1,1
 2026-12-31,astronauts,Astronauts,0.5,1,1
@@ -16619,34 +16623,43 @@ date,term,disp,c,n,nsrc
 2026-12-31,back,Back,0.5,1,1
 2026-12-31,back door,Back Door,0.5,1,1
 2026-12-31,back down,Back Down,0.5,1,1
+2026-12-31,banning chinese cars,Banning Chinese Cars,1.0,2,2
 2026-12-31,bars saying,Bars Saying,0.5,1,1
 2026-12-31,bc-select stock indices,BC-Select Stock Indices,0.5,1,1
 2026-12-31,bears,Bears,1.0,2,1
 2026-12-31,beating,Beating,0.5,1,1
 2026-12-31,became,Became,0.5,1,1
 2026-12-31,beetles,Beetles,0.5,1,1
+2026-12-31,behind,Behind,0.5,1,1
 2026-12-31,below,Below,0.5,1,1
 2026-12-31,below its record,Below Its Record,0.5,1,1
+2026-12-31,bengals,Bengals,0.5,1,1
+2026-12-31,best,Best,0.5,1,1
 2026-12-31,best phish songs,Best Phish Songs,0.5,1,1
 2026-12-31,big deals dominated,Big Deals Dominated,0.5,1,1
 2026-12-31,bills,Bills,0.5,1,1
 2026-12-31,birds,Birds,0.5,1,1
 2026-12-31,blackstone,Blackstone,0.5,1,1
 2026-12-31,blue chip stocks,Blue Chip Stocks,0.5,1,1
+2026-12-31,bluesky,Bluesky,1.98,1,1
 2026-12-31,boebert,Boebert,1.78,1,1
 2026-12-31,bombshell,Bombshell,0.5,1,1
 2026-12-31,boom,Boom,0.5,1,1
 2026-12-31,booming,Booming,0.5,1,1
+2026-12-31,boreen,Boreen,1.8,1,1
 2026-12-31,box office bomb,Box Office Bomb,0.5,1,1
 2026-12-31,box office despite,Box Office Despite,0.5,1,1
 2026-12-31,brazilian jets,Brazilian Jets,0.5,1,1
 2026-12-31,break markets,Break Markets,0.5,1,1
 2026-12-31,brent rallies,Brent Rallies,0.5,1,1
+2026-12-31,bridge of spirits,Bridge Of Spirits,0.5,1,1
 2026-12-31,bring criminal charges,Bring Criminal Charges,0.5,1,1
 2026-12-31,bring president donald,Bring President Donald,0.5,1,1
 2026-12-31,broader tech weakness,Broader Tech Weakness,0.5,1,1
 2026-12-31,broadway,Broadway,0.5,1,1
 2026-12-31,bryan kohberger,Bryan Kohberger,0.5,1,1
+2026-12-31,bryant wesco,bryant wesco,1.96,1,1
+2026-12-31,btig strategist jonathan,BTIG Strategist Jonathan,0.5,1,1
 2026-12-31,built,Built,0.5,1,1
 2026-12-31,burst,Burst,0.5,1,1
 2026-12-31,business,Business,0.5,1,1
@@ -16654,7 +16667,8 @@ date,term,disp,c,n,nsrc
 2026-12-31,buy,Buy,0.5,1,1
 2026-12-31,buy rose,Buy Rose,0.5,1,1
 2026-12-31,buying,Buying,1.0,2,2
-2026-12-31,california,California,0.5,1,1
+2026-12-31,byd,BYD,0.5,1,1
+2026-12-31,california,California,1.0,2,1
 2026-12-31,california vs unc,california vs unc,1.98,1,1
 2026-12-31,called humans,Called Humans,0.5,1,1
 2026-12-31,camera coach pixel,Camera Coach Pixel,0.5,1,1
@@ -16666,86 +16680,122 @@ date,term,disp,c,n,nsrc
 2026-12-31,cdc,CDC,0.5,1,1
 2026-12-31,cdc reports more,CDC Reports More,0.5,1,1
 2026-12-31,ces,CES,0.5,1,1
-2026-12-31,cfp,CFP,0.5,1,1
+2026-12-31,cfp,CFP,1.0,2,1
 2026-12-31,changed,Changed,0.5,1,1
+2026-12-31,channel,Channel,1.54,1,1
 2026-12-31,charity,Charity,0.5,1,1
 2026-12-31,charlie sheen,Charlie Sheen,0.5,1,1
-2026-12-31,china,China,2.0,4,3
+2026-12-31,charlotte,Charlotte,0.5,1,1
+2026-12-31,child,Child,0.5,1,1
+2026-12-31,china,China,2.5,5,3
 2026-12-31,china extend trade,China Extend Trade,0.5,1,1
 2026-12-31,china's,China's,1.0,2,1
+2026-12-31,china's xi,China's Xi,0.5,1,1
+2026-12-31,chinese,Chinese,1.86,1,1
 2026-12-31,chinese chip smuggling,Chinese Chip Smuggling,0.5,1,1
 2026-12-31,chinese intelligence used,Chinese Intelligence Used,0.5,1,1
 2026-12-31,christians,Christians,0.5,1,1
 2026-12-31,christmas,Christmas,0.5,1,1
+2026-12-31,christmas outing,Christmas Outing,0.5,1,1
+2026-12-31,chuba hubbard,Chuba Hubbard,0.5,1,1
+2026-12-31,cia,CIA,1.66,1,1
 2026-12-31,cipher digital,Cipher Digital,0.5,1,1
 2026-12-31,cities turn,Cities Turn,0.5,1,1
 2026-12-31,claude,Claude,0.5,1,1
 2026-12-31,claude desktop,Claude Desktop,0.5,1,1
 2026-12-31,clint eastwood's,Clint Eastwood's,1.0,2,1
+2026-12-31,clint eastwood's ex-wife,Clint Eastwood's Ex-Wife,0.5,1,1
+2026-12-31,closing,Closing,0.5,1,1
+2026-12-31,cold,Cold,1.84,1,1
 2026-12-31,college,College,1.5,1,1
 2026-12-31,college football playoff,College Football Playoff,0.5,1,1
+2026-12-31,combined clearone,Combined ClearOne,0.5,1,1
+2026-12-31,coming,Coming,0.5,1,1
 2026-12-31,companies want,Companies Want,0.5,1,1
 2026-12-31,composite,Composite,0.5,1,1
 2026-12-31,conduit,Conduit,0.5,1,1
 2026-12-31,continued hawkishness,Continued Hawkishness,0.5,1,1
 2026-12-31,copied anthropic,Copied Anthropic,0.5,1,1
+2026-12-31,copper,Copper,0.5,1,1
 2026-12-31,correction,Correction,0.5,1,1
+2026-12-31,cortigent company,Cortigent Company,0.5,1,1
 2026-12-31,countdown nye,countdown nye,1.94,1,1
 2026-12-31,court,Court,0.5,1,1
+2026-12-31,crime,crime,1.98,1,1
+2026-12-31,critical mistake,Critical Mistake,0.5,1,1
 2026-12-31,crushed,Crushed,0.5,1,1
-2026-12-31,cuba,Cuba,12.16,14,3
+2026-12-31,cuba,Cuba,12.66,15,3
 2026-12-31,cuba strike threatens,Cuba Strike Threatens,0.5,1,1
-2026-12-31,cuban,Cuban,3.34,4,3
+2026-12-31,cuban,Cuban,5.0,5,3
 2026-12-31,customers,Customers,1.0,2,2
+2026-12-31,cyberattack,cyberattack,1.8,1,1
 2026-12-31,cybersecurity,Cybersecurity,0.5,1,1
 2026-12-31,cybersecurity stocks gain,Cybersecurity Stocks Gain,0.5,1,1
+2026-12-31,d.c,D.C,0.5,1,1
 2026-12-31,daredevil,daredevil,1.86,1,1
 2026-12-31,david jones,David Jones,0.5,1,1
 2026-12-31,dawgs247 expert picks,Dawgs247 Expert Picks,0.5,1,1
 2026-12-31,day,Day,0.5,1,1
-2026-12-31,dec,Dec,1.5,3,2
+2026-12-31,dead,Dead,0.5,1,1
+2026-12-31,deadly avalanche smothers,Deadly Avalanche Smothers,0.5,1,1
+2026-12-31,dec,Dec,2.0,4,2
+2026-12-31,decline pre-bell amid,Decline Pre-Bell Amid,1.0,2,1
+2026-12-31,decline towards,Decline Towards,0.5,1,1
 2026-12-31,defend themselves,Defend Themselves,0.5,1,1
 2026-12-31,democratic socialists,Democratic Socialists,1.76,1,1
 2026-12-31,denise richards,Denise Richards,0.5,1,1
 2026-12-31,department used,Department Used,0.5,1,1
+2026-12-31,did,Did,0.5,1,1
 2026-12-31,did rubrik,Did Rubrik,0.5,1,1
+2026-12-31,did sentinelone change,Did SentinelOne Change,0.5,1,1
 2026-12-31,died,Died,0.5,1,1
 2026-12-31,dies,Dies,0.5,1,1
 2026-12-31,diesel prices dip,Diesel Prices Dip,0.5,1,1
-2026-12-31,dina ruiz,Dina Ruiz,0.5,1,1
+2026-12-31,dina ruiz,Dina Ruiz,1.0,2,1
 2026-12-31,diplomats sex,Diplomats Sex,0.5,1,1
 2026-12-31,disrupted,Disrupted,0.5,1,1
 2026-12-31,do really,Do Really,0.5,1,1
 2026-12-31,does hit,Does Hit,0.5,1,1
 2026-12-31,doj,DOJ,1.76,1,1
 2026-12-31,dollar signs,Dollar Signs,0.5,1,1
+2026-12-31,dolly parton,Dolly Parton,0.5,1,1
 2026-12-31,don,Don,1.0,2,2
 2026-12-31,done software,Done Software,0.5,1,1
 2026-12-31,doomsday,Doomsday,0.5,1,1
 2026-12-31,dow,Dow,0.5,1,1
+2026-12-31,dow drops,Dow Drops,0.5,1,1
 2026-12-31,dow flirting,Dow Flirting,0.5,1,1
 2026-12-31,draymond green,Draymond Green,0.5,1,1
 2026-12-31,draymond green trade,Draymond Green Trade,0.5,1,1
+2026-12-31,dream car,Dream Car,0.5,1,1
 2026-12-31,druski,druski,1.8,1,1
 2026-12-31,dsa,DSA,0.5,1,1
+2026-12-31,early assumptions,Early Assumptions,0.5,1,1
 2026-12-31,eat,Eat,0.5,1,1
 2026-12-31,eigenq holdings,EigenQ Holdings,0.5,1,1
 2026-12-31,eigq,EIGQ,0.5,1,1
 2026-12-31,elizabeth holmes,Elizabeth Holmes,0.5,1,1
 2026-12-31,ellison,Ellison,0.5,1,1
 2026-12-31,emma grede,Emma Grede,0.5,1,1
+2026-12-31,empire supreme commander,Empire Supreme Commander,0.5,1,1
 2026-12-31,end,End,0.5,1,1
 2026-12-31,ending,Ending,0.5,1,1
 2026-12-31,energy,Energy,0.5,1,1
 2026-12-31,energy stocks lower,Energy Stocks Lower,0.5,1,1
 2026-12-31,epstein,Epstein,4.12,3,2
+2026-12-31,equity futures,Equity Futures,1.0,2,1
+2026-12-31,equity futures lower,Equity Futures Lower,0.5,1,1
 2026-12-31,equity indexes,Equity Indexes,1.0,2,1
+2026-12-31,establishing,Establishing,0.5,1,1
 2026-12-31,estée lauder grew,Estée Lauder Grew,0.5,1,1
 2026-12-31,etf i'm still,ETF I'm Still,0.5,1,1
+2026-12-31,etfs,ETFs,0.5,1,1
 2026-12-31,europe rising,Europe Rising,0.5,1,1
+2026-12-31,europe's,Europe's,0.5,1,1
 2026-12-31,european,European,0.5,1,1
-2026-12-31,eve,Eve,1.0,2,2
+2026-12-31,eve,Eve,2.0,4,3
 2026-12-31,ever,Ever,0.5,1,1
+2026-12-31,exchange-traded funds,Exchange-Traded Funds,0.5,1,1
 2026-12-31,expect,Expect,0.5,1,1
 2026-12-31,faa,FAA,0.5,1,1
 2026-12-31,factories humming,Factories Humming,0.5,1,1
@@ -16754,17 +16804,22 @@ date,term,disp,c,n,nsrc
 2026-12-31,fallout,Fallout,1.88,1,1
 2026-12-31,family discussed idaho,Family Discussed Idaho,0.5,1,1
 2026-12-31,family firm,Family Firm,0.5,1,1
+2026-12-31,farley,Farley,0.5,1,1
 2026-12-31,father,Father,0.5,1,1
 2026-12-31,feature,Feature,0.5,1,1
 2026-12-31,features,Features,0.5,1,1
 2026-12-31,fed,Fed,4.06,6,5
 2026-12-31,fed meeting minutes,Fed Meeting Minutes,0.5,1,1
+2026-12-31,fed minutes reinforce,Fed Minutes Reinforce,0.5,1,1
 2026-12-31,fed minutes showed,Fed Minutes Showed,0.5,1,1
 2026-12-31,fed officials said,Fed Officials Said,0.5,1,1
 2026-12-31,fed raised rates,Fed Raised Rates,0.5,1,1
+2026-12-31,ferrari,Ferrari,0.5,1,1
 2026-12-31,fetterman,Fetterman,1.82,1,1
 2026-12-31,feuds,Feuds,0.5,1,1
+2026-12-31,few,Few,0.5,1,1
 2026-12-31,film,Film,0.5,1,1
+2026-12-31,final trading session,Final Trading Session,0.5,1,1
 2026-12-31,financial stocks,Financial Stocks,0.5,1,1
 2026-12-31,find,Find,0.5,1,1
 2026-12-31,finish,Finish,0.5,1,1
@@ -16772,26 +16827,43 @@ date,term,disp,c,n,nsrc
 2026-12-31,first time,First Time,0.5,1,1
 2026-12-31,five years later,Five Years Later,0.5,1,1
 2026-12-31,flu activity remains,Flu Activity Remains,0.5,1,1
+2026-12-31,flux power announces,Flux Power Announces,0.5,1,1
 2026-12-31,forcing restaurants,Forcing Restaurants,0.5,1,1
+2026-12-31,ford jim,Ford Jim,0.5,1,1
 2026-12-31,foreign relations committee,Foreign Relations Committee,1.82,1,1
+2026-12-31,forget,Forget,0.5,1,1
 2026-12-31,fortune,Fortune,0.5,1,1
+2026-12-31,four,Four,0.5,1,1
+2026-12-31,four years,Four Years,0.5,1,1
 2026-12-31,free games lineup,Free Games Lineup,0.5,1,1
 2026-12-31,french fry heiress,French Fry Heiress,0.5,1,1
+2026-12-31,full exercise,Full Exercise,0.5,1,1
 2026-12-31,fund manager,Fund Manager,0.5,1,1
 2026-12-31,future,Future,0.5,1,1
+2026-12-31,futures slip as,Futures Slip As,0.5,1,1
+2026-12-31,games drop,Games Drop,0.5,1,1
+2026-12-31,gao,GAO,0.5,1,1
 2026-12-31,gap too wide,Gap Too Wide,0.5,1,1
 2026-12-31,gas,Gas,0.5,1,1
 2026-12-31,gas shipping route,Gas Shipping Route,0.5,1,1
 2026-12-31,gemini,Gemini,0.5,1,1
 2026-12-31,gemini ai,Gemini AI,0.5,1,1
+2026-12-31,gen,Gen,0.5,1,1
 2026-12-31,get,Get,0.5,1,1
+2026-12-31,ghost of yōtei,Ghost Of Yōtei,0.5,1,1
 2026-12-31,giving rise,Giving Rise,0.5,1,1
+2026-12-31,go beyond ai,Go Beyond AI,0.5,1,1
 2026-12-31,google,Google,1.0,2,1
 2026-12-31,google kills ai,Google Kills AI,0.5,1,1
 2026-12-31,got caught,Got Caught,0.5,1,1
+2026-12-31,great expansion,Great Expansion,0.5,1,1
 2026-12-31,grok,Grok,1.9,1,1
+2026-12-31,grow,Grow,0.5,1,1
+2026-12-31,gsmarena.com,GSMArena.com,0.5,1,1
 2026-12-31,gucci,Gucci,0.5,1,1
+2026-12-31,guidance raise,Guidance Raise,0.5,1,1
 2026-12-31,gulf,Gulf,0.5,1,1
+2026-12-31,happy year,Happy Year,1.94,1,1
 2026-12-31,harry potter,Harry Potter,0.5,1,1
 2026-12-31,has been good,Has Been Good,0.5,1,1
 2026-12-31,has u.s,Has U.S,0.5,1,1
@@ -16801,15 +16873,20 @@ date,term,disp,c,n,nsrc
 2026-12-31,have cooled,Have Cooled,0.5,1,1
 2026-12-31,have found,Have Found,0.5,1,1
 2026-12-31,haven,Haven,0.5,1,1
+2026-12-31,hawkish monetary policy,Hawkish Monetary Policy,0.5,1,1
 2026-12-31,hbo,HBO,0.5,1,1
 2026-12-31,heading into,Heading Into,0.5,1,1
 2026-12-31,heard anything about,Heard Anything About,0.5,1,1
 2026-12-31,henry county,Henry County,0.5,1,1
-2026-12-31,here's,Here's,2.0,4,3
+2026-12-31,here's,Here's,3.0,6,3
 2026-12-31,here's fast,Here's Fast,0.5,1,1
+2026-12-31,here's happens,Here's Happens,0.5,1,1
 2026-12-31,here's which one,Here's Which One,0.5,1,1
 2026-12-31,high,High,0.5,1,1
 2026-12-31,high housing costs,High Housing Costs,0.5,1,1
+2026-12-31,high-consequence,High-consequence,0.5,1,1
+2026-12-31,high-octane set,High-Octane Set,0.5,1,1
+2026-12-31,higher yields pressure,Higher Yields Pressure,0.5,1,1
 2026-12-31,hinges,Hinges,0.5,1,1
 2026-12-31,history says,History Says,0.5,1,1
 2026-12-31,hit,Hit,0.5,1,1
@@ -16823,28 +16900,43 @@ date,term,disp,c,n,nsrc
 2026-12-31,huge hit,Huge Hit,0.5,1,1
 2026-12-31,hyundai,Hyundai,0.5,1,1
 2026-12-31,ice,ICE,2.18,2,2
+2026-12-31,idexx stock,IDEXX Stock,0.5,1,1
 2026-12-31,in-person,In-person,0.5,1,1
 2026-12-31,india,India,0.5,1,1
 2026-12-31,indiana,Indiana,0.5,1,1
+2026-12-31,initial public offering,Initial Public Offering,0.5,1,1
 2026-12-31,inside india,Inside India,0.5,1,1
 2026-12-31,institutional,Institutional,0.5,1,1
 2026-12-31,intc,INTC,0.5,1,1
 2026-12-31,invasion warning,Invasion Warning,0.5,1,1
-2026-12-31,iran,Iran,3.94,3,2
+2026-12-31,investing,Investing,0.5,1,1
+2026-12-31,investors urged,Investors Urged,0.5,1,1
+2026-12-31,iran,Iran,5.44,6,4
+2026-12-31,iran war,Iran War,0.5,1,1
 2026-12-31,iranian drones,Iranian Drones,0.5,1,1
 2026-12-31,irrelevant,Irrelevant,0.5,1,1
 2026-12-31,is today new year's eve,is today new year's eve,1.9,1,1
+2026-12-31,isn't,Isn't,0.5,1,1
 2026-12-31,israeli,Israeli,0.5,1,1
 2026-12-31,iss,ISS,0.5,1,1
+2026-12-31,its deals haven't,Its Deals Haven't,0.5,1,1
 2026-12-31,its own massive,Its Own Massive,0.5,1,1
+2026-12-31,its shares grew,Its Shares Grew,0.5,1,1
+2026-12-31,its stock,Its Stock,0.5,1,1
 2026-12-31,its widest annual,Its Widest Annual,0.5,1,1
 2026-12-31,j.k,J.K,0.5,1,1
 2026-12-31,jan,Jan,0.5,1,1
 2026-12-31,japan,Japan,1.0,2,1
 2026-12-31,jennifer mobilia,jennifer mobilia,1.94,1,1
 2026-12-31,jensen huang,Jensen Huang,0.5,1,1
+2026-12-31,jepi paid about,JEPI Paid About,0.5,1,1
 2026-12-31,joins nasdaq,Joins Nasdaq,0.5,1,1
+2026-12-31,jonathan bennett,jonathan bennett,1.82,1,1
+2026-12-31,just,Just,0.5,1,1
 2026-12-31,kansas city,Kansas City,0.5,1,1
+2026-12-31,kashmir,Kashmir,0.5,1,1
+2026-12-31,kate middleton didn,Kate Middleton Didn,0.5,1,1
+2026-12-31,kelly ripa,kelly ripa,1.9,1,1
 2026-12-31,kering,Kering,3.36,4,4
 2026-12-31,key u.s,Key U.S,0.5,1,1
 2026-12-31,kia,Kia,0.5,1,1
@@ -16853,19 +16945,27 @@ date,term,disp,c,n,nsrc
 2026-12-31,king,King,0.5,1,1
 2026-12-31,kirby smart dallas cowboys rumor,kirby smart dallas cowboys rumor,1.9,1,1
 2026-12-31,kiribati,kiribati,1.88,1,1
+2026-12-31,krinsky expects s&p,Krinsky Expects S&P,0.5,1,1
 2026-12-31,kucherov,Kucherov,0.5,1,1
 2026-12-31,kyle monangai,Kyle Monangai,0.5,1,1
 2026-12-31,l.a,L.A,0.5,1,1
 2026-12-31,lady,Lady,0.5,1,1
 2026-12-31,last call,Last Call,0.5,1,1
 2026-12-31,late afternoon trading,Late Afternoon Trading,0.5,1,1
+2026-12-31,latest testarossa,Latest Testarossa,0.5,1,1
 2026-12-31,latin,Latin,0.5,1,1
+2026-12-31,lead,Lead,0.5,1,1
+2026-12-31,learn,Learn,0.5,1,1
+2026-12-31,legends and kena,Legends And Kena,0.5,1,1
 2026-12-31,liberation day,Liberation Day,0.5,1,1
 2026-12-31,lightning,Lightning,0.5,1,1
 2026-12-31,like cows,Like Cows,0.5,1,1
-2026-12-31,lindsay clancy,Lindsay Clancy,0.5,1,1
+2026-12-31,likely,Likely,0.5,1,1
+2026-12-31,lindsay clancy,Lindsay Clancy,1.0,2,1
 2026-12-31,lions,Lions,0.5,1,1
 2026-12-31,liquid meals,Liquid Meals,0.5,1,1
+2026-12-31,lis technologies announces,LIS Technologies Announces,0.5,1,1
+2026-12-31,long-lost daughter pay,Long-Lost Daughter Pay,0.5,1,1
 2026-12-31,longtime lawyers,Longtime Lawyers,0.5,1,1
 2026-12-31,luca,Luca,0.5,1,1
 2026-12-31,lutnick,Lutnick,0.5,1,1
@@ -16876,30 +16976,39 @@ date,term,disp,c,n,nsrc
 2026-12-31,many french village,Many French Village,0.5,1,1
 2026-12-31,margin ever,Margin Ever,0.5,1,1
 2026-12-31,margin results,Margin Results,0.5,1,1
+2026-12-31,mario cristobal,Mario Cristobal,0.5,1,1
 2026-12-31,market,Market,1.0,2,1
+2026-12-31,market bottom,Market Bottom,0.5,1,1
 2026-12-31,market indicators,Market Indicators,0.5,1,1
 2026-12-31,market open,Market Open,0.5,1,1
+2026-12-31,markets news,Markets News,0.5,1,1
 2026-12-31,markets slide,Markets Slide,0.5,1,1
 2026-12-31,markets weigh diverging,Markets Weigh Diverging,0.5,1,1
 2026-12-31,markets wrap,Markets Wrap,0.5,1,1
-2026-12-31,marlboro man,Marlboro Man,0.5,1,1
+2026-12-31,marlboro man,Marlboro Man,1.0,2,1
 2026-12-31,massive upside,Massive Upside,0.5,1,1
 2026-12-31,match,Match,0.5,1,1
+2026-12-31,math,Math,0.5,1,1
 2026-12-31,megaspeed became,Megaspeed Became,0.5,1,1
 2026-12-31,meo,Meo,0.5,1,1
 2026-12-31,mexico,Mexico,2.36,2,2
 2026-12-31,michael burry swapped,Michael Burry Swapped,0.5,1,1
 2026-12-31,michael smith,Michael Smith,0.5,1,1
 2026-12-31,michelle dubarry,Michelle DuBarry,0.5,1,1
-2026-12-31,mike khouw,Mike Khouw,0.5,1,1
+2026-12-31,mike khouw,Mike Khouw,1.0,2,1
 2026-12-31,milked,Milked,0.5,1,1
-2026-12-31,million,Million,0.5,1,1
+2026-12-31,million,Million,1.0,2,2
 2026-12-31,million settlement,Million Settlement,0.5,1,1
 2026-12-31,monangai,Monangai,0.5,1,1
+2026-12-31,moneyist,Moneyist,0.5,1,1
 2026-12-31,month,Month,0.5,1,1
 2026-12-31,months,Months,0.5,1,1
 2026-12-31,more,More,1.0,2,2
+2026-12-31,more too,More Too,0.5,1,1
+2026-12-31,morning rundown,Morning Rundown,0.5,1,1
+2026-12-31,most investors think,Most Investors Think,0.5,1,1
 2026-12-31,mostly,Mostly,0.5,1,1
+2026-12-31,motorola razr flex,Motorola Razr Flex,0.5,1,1
 2026-12-31,move tiktok funds,Move TikTok Funds,0.5,1,1
 2026-12-31,moved sentinelone,Moved SentinelOne,0.5,1,1
 2026-12-31,movie cast guide,Movie Cast Guide,0.5,1,1
@@ -16907,18 +17016,26 @@ date,term,disp,c,n,nsrc
 2026-12-31,multigenerational living,Multigenerational Living,0.5,1,1
 2026-12-31,murders,Murders,0.5,1,1
 2026-12-31,musk,Musk,2.6,3,3
+2026-12-31,nasa,NASA,0.5,1,1
 2026-12-31,nasdaq,Nasdaq,0.5,1,1
+2026-12-31,nasdaq approves listing,Nasdaq Approves Listing,0.5,1,1
 2026-12-31,nasdaq drop,Nasdaq Drop,0.5,1,1
 2026-12-31,nasdaq trading hours,Nasdaq Trading Hours,0.5,1,1
+2026-12-31,nasdaq's,Nasdaq's,0.5,1,1
+2026-12-31,ncdhhs,NCDHHS,0.5,1,1
 2026-12-31,need all,Need All,0.5,1,1
 2026-12-31,nephew,Nephew,0.5,1,1
 2026-12-31,netanyahu,Netanyahu,1.58,1,1
+2026-12-31,next,Next,1.0,2,2
+2026-12-31,nfc south,NFC South,0.5,1,1
 2026-12-31,nfl news,nfl news,1.8,1,1
+2026-12-31,night football,Night Football,0.5,1,1
 2026-12-31,nikita kucherov,nikita kucherov,1.88,1,1
 2026-12-31,no longer just,No Longer Just,0.5,1,1
 2026-12-31,no longer represent,No Longer Represent,0.5,1,1
 2026-12-31,north korea,North Korea,0.5,1,1
 2026-12-31,not,Not,2.0,4,2
+2026-12-31,nsa,NSA,1.52,1,1
 2026-12-31,number,Number,1.52,1,1
 2026-12-31,nuscale,NuScale,0.5,1,1
 2026-12-31,nvda,NVDA,0.5,1,1
@@ -16926,7 +17043,8 @@ date,term,disp,c,n,nsrc
 2026-12-31,obscure federal,Obscure Federal,0.5,1,1
 2026-12-31,off,Off,0.5,1,1
 2026-12-31,officially revealed,Officially Revealed,0.5,1,1
-2026-12-31,oil,Oil,0.5,1,1
+2026-12-31,oil,Oil,1.0,2,2
+2026-12-31,oil surge,Oil Surge,0.5,1,1
 2026-12-31,oklo down,Oklo Down,0.5,1,1
 2026-12-31,oklo stock,OKLO Stock,0.5,1,1
 2026-12-31,oldest ally,Oldest Ally,0.5,1,1
@@ -16941,8 +17059,14 @@ date,term,disp,c,n,nsrc
 2026-12-31,other big questions,Other Big Questions,0.5,1,1
 2026-12-31,other key figures,Other Key Figures,0.5,1,1
 2026-12-31,outages,Outages,0.5,1,1
+2026-12-31,outran its small,Outran Its Small,0.5,1,1
+2026-12-31,over-allotment option,Over-Allotment Option,0.5,1,1
+2026-12-31,own qxo stock,Own QXO Stock,0.5,1,1
 2026-12-31,pacific,Pacific,1.98,1,1
 2026-12-31,packers,Packers,1.0,2,1
+2026-12-31,paid yet,Paid Yet,0.5,1,1
+2026-12-31,panthers,Panthers,0.5,1,1
+2026-12-31,passive,Passive,0.5,1,1
 2026-12-31,pay,Pay,0.5,1,1
 2026-12-31,pediatric deaths,Pediatric Deaths,0.5,1,1
 2026-12-31,pedro pascal fires,Pedro Pascal Fires,0.5,1,1
@@ -16950,53 +17074,68 @@ date,term,disp,c,n,nsrc
 2026-12-31,pentagon ai,Pentagon AI,0.5,1,1
 2026-12-31,people,People,0.5,1,1
 2026-12-31,people pleaser,People Pleaser,0.5,1,1
+2026-12-31,per month,Per Month,0.5,1,1
 2026-12-31,personal,Personal,1.9,1,1
 2026-12-31,peru,Peru,0.5,1,1
-2026-12-31,peter walker,Peter Walker,0.5,1,1
+2026-12-31,peter walker,Peter Walker,1.0,2,1
 2026-12-31,phone,Phone,0.5,1,1
 2026-12-31,pickleball courts,Pickleball Courts,0.5,1,1
 2026-12-31,plays sam,Plays Sam,0.5,1,1
+2026-12-31,points,Points,0.5,1,1
+2026-12-31,police,Police,1.92,1,1
 2026-12-31,police shooting,Police Shooting,0.5,1,1
 2026-12-31,policymakers,Policymakers,0.5,1,1
+2026-12-31,politics desk,Politics Desk,0.5,1,1
 2026-12-31,politics test,Politics Test,0.5,1,1
 2026-12-31,poor service,Poor Service,0.5,1,1
 2026-12-31,pope,Pope,0.5,1,1
 2026-12-31,pope leo,Pope Leo,1.64,1,1
 2026-12-31,potato harvests,Potato Harvests,0.5,1,1
 2026-12-31,power s&p,Power S&P,0.5,1,1
+2026-12-31,pre-bell amid,Pre-Bell Amid,0.5,1,1
 2026-12-31,prediction,Prediction,1.0,2,2
 2026-12-31,premier league table,premier league table,1.84,1,1
 2026-12-31,pro,Pro,0.5,1,1
-2026-12-31,pro bowl,Pro Bowl,1.8,1,1
+2026-12-31,pro bowl,Pro Bowl,2.3,2,2
 2026-12-31,program,Program,0.5,1,1
 2026-12-31,progress,Progress,0.5,1,1
 2026-12-31,projects,Projects,0.5,1,1
+2026-12-31,prospect,Prospect,0.5,1,1
 2026-12-31,public power amid,Public Power Amid,0.5,1,1
-2026-12-31,putin,Putin,0.5,1,1
+2026-12-31,putin,Putin,1.0,2,1
 2026-12-31,qatar,Qatar,0.5,1,1
+2026-12-31,qi2,Qi2,0.5,1,1
+2026-12-31,rains,Rains,0.5,1,1
 2026-12-31,rally,Rally,0.5,1,1
 2026-12-31,rate concerns cloud,Rate Concerns Cloud,0.5,1,1
+2026-12-31,rate-hike fears,Rate-Hike Fears,0.5,1,1
 2026-12-31,rates,Rates,0.5,1,1
 2026-12-31,ration,Ration,0.5,1,1
+2026-12-31,ravens,Ravens,0.5,1,1
 2026-12-31,raúl castro's,Raúl Castro's,0.5,1,1
 2026-12-31,real housewives,Real Housewives,0.5,1,1
 2026-12-31,recent months,Recent Months,0.5,1,1
 2026-12-31,record customer,Record Customer,0.5,1,1
 2026-12-31,reels,Reels,0.5,1,1
 2026-12-31,reflections,Reflections,1.94,1,1
+2026-12-31,reform,Reform,1.54,1,1
 2026-12-31,relationship,Relationship,0.5,1,1
 2026-12-31,releasing,Releasing,0.5,1,1
 2026-12-31,reopen,Reopen,0.5,1,1
 2026-12-31,repeat success,Repeat Success,0.5,1,1
 2026-12-31,replace us,Replace Us,0.5,1,1
 2026-12-31,reservoir,Reservoir,0.5,1,1
+2026-12-31,reshaped,Reshaped,0.5,1,1
 2026-12-31,restaurant,Restaurant,0.5,1,1
 2026-12-31,retards,Retards,0.5,1,1
 2026-12-31,reveal lingering inflation,Reveal Lingering Inflation,0.5,1,1
 2026-12-31,reveals about david,Reveals About David,0.5,1,1
+2026-12-31,reverse stock split,Reverse Stock Split,0.5,1,1
 2026-12-31,ride out,Ride Out,0.5,1,1
 2026-12-31,rigetti stock,Rigetti Stock,0.5,1,1
+2026-12-31,rising us-cuba,Rising US-Cuba,1.72,1,1
 2026-12-31,robot homeview,Robot HomeView,0.5,1,1
+2026-12-31,rocket lab,Rocket Lab,0.5,1,1
 2026-12-31,rockets,Rockets,0.5,1,1
 2026-12-31,roller coaster,Roller Coaster,0.5,1,1
 2026-12-31,rose parade,Rose Parade,1.82,1,1
@@ -17005,20 +17144,24 @@ date,term,disp,c,n,nsrc
 2026-12-31,rowling boycott,Rowling Boycott,0.5,1,1
 2026-12-31,rubio,Rubio,2.78,3,3
 2026-12-31,rubrik stock,Rubrik Stock,0.5,1,1
-2026-12-31,russia,Russia,1.8,1,1
+2026-12-31,russia,Russia,2.3,2,2
 2026-12-31,russian threats,Russian Threats,0.5,1,1
 2026-12-31,ryan detrick sees,Ryan Detrick Sees,0.5,1,1
-2026-12-31,s&p,S&P,4.5,9,2
+2026-12-31,s&p,S&P,5.5,11,2
 2026-12-31,said ai,Said AI,0.5,1,1
 2026-12-31,saved christmas,Saved Christmas,0.5,1,1
 2026-12-31,saver,Saver,0.5,1,1
 2026-12-31,saving ford stock,Saving Ford Stock,0.5,1,1
 2026-12-31,saying clients were,Saying Clients Were,0.5,1,1
 2026-12-31,says uber,Says UBER,0.5,1,1
+2026-12-31,scenes,Scenes,0.5,1,1
+2026-12-31,schd,SCHD,0.5,1,1
 2026-12-31,schwab's dividend etf,Schwab's Dividend ETF,0.5,1,1
 2026-12-31,science,Science,0.5,1,1
 2026-12-31,scientists,Scientists,0.5,1,1
+2026-12-31,scores feared,Scores Feared,0.5,1,1
 2026-12-31,screeching halt,Screeching Halt,0.5,1,1
+2026-12-31,secret plans,Secret Plans,0.5,1,1
 2026-12-31,sector,Sector,1.0,2,1
 2026-12-31,sectors stealing,Sectors Stealing,0.5,1,1
 2026-12-31,sell,Sell,0.5,1,1
@@ -17028,43 +17171,58 @@ date,term,disp,c,n,nsrc
 2026-12-31,show its,Show Its,0.5,1,1
 2026-12-31,shrinking tv industry,Shrinking TV Industry,0.5,1,1
 2026-12-31,signals washington,Signals Washington,0.5,1,1
+2026-12-31,signs bill,Signs Bill,1.0,2,2
 2026-12-31,silence,Silence,0.5,1,1
 2026-12-31,singapore,Singapore,0.5,1,1
 2026-12-31,singapore charges megaspeed,Singapore Charges Megaspeed,0.5,1,1
 2026-12-31,sitting,Sitting,0.5,1,1
-2026-12-31,slide,Slide,0.5,1,1
+2026-12-31,slide,Slide,1.0,2,1
 2026-12-31,slowing sales,Slowing Sales,0.5,1,1
 2026-12-31,slump following hawkish,Slump Following Hawkish,0.5,1,1
 2026-12-31,smaller portions,Smaller Portions,0.5,1,1
 2026-12-31,smiling waiters,Smiling Waiters,0.5,1,1
 2026-12-31,smith,Smith,0.5,1,1
+2026-12-31,soap opera,soap opera,1.92,1,1
 2026-12-31,social media,Social Media,0.5,1,1
-2026-12-31,social security,Social Security,0.5,1,1
+2026-12-31,social security,Social Security,1.0,2,1
+2026-12-31,somerset,Somerset,0.5,1,1
 2026-12-31,son,Son,0.5,1,1
 2026-12-31,sony,Sony,0.5,1,1
+2026-12-31,sound,Sound,0.5,1,1
+2026-12-31,sovereign trust guernsey pilot payout,sovereign trust guernsey pilot payout,1.94,1,1
 2026-12-31,spacex,SpaceX,4.46,4,3
 2026-12-31,spacex says,SpaceX Says,0.5,1,1
 2026-12-31,spcx focus,SPCX Focus,0.5,1,1
 2026-12-31,special,Special,0.5,1,1
 2026-12-31,spotlight,Spotlight,1.0,2,2
 2026-12-31,spread,Spread,0.5,1,1
+2026-12-31,spy,SPY,0.5,1,1
 2026-12-31,spy warning,Spy Warning,0.5,1,1
+2026-12-31,spyi paid about,SPYI Paid About,0.5,1,1
 2026-12-31,stalled,Stalled,0.5,1,1
+2026-12-31,stancil,Stancil,1.98,1,1
+2026-12-31,stella li,Stella Li,0.5,1,1
 2026-12-31,steph curry,Steph Curry,0.5,1,1
 2026-12-31,stetson bennett,stetson bennett,1.86,1,1
 2026-12-31,stick shift,Stick Shift,0.5,1,1
 2026-12-31,still sending,Still Sending,0.5,1,1
 2026-12-31,stock,Stock,1.5,3,1
-2026-12-31,stock market crash,Stock Market Crash,0.5,1,1
+2026-12-31,stock futures decline,Stock Futures Decline,0.5,1,1
+2026-12-31,stock investors survived,Stock Investors Survived,0.5,1,1
+2026-12-31,stock market,Stock Market,0.5,1,1
+2026-12-31,stock market crash,Stock Market Crash,1.0,2,1
 2026-12-31,stock market crashes,Stock Market Crashes,0.5,1,1
 2026-12-31,stock market today,Stock Market Today,1.5,3,2
 2026-12-31,stock took off,Stock Took Off,0.5,1,1
 2026-12-31,stocks,Stocks,0.5,1,1
+2026-12-31,stocks fall,Stocks Fall,0.5,1,1
 2026-12-31,stocks fell,Stocks Fell,0.5,1,1
 2026-12-31,storm,Storm,1.82,1,1
+2026-12-31,straight day,Straight Day,0.5,1,1
+2026-12-31,strikes,Strikes,0.5,1,1
 2026-12-31,super micro,Super Micro,0.5,1,1
 2026-12-31,super shot,Super Shot,0.5,1,1
-2026-12-31,taiwan,Taiwan,3.04,4,3
+2026-12-31,taiwan,Taiwan,3.54,5,3
 2026-12-31,takes,Takes,0.5,1,1
 2026-12-31,taming inflation had,Taming Inflation Had,0.5,1,1
 2026-12-31,tao lin's ai,Tao Lin's AI,1.92,1,1
@@ -17072,11 +17230,13 @@ date,term,disp,c,n,nsrc
 2026-12-31,taylor swift,Taylor Swift,0.5,1,1
 2026-12-31,taylor swift era,Taylor Swift Era,0.5,1,1
 2026-12-31,tech to,Tech To,0.5,1,1
+2026-12-31,tehran,Tehran,0.5,1,1
 2026-12-31,television,Television,0.5,1,1
 2026-12-31,temple basketball,temple basketball,1.82,1,1
 2026-12-31,terawulf sinks,TeraWulf Sinks,0.5,1,1
 2026-12-31,thanks,Thanks,0.5,1,1
 2026-12-31,thawed icy,Thawed Icy,0.5,1,1
+2026-12-31,the price is right at night,the price is right at night,1.86,1,1
 2026-12-31,think,Think,0.5,1,1
 2026-12-31,third day,Third Day,0.5,1,1
 2026-12-31,third session amid,Third Session Amid,0.5,1,1
@@ -17085,47 +17245,58 @@ date,term,disp,c,n,nsrc
 2026-12-31,times,Times,0.5,1,1
 2026-12-31,times like,Times Like,0.5,1,1
 2026-12-31,tiny oregon town,Tiny Oregon Town,0.5,1,1
-2026-12-31,today,Today,1.0,2,1
+2026-12-31,today,Today,1.5,3,1
 2026-12-31,tom lee bets,Tom Lee Bets,0.5,1,1
 2026-12-31,top,Top,1.96,1,1
 2026-12-31,top isn,Top Isn,0.5,1,1
+2026-12-31,trade,Trade,1.5,3,1
 2026-12-31,travis kelce,Travis Kelce,0.5,1,1
 2026-12-31,treasury,Treasury,0.5,1,1
+2026-12-31,tribute,Tribute,0.5,1,1
 2026-12-31,tried,Tried,0.5,1,1
 2026-12-31,trillion bubble,Trillion Bubble,0.5,1,1
 2026-12-31,trolling him,Trolling Him,0.5,1,1
 2026-12-31,truce,Truce,0.5,1,1
 2026-12-31,trump's bull market,Trump's Bull Market,0.5,1,1
 2026-12-31,trump's cuba,Trump's Cuba,0.5,1,1
+2026-12-31,trump's iran,Trump's Iran,1.6,1,1
+2026-12-31,tsa precheck id,tsa precheck id,1.84,1,1
 2026-12-31,turhan mildon,turhan mildon,1.92,1,1
 2026-12-31,tvs,TVs,0.5,1,1
 2026-12-31,two-thirds,Two-thirds,0.5,1,1
-2026-12-31,u.s,U.S,5.0,10,5
+2026-12-31,u.s,U.S,6.5,13,5
 2026-12-31,u.s.-cuba,U.S.-Cuba,0.5,1,1
 2026-12-31,uber,UBER,0.5,1,1
-2026-12-31,ukraine,Ukraine,2.8,3,2
+2026-12-31,ukraine,Ukraine,3.3,4,2
 2026-12-31,ukraine drone,Ukraine Drone,0.5,1,1
+2026-12-31,undermine consumers,Undermine Consumers,0.5,1,1
 2026-12-31,undoing,Undoing,0.5,1,1
 2026-12-31,unusual,Unusual,0.5,1,1
 2026-12-31,us-cuba,US-Cuba,1.64,1,1
 2026-12-31,use,Use,0.5,1,1
 2026-12-31,utah,Utah,0.5,1,1
 2026-12-31,valuation,Valuation,0.5,1,1
+2026-12-31,valuations,Valuations,0.5,1,1
 2026-12-31,venezuela's,Venezuela's,0.5,1,1
+2026-12-31,vgt,VGT,0.5,1,1
 2026-12-31,vicki gunvalson,Vicki Gunvalson,0.5,1,1
+2026-12-31,village,Village,0.5,1,1
 2026-12-31,virtual wedding,Virtual Wedding,0.5,1,1
 2026-12-31,vix,VIX,0.5,1,1
 2026-12-31,wait,Wait,0.5,1,1
-2026-12-31,wall street,Wall Street,1.0,2,1
+2026-12-31,wall street,Wall Street,1.5,3,1
+2026-12-31,war worries,War Worries,1.0,2,1
 2026-12-31,warm weather disrupt,Warm Weather Disrupt,0.5,1,1
 2026-12-31,warren buffett's favorite,Warren Buffett's Favorite,0.5,1,1
 2026-12-31,warriors,Warriors,2.84,3,2
+2026-12-31,wear engagement ring,Wear Engagement Ring,0.5,1,1
 2026-12-31,web browser,Web Browser,0.5,1,1
 2026-12-31,week,Week,2.12,2,2
 2026-12-31,west,West,1.98,1,1
 2026-12-31,what day is it,what day is it,1.92,1,1
 2026-12-31,while,While,0.5,1,1
 2026-12-31,while fed minutes,While Fed Minutes,0.5,1,1
+2026-12-31,will compton,will compton,1.88,1,1
 2026-12-31,wilmerhale lawyer,WilmerHale Lawyer,0.5,1,1
 2026-12-31,win,Win,0.5,1,1
 2026-12-31,winner,Winner,0.5,1,1
@@ -17134,10 +17305,12 @@ date,term,disp,c,n,nsrc
 2026-12-31,worried,Worried,0.5,1,1
 2026-12-31,writers facing,Writers Facing,0.5,1,1
 2026-12-31,xi has reason,Xi Has Reason,0.5,1,1
-2026-12-31,year,Year,2.0,4,3
+2026-12-31,year,Year,3.0,6,3
 2026-12-31,year catches,Year Catches,0.5,1,1
+2026-12-31,year honours,Year Honours,1.56,1,1
 2026-12-31,year tends,Year Tends,0.5,1,1
-2026-12-31,years,Years,0.5,1,1
+2026-12-31,year's eve,Year's Eve,1.84,1,1
+2026-12-31,years,Years,2.0,4,3
 2026-12-31,york times,York Times,0.5,1,1
 2026-12-31,zaire franklin,Zaire Franklin,1.0,2,1
 2026-12-31,zuckerberg,Zuckerberg,0.5,1,1
