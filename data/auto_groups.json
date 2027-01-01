@@ -1188,5 +1188,55 @@
   "category": "自动",
   "origin": "yahoo",
   "created": "2027-01-01"
+ },
+ "x_587516af": {
+  "id": "x_587516af",
+  "name": "Datadog",
+  "keywords": [
+   "Datadog"
+  ],
+  "aliases": [
+   "Datadog"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.DDOG",
+    "name": "Datadog, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.DDOG.TO",
+    "name": "DATADOG CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   },
+   {
+    "secid": "yf.DDOG.VI",
+    "name": "DATADOG INC A",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2027-01-02"
+ },
+ "x_d6cdbcd8": {
+  "id": "x_d6cdbcd8",
+  "name": "Xcel",
+  "keywords": [
+   "Xcel"
+  ],
+  "aliases": [
+   "Xcel"
+  ],
+  "tickers": [
+   {
+    "secid": "yf.XCEL.VI",
+    "name": "XCEL ENERGY INC",
+    "market": "美股"
+   }
+  ],
+  "category": "自动",
+  "origin": "yahoo",
+  "created": "2027-01-02"
  }
 }

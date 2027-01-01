@@ -29,7 +29,7 @@
   "tickers": []
  },
  "anthropic": {
-  "t": 1797596995.3646336,
+  "t": 1798836516.4406183,
   "tickers": []
  },
  "viper": {
@@ -1151,7 +1151,7 @@
   "tickers": []
  },
  "grok": {
-  "t": 1797617031.822789,
+  "t": 1798836523.204289,
   "tickers": []
  },
  "fireworks": {
@@ -1988,5 +1988,51 @@
  "zepbound": {
   "t": 1798785265.6065521,
   "tickers": []
+ },
+ "datadog": {
+  "t": 1798836520.8232079,
+  "tickers": [
+   {
+    "secid": "yf.DDOG",
+    "name": "Datadog, Inc.",
+    "market": "美股"
+   },
+   {
+    "secid": "yf.DDOG.TO",
+    "name": "DATADOG CDR (CAD HEDGED)",
+    "market": "ETF/基金"
+   },
+   {
+    "secid": "yf.DDOG.VI",
+    "name": "DATADOG INC A",
+    "market": "美股"
+   }
+  ]
+ },
+ "vlog": {
+  "t": 1798836532.5454786,
+  "tickers": []
+ },
+ "grok5": {
+  "t": 1798836535.5918343,
+  "tickers": []
+ },
+ "groq": {
+  "t": 1798836536.6970456,
+  "tickers": []
+ },
+ "hero": {
+  "t": 1798836537.7862394,
+  "tickers": []
+ },
+ "xcel": {
+  "t": 1798836540.7871635,
+  "tickers": [
+   {
+    "secid": "yf.XCEL.VI",
+    "name": "XCEL ENERGY INC",
+    "market": "美股"
+   }
+  ]
  }
 }
